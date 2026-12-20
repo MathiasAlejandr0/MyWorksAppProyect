@@ -16,10 +16,10 @@
   },
 
   "peerDependencies": {
-    "@supabase/supabase-js": "^2.119.0"
+    "@supabase/supabase-js": "^2.120.1"
   },
   "devDependencies": {
-    "@supabase/supabase-js": "^2.119.0",
-    "tsx": "^4.23.15"
+    "@supabase/supabase-js": "^2.120.1",
+    "tsx": "^4.23.16"
   }
 }
