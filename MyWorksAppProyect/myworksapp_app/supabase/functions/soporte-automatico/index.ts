@@ -38,6 +38,27 @@ async function refundOne(
   paymentId: string,
   resolution: string,
 ): Promise<{ disputa_id: string; status: string }> {
+  // P1-02: Validar pertenencia disputa <-> pago y estado reembolso_pendiente antes de reembolsar
+  const { data: disputaRow, error: disputaErr } = await admin
+    .from("disputas")
+    .select("id, id_trabajo, estado")
+    .eq("id", disputeId)
+    .maybeSingle();
+  if (disputaErr || !disputaRow) {
+    throw new Error("Disputa no encontrada");
+  }
+  if (disputaRow.estado !== "reembolso_pendiente") {
+    throw new Error("La disputa no está en estado reembolso_pendiente");
+  }
+  const { data: pagoRow, error: pagoErr } = await admin
+    .from("pagos")
+    .select("id, id_trabajo")
+    .eq("id", paymentId)
+    .maybeSingle();
+  if (pagoErr || !pagoRow || String(pagoRow.id_trabajo) !== String(disputaRow.id_trabajo)) {
+    throw new Error("El pago no pertenece al trabajo de la disputa");
+  }
+
   const { data: previo } = await admin
     .from("reembolsos_automaticos")
     .select("estado")

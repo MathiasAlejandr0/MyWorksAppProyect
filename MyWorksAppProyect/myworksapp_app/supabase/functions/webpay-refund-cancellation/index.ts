@@ -84,6 +84,18 @@ Deno.serve(async (req) => {
       }
     }
 
+    // P1-04: Bloquear cancelación/reembolso automático cuando el trabajo ya está en curso (solo procede por disputa)
+    if (["en_curso", "pausado_orden_cambio"].includes(job.estado) && !isAdmin) {
+      return jsonResponse(
+        req,
+        {
+          error: "El trabajo ya está en curso. No procede reembolso automático; abre una disputa para revisión.",
+          code: "in_progress_requires_dispute",
+        },
+        409,
+      );
+    }
+
     if (job.estado === "esperando_aprobacion_cliente" && !isClient && !isAdmin) {
       return jsonResponse(
         req,
@@ -93,6 +105,29 @@ Deno.serve(async (req) => {
     }
     if (["completado", "cancelado", "expirado", "no_asistio"].includes(job.estado)) {
       return jsonResponse(req, { error: "El trabajo ya está cerrado" }, 409);
+    }
+
+    // Evaluar política de cancelación escalonada server-side
+    const actor = isAdmin ? "admin" : isClient ? "cliente" : "profesional";
+    const hoursNotice = typeof body.hoursNotice === "number" ? body.hoursNotice : null;
+    const { data: policyData } = await admin.rpc("calcular_politica_cancelacion", {
+      p_estado_trabajo: job.estado,
+      p_actor: actor,
+      p_horas_anticipacion: hoursNotice,
+      p_monto_total_clp: typeof body.totalClp === "number" ? body.totalClp : 0,
+      p_tarifa_cliente_clp: typeof body.clientFeeClp === "number" ? body.clientFeeClp : 0,
+      p_traslado_clp: typeof body.travelFeeClp === "number" ? body.travelFeeClp : 0,
+    });
+    if (policyData && policyData.permitido_auto === false && !isAdmin) {
+      return jsonResponse(
+        req,
+        {
+          error: String(policyData.motivo || "La cancelación automática no está permitida en este estado."),
+          code: "cancellation_requires_dispute",
+          policy: policyData,
+        },
+        409,
+      );
     }
 
     const { data: payments, error: payErr } = await admin
