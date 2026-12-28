@@ -20,5 +20,7 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.NotificationsPage(),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

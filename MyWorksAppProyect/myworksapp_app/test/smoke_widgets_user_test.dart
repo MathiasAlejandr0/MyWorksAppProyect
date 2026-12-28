@@ -70,6 +70,8 @@ void main() {
             serviceId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ServiceRequestPage completo (features/user/presentation/pages/service_request_page.dart)',
@@ -82,24 +84,32 @@ void main() {
         seeded: true,
         role: 'usuario',
         boundedButtons: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ServiceRequestPage mínimo (features/user/presentation/pages/service_request_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.ServiceRequestPage(),
         seeded: false, role: 'usuario', boundedButtons: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'UserHomePage completo (features/user/presentation/pages/user_home_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.UserHomePage(),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'UserProfilePage completo (features/user/presentation/pages/user_profile_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f3.UserProfilePage(),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerDetailPage completo (features/user/presentation/pages/worker_detail_page.dart)',
@@ -111,6 +121,8 @@ void main() {
             serviceId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerDetailPage mínimo (features/user/presentation/pages/worker_detail_page.dart)',
@@ -121,6 +133,8 @@ void main() {
             workerId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerListPage completo (features/user/presentation/pages/worker_list_page.dart)',
@@ -132,12 +146,16 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerListPage mínimo (features/user/presentation/pages/worker_list_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f5.WorkerListPage(),
         seeded: false, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'DynamicServiceForm completo (features/user/presentation/widgets/dynamic_service_form.dart)',
@@ -151,6 +169,8 @@ void main() {
             formKey: null),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'DynamicServiceForm mínimo (features/user/presentation/widgets/dynamic_service_form.dart)',
@@ -162,6 +182,8 @@ void main() {
             onChanged: (_) {}),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'InProgressJobCard completo (features/user/presentation/widgets/in_progress_job_card.dart)',
@@ -177,6 +199,8 @@ void main() {
             pausedByDispute: true),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'InProgressJobCard mínimo (features/user/presentation/widgets/in_progress_job_card.dart)',
@@ -191,6 +215,8 @@ void main() {
             onOpen: () {}),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'OpenQuoteSubmittedDialog completo (features/user/presentation/widgets/open_quote_submitted_dialog.dart)',
@@ -198,6 +224,8 @@ void main() {
     await smokeWidget(
         tester, () => f9.OpenQuoteSubmittedDialog(workerName: 'id-1'),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PricingModeQuestionnaire completo (features/user/presentation/widgets/pricing_mode_questionnaire.dart)',
@@ -212,6 +240,8 @@ void main() {
                 mode: 'id-1', title: 'id-1', explanation: 'id-1')),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PricingModeQuestionnaire mínimo (features/user/presentation/widgets/pricing_mode_questionnaire.dart)',
@@ -222,6 +252,8 @@ void main() {
             workerPreselected: true, onRecommendation: (_) {}),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ServiceRequestSubmittedDialog completo (features/user/presentation/widgets/service_request_submitted_dialog.dart)',
@@ -232,6 +264,8 @@ void main() {
             workerName: 'id-1', jobLabel: 'id-1'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'TestingFeedbackSheet completo (features/user/presentation/widgets/testing_feedback_sheet.dart)',
@@ -239,6 +273,8 @@ void main() {
     await smokeWidget(tester,
         () => f13.TestingFeedbackSheet(onSubmit: (_) async {}, role: 'id-1'),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'TestingFeedbackSheet mínimo (features/user/presentation/widgets/testing_feedback_sheet.dart)',
@@ -246,6 +282,8 @@ void main() {
     await smokeWidget(
         tester, () => f13.TestingFeedbackSheet(onSubmit: (_) async {}),
         seeded: false, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'TimeSlotSelector completo (features/user/presentation/widgets/time_slot_selector.dart)',
@@ -260,6 +298,8 @@ void main() {
             emptyHint: 'id-1'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'TimeSlotSelector mínimo (features/user/presentation/widgets/time_slot_selector.dart)',
@@ -270,6 +310,8 @@ void main() {
             selected: const TimeOfDay(hour: 10, minute: 0), onChanged: (_) {}),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'TrasladoRadarBanner completo (features/user/presentation/widgets/traslado_radar_banner.dart)',
@@ -285,6 +327,8 @@ void main() {
                 insideRadar: true)),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerListFilters completo (features/user/presentation/widgets/worker_list_chrome.dart)',
@@ -299,6 +343,8 @@ void main() {
             onMinRatingChanged: (_) {}),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerListLocationHeader completo (features/user/presentation/widgets/worker_list_chrome.dart)',
@@ -306,6 +352,8 @@ void main() {
     await smokeWidget(tester,
         () => f17.WorkerListLocationHeader(label: 'id-1', onChangeCity: () {}),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerListAddressRow completo (features/user/presentation/widgets/worker_list_chrome.dart)',
@@ -321,6 +369,8 @@ void main() {
             hasFix: true),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerListLocationChip completo (features/user/presentation/widgets/worker_list_chrome.dart)',
@@ -331,6 +381,8 @@ void main() {
             locating: true, ready: true, onPressed: () {}),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerListAvailableNowTile completo (features/user/presentation/widgets/worker_list_chrome.dart)',
@@ -338,6 +390,8 @@ void main() {
     await smokeWidget(tester,
         () => f17.WorkerListAvailableNowTile(value: true, onChanged: (_) {}),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerReviewsSection completo (features/user/presentation/widgets/worker_reviews_section.dart)',
@@ -350,6 +404,8 @@ void main() {
             ], averageRating: 1.0, maxVisible: 1, resumenResenas: 'id-1'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerReviewsSection mínimo (features/user/presentation/widgets/worker_reviews_section.dart)',
@@ -362,6 +418,8 @@ void main() {
             ], averageRating: 1.0),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerSearchMap completo (features/user/presentation/widgets/worker_search_map.dart)',
@@ -388,6 +446,8 @@ void main() {
             interactive: true),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerSearchMap mínimo (features/user/presentation/widgets/worker_search_map.dart)',
@@ -400,12 +460,16 @@ void main() {
             onSelectWorker: (_) {}),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerMapOverlayHeader completo (features/user/presentation/widgets/worker_search_map.dart)',
       (tester) async {
     await smokeWidget(tester, () => f20.WorkerMapOverlayHeader(text: 'id-1'),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerServiceOptionPicker completo (features/user/presentation/widgets/worker_service_option_picker.dart)',
@@ -419,6 +483,8 @@ void main() {
             initialOptionId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerServiceOptionPicker mínimo (features/user/presentation/widgets/worker_service_option_picker.dart)',
@@ -431,6 +497,8 @@ void main() {
             onSelected: (_) {}),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerSquareMetersField completo (features/user/presentation/widgets/worker_square_meters_field.dart)',
@@ -446,6 +514,8 @@ void main() {
             totalClp: 1),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerSquareMetersField mínimo (features/user/presentation/widgets/worker_square_meters_field.dart)',
@@ -458,6 +528,8 @@ void main() {
             onChanged: () {}),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerUnavailableDialog completo (features/user/presentation/widgets/worker_unavailable_dialog.dart)',
@@ -470,5 +542,7 @@ void main() {
             serviceId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

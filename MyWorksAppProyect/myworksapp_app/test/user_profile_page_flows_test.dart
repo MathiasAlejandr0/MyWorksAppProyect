@@ -83,6 +83,8 @@ void main() {
       overrides: {'ruta_foto_perfil': 'perfiles/$fakeUserId/foto.webp'},
       script: _recorrido,
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('UserProfilePage con fallas al guardar', (t) async {
@@ -98,6 +100,8 @@ void main() {
       },
       script: _recorrido,
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('UserProfilePage sin usuario', (t) async {
@@ -108,5 +112,7 @@ void main() {
       interact: false,
       script: (t) => _pasos(t, 2),
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

@@ -22,11 +22,15 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.MyDisputesPage(),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'MyRatingsPage completo (features/inbox/presentation/pages/my_ratings_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.MyRatingsPage(),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

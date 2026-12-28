@@ -48,30 +48,40 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.AdminDashboardPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminDesktopManagementPage completo (features/admin/presentation/pages/admin_desktop_management_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.AdminDesktopManagementPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminDisputesPage completo (features/admin/presentation/pages/admin_disputes_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.AdminDisputesPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminErrorsPage completo (features/admin/presentation/pages/admin_errors_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f3.AdminErrorsPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminFeatureFlagsPage completo (features/admin/presentation/pages/admin_feature_flags_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.AdminFeatureFlagsPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado pendiente rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -82,6 +92,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'pendiente'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado pendiente rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -95,6 +107,8 @@ void main() {
           'estado': 'pendiente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado aceptado rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -105,6 +119,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'aceptado'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado aceptado rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -118,6 +134,8 @@ void main() {
           'estado': 'aceptado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado en_camino rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -128,6 +146,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'en_camino'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado en_camino rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -141,6 +161,8 @@ void main() {
           'estado': 'en_camino',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado en_curso rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -151,6 +173,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'en_curso'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado en_curso rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -164,6 +188,8 @@ void main() {
           'estado': 'en_curso',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado completado rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -174,6 +200,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'completado'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado completado rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -187,6 +215,8 @@ void main() {
           'estado': 'completado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado cancelado rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -197,6 +227,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'cancelado'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado cancelado rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -210,6 +242,8 @@ void main() {
           'estado': 'cancelado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado expirado rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -220,6 +254,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'expirado'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado expirado rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -233,6 +269,8 @@ void main() {
           'estado': 'expirado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado no_asistio rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -243,6 +281,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'no_asistio'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado no_asistio rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -256,6 +296,8 @@ void main() {
           'estado': 'no_asistio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado esperando_pago rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -266,6 +308,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'esperando_pago'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado esperando_pago rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -279,6 +323,8 @@ void main() {
           'estado': 'esperando_pago',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado esperando_cotizaciones rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -289,6 +335,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'esperando_cotizaciones'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado esperando_cotizaciones rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -302,6 +350,8 @@ void main() {
           'estado': 'esperando_cotizaciones',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado cotizacion_seleccionada rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -312,6 +362,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado cotizacion_seleccionada rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -325,6 +377,8 @@ void main() {
           'estado': 'cotizacion_seleccionada',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado pausado_orden_cambio rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -335,6 +389,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'pausado_orden_cambio'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado pausado_orden_cambio rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -348,6 +404,8 @@ void main() {
           'estado': 'pausado_orden_cambio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado esperando_aprobacion_cliente rol usuario (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -358,6 +416,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage estado esperando_aprobacion_cliente rol trabajador (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -371,6 +431,8 @@ void main() {
           'estado': 'esperando_aprobacion_cliente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobDetailPage completo (features/admin/presentation/pages/admin_job_detail_page.dart)',
@@ -381,48 +443,64 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminJobsPage completo (features/admin/presentation/pages/admin_jobs_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f6.AdminJobsPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminPayoutsPage completo (features/admin/presentation/pages/admin_payouts_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f7.AdminPayoutsPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminRankingPage completo (features/admin/presentation/pages/admin_ranking_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f8.AdminRankingPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminReportsPage completo (features/admin/presentation/pages/admin_reports_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f9.AdminReportsPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminServicesPage completo (features/admin/presentation/pages/admin_services_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f10.AdminServicesPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminUsersPage completo (features/admin/presentation/pages/admin_users_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f11.AdminUsersPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminWorkersPage completo (features/admin/presentation/pages/admin_workers_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f12.AdminWorkersPage(),
         seeded: true, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminNavTile completo (features/admin/presentation/widgets/admin_nav_tile.dart)',
@@ -437,6 +515,8 @@ void main() {
             badge: 1),
         seeded: true,
         role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminNavTile mínimo (features/admin/presentation/widgets/admin_nav_tile.dart)',
@@ -447,6 +527,8 @@ void main() {
             icon: Icons.star, title: 'id-1', subtitle: 'id-1', onTap: () {}),
         seeded: false,
         role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminSearchField completo (features/admin/presentation/widgets/admin_search_field.dart)',
@@ -457,6 +539,8 @@ void main() {
             f14.AdminSearchField(hint: 'id-1', onSearch: (_) {}, debounceMs: 1),
         seeded: true,
         role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AdminSearchField mínimo (features/admin/presentation/widgets/admin_search_field.dart)',
@@ -464,5 +548,7 @@ void main() {
     await smokeWidget(
         tester, () => f14.AdminSearchField(hint: 'id-1', onSearch: (_) {}),
         seeded: false, role: 'administrador');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

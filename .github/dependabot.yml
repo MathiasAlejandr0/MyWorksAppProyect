@@ -32,11 +32,10 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - dependencies
-    groups:
-      desktop-minor-patch:
-        update-types:
-          - minor
-          - patch
+    # Evitar desfase de versión entre @tauri-apps/* (npm) y crate tauri (cargo);
+    # actualizar ambos de forma sincronizada en PR dedicada.
+    ignore:
+      - dependency-name: "@tauri-apps/*"
 
   - package-ecosystem: npm
     directory: /MyWorksAppProyect/shared

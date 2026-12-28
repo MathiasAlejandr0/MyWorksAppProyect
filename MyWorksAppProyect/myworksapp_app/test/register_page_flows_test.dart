@@ -60,6 +60,8 @@ void main() {
       await t.tap(find.text('Registrarse'));
       await _pasos(t, 2);
     });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   for (final rol in ['usuario', 'trabajador']) {
@@ -79,6 +81,8 @@ void main() {
             await _llenar(t);
             await _enviarConEnter(t);
           });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     });
   }
 
@@ -95,6 +99,8 @@ void main() {
       await t.tap(find.text('Registrarse'));
       await _pasos(t, 5);
     });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('error de Auth al registrar', (t) async {
@@ -108,5 +114,7 @@ void main() {
           await t.tap(find.text('Registrarse'));
           await _pasos(t, 4);
         });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

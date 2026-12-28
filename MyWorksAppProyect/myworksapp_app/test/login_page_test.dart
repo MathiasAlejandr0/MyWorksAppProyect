@@ -78,6 +78,8 @@ void main() {
           await _pasos(t, 8);
         },
       );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     });
   }
 
@@ -123,5 +125,7 @@ void main() {
         }
       },
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

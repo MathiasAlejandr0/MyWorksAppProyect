@@ -23,11 +23,15 @@ void main() {
     await smokeWidget(tester,
         () => f0.ChatPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ConversationsPage completo (features/chat/presentation/pages/conversations_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.ConversationsPage(),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

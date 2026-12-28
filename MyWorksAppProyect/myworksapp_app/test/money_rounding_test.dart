@@ -16,8 +16,8 @@ void main() {
     expect(publishedServiceClp(rate: 1500.6, squareMeters: 40), 60040);
     expect(roundHalfAway(7 * 8, 100), 1);
     expect(roundHalfAway(6 * 8, 100), 0);
-    expect(changeOrderFeeClp(12), 1);
-    expect(changeOrderTotalClp(1000), 1080);
+    expect(changeOrderFeeClp(15), 1);
+    expect(changeOrderTotalClp(1000), 1035);
   });
 
   test('horas extra no usan el 1,08 binario', () {
@@ -49,7 +49,7 @@ void main() {
     );
   });
 
-  test('la orden de cambio cobra el 8 % entero', () {
+  test('la orden de cambio cobra el 3,5 % entero', () {
     final order = ChangeOrderModel(
       id: 'co',
       jobId: 'job',

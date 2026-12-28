@@ -68,6 +68,8 @@ void main() {
           await _tap(t, find.text('Close'));
           await _tap(t, find.text('CERRAR'));
         });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('denegado al pedir: aviso', (t) async {
@@ -79,6 +81,8 @@ void main() {
           await _switchNotif(t);
           await _pasos(t);
         });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   for (final abrir in [false, true]) {
@@ -91,6 +95,8 @@ void main() {
             await _switchNotif(t);
             await _tap(t, find.text(abrir ? 'Abrir Ajustes' : 'Ahora no'));
           });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     });
   }
 
@@ -100,5 +106,7 @@ void main() {
       await _pasos(t);
       await _tap(t, find.text('Panel administrador'));
     });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

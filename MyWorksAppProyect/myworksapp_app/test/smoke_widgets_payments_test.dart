@@ -26,18 +26,24 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.CardEnrollmentPage(replacing: true),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'CardEnrollmentPage mínimo (features/payments/presentation/pages/card_enrollment_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.CardEnrollmentPage(),
         seeded: false, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PaymentMethodsPage completo (features/payments/presentation/pages/payment_methods_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.PaymentMethodsPage(),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PaymentMethodsBody completo (features/payments/presentation/pages/payment_methods_page.dart)',
@@ -54,6 +60,8 @@ void main() {
             error: 'id-1'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PaymentMethodsBody mínimo (features/payments/presentation/pages/payment_methods_page.dart)',
@@ -64,12 +72,16 @@ void main() {
             loading: true, busy: true, cardLabel: 'id-1', onAdd: () {}),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PaymentResultScreen completo (features/payments/presentation/pages/payment_result_screen.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.PaymentResultScreen(token: 'id-1'),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PaymentScreen completo (features/payments/presentation/pages/payment_screen.dart)',
@@ -83,6 +95,8 @@ void main() {
             specialistName: 'id-1'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PaymentScreen mínimo (features/payments/presentation/pages/payment_screen.dart)',
@@ -93,5 +107,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', amount: 1.0),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

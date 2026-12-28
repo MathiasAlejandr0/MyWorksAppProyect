@@ -88,6 +88,8 @@ void main() {
       _preview(b, 26000);
       b.functions['oneclick-charge'] = (_) => {'charged': true};
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('cobro reintenta con el monto que pide el servidor', (t) async {
@@ -99,6 +101,8 @@ void main() {
           ? {'error': 'Monto 26000 no coincide con tarifa/cotización 26500'}
           : {'charged': true};
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('cobro con monto distinto sin reintento posible', (t) async {
@@ -108,6 +112,8 @@ void main() {
       b.functions['oneclick-charge'] =
           (_) => {'error': 'Monto 26000 no coincide con tarifa 26000'};
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('cobro sin tarjeta inscrita abre la inscripción', (t) async {
@@ -116,6 +122,8 @@ void main() {
       _preview(b, 26000);
       b.functions['oneclick-charge'] = (_) => {'needsCard': true};
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('cobro rechazado y respuesta inválida', (t) async {
@@ -126,6 +134,8 @@ void main() {
       b.functions['oneclick-charge'] =
           (_) => ++n == 1 ? {'charged': false} : {'otra': 1};
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('cobro con error de red', (t) async {
@@ -134,6 +144,8 @@ void main() {
       _preview(b, 26000);
       b.failing.add('fn:oneclick-charge');
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('Webpay sin guardar tarjeta', (t) async {
@@ -151,6 +163,8 @@ void main() {
               };
         },
         script: (t) => _abrirYPagar(t, transbank: true));
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('Webpay con error y monto distinto', (t) async {
@@ -165,6 +179,8 @@ void main() {
               : {'error': 'rechazado'};
         },
         script: (t) => _abrirYPagar(t, transbank: true));
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('orden de cambio paga por Webpay', (t) async {
@@ -172,6 +188,8 @@ void main() {
         interact: false, role: 'usuario', setup: (b) {
       b.functions['webpay-create'] = (_) => {'error': 'falla de prueba'};
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('total no disponible y reintento', (t) async {
@@ -182,6 +200,8 @@ void main() {
           b.failing.add('resumen_cobro_trabajo');
         },
         script: (t) => _abrirYPagar(t, reintentar: true));
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('total vuelve vacío al pagar', (t) async {
@@ -195,6 +215,8 @@ void main() {
           : <Object>[];
       b.functions['oneclick-charge'] = (_) => {'charged': true};
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('sin sesión', (t) async {
@@ -202,5 +224,7 @@ void main() {
         setup: (b) {
       _preview(b, 26000);
     }, script: _abrirYPagar);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

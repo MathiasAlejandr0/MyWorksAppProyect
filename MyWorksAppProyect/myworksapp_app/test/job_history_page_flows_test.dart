@@ -75,6 +75,8 @@ void main() {
               await _pasos(t, 5);
             }
           });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     });
   }
 
@@ -83,6 +85,8 @@ void main() {
         interact: false,
         setup: (b) => b.seed('trabajos', []),
         script: (t) => _pasos(t, 4));
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('error inicial y reintento', (t) async {
@@ -95,10 +99,14 @@ void main() {
           await _tap(t, find.text('Reintentar'));
           await _pasos(t, 3);
         });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('sin sesión', (t) async {
     await smokeWidget(t, () => const JobHistoryPage(),
         interact: false, signedIn: false, script: (t) => _pasos(t, 2));
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

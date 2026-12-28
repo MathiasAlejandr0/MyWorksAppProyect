@@ -98,9 +98,10 @@ void main() {
       await _v.validateServiceRestrictions(serviceId: _id);
     }
     await _servicio(categoria: 'limpieza', falla: true);
+    // Política obligatoria FAIL-CLOSED: ante error de validación, bloquear reserva.
     expect(
       (await _v.validateServiceRestrictions(serviceId: _id)).valid,
-      isTrue,
+      isFalse,
     );
   });
 

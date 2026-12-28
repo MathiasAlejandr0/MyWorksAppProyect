@@ -27,12 +27,16 @@ void main() {
     await smokeWidget(tester,
         () => f0.RatingPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ClientRatingBadge completo (features/ratings/presentation/widgets/client_rating_badge.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.ClientRatingBadge(label: 'id-1'),
         seeded: true, role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ClientReputationCard completo (features/ratings/presentation/widgets/client_reputation_card.dart)',
@@ -43,6 +47,8 @@ void main() {
             clientId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'RateClientButton completo (features/ratings/presentation/widgets/rate_client_button.dart)',
@@ -53,6 +59,8 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', onSaved: () {}),
         seeded: true,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'RateClientButton mínimo (features/ratings/presentation/widgets/rate_client_button.dart)',
@@ -63,5 +71,7 @@ void main() {
             f3.RateClientButton(jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: false,
         role: 'usuario');
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

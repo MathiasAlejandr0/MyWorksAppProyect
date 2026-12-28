@@ -112,6 +112,8 @@ void main() {
           },
           script: _recorrido,
         );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
       });
     }
   }
@@ -125,6 +127,8 @@ void main() {
       setup: (b) => b.seed('trabajadores', []),
       script: _recorrido,
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('ProfilePage con fallas de carga y guardado', (t) async {
@@ -140,5 +144,7 @@ void main() {
       },
       script: _recorrido,
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

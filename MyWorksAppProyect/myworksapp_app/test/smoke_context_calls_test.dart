@@ -630,6 +630,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -641,6 +643,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AppBreakpoints con contexto (core/design_system/app_breakpoints.dart)',
@@ -698,6 +702,8 @@ void main() {
                       child: const Text('m10')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -751,6 +757,8 @@ void main() {
                       child: const Text('m10')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets('LayoutUtils con contexto (core/design_system/layout_utils.dart)',
       (tester) async {
@@ -767,6 +775,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -780,6 +790,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'AppLifecycleService con contexto (core/services/app_lifecycle_service.dart)',
@@ -795,6 +807,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -806,6 +820,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets('LogoutService con contexto (core/services/logout_service.dart)',
       (tester) async {
@@ -820,6 +836,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -831,6 +849,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets('AppColors con contexto (core/theme/app_colors.dart)',
       (tester) async {
@@ -861,6 +881,8 @@ void main() {
                       child: const Text('m4')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -888,6 +910,8 @@ void main() {
                       child: const Text('m4')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets('AppDecorations con contexto (core/theme/app_decorations.dart)',
       (tester) async {
@@ -913,6 +937,8 @@ void main() {
                       child: const Text('m2')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -935,6 +961,8 @@ void main() {
                       child: const Text('m2')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets('ErrorHandler con contexto (core/utils/error_handler.dart)',
       (tester) async {
@@ -959,6 +987,8 @@ void main() {
                       child: const Text('m2')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -980,6 +1010,8 @@ void main() {
                       child: const Text('m2')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ExternalMapLauncher con contexto (core/utils/external_map_launcher.dart)',
@@ -996,6 +1028,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1008,6 +1042,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ConfirmationDialog con contexto (core/widgets/confirmation_dialog.dart)',
@@ -1028,6 +1064,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1044,6 +1082,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'CancelJobDialog con contexto (core/widgets/confirmation_dialog.dart)',
@@ -1059,6 +1099,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1070,6 +1112,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ServicePinDialog con contexto (core/widgets/design_system/service_pin_dialog.dart)',
@@ -1088,6 +1132,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1102,6 +1148,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'EscrowCheckoutSheet con contexto (core/widgets/escrow_checkout_sheet.dart)',
@@ -1123,6 +1171,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1140,6 +1190,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'GlobalLoaderHelper con contexto (core/widgets/loading/global_loader.dart)',
@@ -1159,6 +1211,8 @@ void main() {
                       child: const Text('m1')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1174,6 +1228,8 @@ void main() {
                       child: const Text('m1')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PortfolioMediaViewer con contexto (core/widgets/portfolio_media_viewer.dart)',
@@ -1199,6 +1255,8 @@ void main() {
                       child: const Text('m1')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1220,6 +1278,8 @@ void main() {
                       child: const Text('m1')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ServiceDisclaimerDialog con contexto (core/widgets/service_disclaimer_dialog.dart)',
@@ -1238,6 +1298,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1252,6 +1314,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WebpayWebViewPage con contexto (core/widgets/webpay_webview_page.dart)',
@@ -1271,6 +1335,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1286,6 +1352,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerQuoteFormDialog con contexto (features/jobs/presentation/widgets/worker_quote_form_dialog.dart)',
@@ -1301,6 +1369,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1312,6 +1382,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'CardEnrollmentPage con contexto (features/payments/presentation/pages/card_enrollment_page.dart)',
@@ -1327,6 +1399,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1338,6 +1412,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'PaymentScreen con contexto (features/payments/presentation/pages/payment_screen.dart)',
@@ -1356,6 +1432,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1370,6 +1448,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'OpenQuoteSubmittedDialog con contexto (features/user/presentation/widgets/open_quote_submitted_dialog.dart)',
@@ -1386,6 +1466,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1398,6 +1480,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'ServiceRequestSubmittedDialog con contexto (features/user/presentation/widgets/service_request_submitted_dialog.dart)',
@@ -1414,6 +1498,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1426,6 +1512,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'TestingFeedbackSheet con contexto (features/user/presentation/widgets/testing_feedback_sheet.dart)',
@@ -1442,6 +1530,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1454,6 +1544,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets(
       'WorkerUnavailableDialog con contexto (features/user/presentation/widgets/worker_unavailable_dialog.dart)',
@@ -1475,6 +1567,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1492,6 +1586,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
   testWidgets('ContentFilter con contexto (utils/content_filter.dart)',
       (tester) async {
@@ -1506,6 +1602,8 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1517,5 +1615,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

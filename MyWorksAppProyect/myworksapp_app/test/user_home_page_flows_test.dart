@@ -81,6 +81,8 @@ void main() {
         t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
         await _pasos(t, 2);
       });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     });
   }
 
@@ -106,6 +108,8 @@ void main() {
         await _tap(t, find.text(accion));
         await _pasos(t, 3);
       });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
     });
   }
 
@@ -117,6 +121,8 @@ void main() {
           await _pasos(t, 4);
           await _tap(t, find.text('Omitir'));
         });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('error al cargar servicios y reintento', (t) async {
@@ -131,5 +137,7 @@ void main() {
           await _tap(t, find.text('Reintentar'));
           await _pasos(t, 3);
         });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

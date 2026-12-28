@@ -54,6 +54,8 @@ void main() {
         role: 'trabajador',
         setup: _trabajoActivo,
         script: _resumir);
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('backend caído al resumir no cierra la sesión', (t) async {
@@ -63,6 +65,8 @@ void main() {
       await _resumir(t);
       FakeBackend.instance.failAll = false;
     });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('sesión cerrada en Supabase fuerza logout', (t) async {
@@ -74,6 +78,8 @@ void main() {
       });
       await _resumir(t);
     });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('sin usuario en estado pero con sesión guardada restaura',
@@ -102,5 +108,7 @@ void main() {
       await _pasos(t, 3);
       FakeBackend.instance.failAll = false;
     });
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }

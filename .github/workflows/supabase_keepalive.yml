@@ -28,8 +28,8 @@ jobs:
           VITE_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: |
           config="MyWorksAppProyect/myworksapp_app/lib/core/config/supabase_config.dart"
-          file_url=$(sed -n "s/.*defaultValue: '\\(https:\\/\\/[^']*supabase\\.co\\)'.*/\\1/p" "$config" | head -n 1)
-          file_key=$(sed -n "s/.*defaultValue: '\\(sb_publishable_[^']*\\)'.*/\\1/p" "$config" | head -n 1)
+          file_url=$(sed -n "s/.*defaultValue: '\(https:\/\/[^']*supabase\.co\)'.*/\1/p" "$config" | head -n 1)
+          file_key=$(sed -n "s/.*defaultValue: '\(sb_publishable_[^']*\)'.*/\1/p" "$config" | head -n 1)
           url="${SUPABASE_URL:-${VITE_URL:-$file_url}}"
           key="${SUPABASE_KEY:-${VITE_KEY:-$file_key}}"
           if [ -z "$url" ] || [ -z "$key" ]; then
@@ -47,37 +47,52 @@ jobs:
           SUPABASE_URL: ${{ steps.supabase.outputs.url }}
           SUPABASE_KEY: ${{ steps.supabase.outputs.key }}
         run: |
-          set -e
+          set -uo pipefail   # sin -e: el fallo de curl se evalúa abajo
+
+          probe() {  # imprime "exit_code http_code"
+            local out rc
+            out=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$@")
+            rc=$?
+            echo "$rc $out"
+          }
+
+          diagnose() {  # $1=nombre $2=exit $3=http ; devuelve 0 si OK
+            local name="$1" rc="$2" code="$3"
+            if [ "$rc" -eq 6 ]; then
+              echo "::error ::$name: el dominio no resuelve (DNS/NXDOMAIN, curl 6). El proyecto fue eliminado, pausado de forma que perdió DNS o cambió de ref."
+              return 1
+            elif [ "$rc" -ne 0 ]; then
+              echo "::error ::$name: fallo de red/TLS (curl $rc, HTTP $code)."
+              return 1
+            elif [ "$code" -ge 500 ]; then
+              echo "::error ::$name: el servidor respondió HTTP $code (proyecto pausado, caído o en mantenimiento)."
+              return 1
+            elif [ "$code" = "401" ] || [ "$code" = "403" ]; then
+              echo "::error ::$name: HTTP $code. La clave publicable es inválida o fue rotada."
+              return 1
+            fi
+            echo "$name OK (HTTP $code)"
+            return 0
+          }
 
           echo "== Auth health =="
-          auth_code=$(curl -s -o /dev/null -w "%{http_code}" \
-            "$SUPABASE_URL/auth/v1/health" \
-            -H "apikey: $SUPABASE_KEY")
-          echo "Auth health HTTP: $auth_code"
+          read -r auth_rc auth_code < <(probe "$SUPABASE_URL/auth/v1/health" -H "apikey: $SUPABASE_KEY")
+          fail=0
+          diagnose "Auth" "$auth_rc" "$auth_code" || fail=1
 
           echo "== REST =="
-          rest_code="404"
+          rest_rc=0; rest_code="404"
           for table in perfiles profiles; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" \
-              "$SUPABASE_URL/rest/v1/${table}?select=id&limit=1" \
-              -H "apikey: $SUPABASE_KEY" \
-              -H "Authorization: Bearer $SUPABASE_KEY")
-            echo "REST ${table} HTTP: $code"
-            if [ "$code" != "404" ]; then
-              rest_code="$code"
-              break
-            fi
+            read -r rc code < <(probe "$SUPABASE_URL/rest/v1/${table}?select=id&limit=1" \
+              -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY")
+            echo "REST $table: curl=$rc HTTP=$code"
+            rest_rc="$rc"; rest_code="$code"
+            if [ "$rc" -ne 0 ] || [ "$code" != "404" ]; then break; fi
           done
+          diagnose "REST" "$rest_rc" "$rest_code" || fail=1
 
-          # Consideramos exito cualquier respuesta del servidor que no sea
-          # un fallo de gateway (5xx) o ausencia de conexion (000).
-          if [ "$auth_code" = "000" ] || [ "$auth_code" -ge 500 ]; then
-            echo "::error ::Auth no respondio correctamente (HTTP $auth_code). El proyecto podria estar pausado o caido."
+          if [ "$fail" -ne 0 ]; then
+            echo "::error ::Keep-alive FALLÓ para $SUPABASE_URL. Revisar el dashboard de la organización MathiasAlejandr0."
             exit 1
           fi
-          if [ "$rest_code" = "000" ] || [ "$rest_code" -ge 500 ]; then
-            echo "::error ::REST no respondio correctamente (HTTP $rest_code). El proyecto podria estar pausado o caido."
-            exit 1
-          fi
-
-          echo "Keep-alive OK: el proyecto Supabase esta activo."
+          echo "Keep-alive OK: el proyecto Supabase está activo."

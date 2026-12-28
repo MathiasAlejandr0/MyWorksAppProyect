@@ -116,6 +116,8 @@ void main() {
       setup: _seed,
       script: _recorrer,
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('NotificationsPage con etiquetas de respaldo', (t) async {
@@ -130,6 +132,8 @@ void main() {
       },
       script: _recorrer,
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('NotificationsPage error de carga y reintento', (t) async {
@@ -147,6 +151,8 @@ void main() {
         }
       },
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 
   testWidgets('NotificationsPage sin sesión', (t) async {
@@ -157,5 +163,7 @@ void main() {
       interact: false,
       script: (t) => _pasos(t, 4),
     );
+    expect(t.takeException(), isNull);
+    expect(find.byType(SizedBox), findsOneWidget);
   });
 }
