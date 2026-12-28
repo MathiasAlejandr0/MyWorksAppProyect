@@ -42,9 +42,8 @@ int publishedServiceClp({
   return unit;
 }
 
-/// 8 % de una orden de cambio. Igual que `(monto * 8 + 50) / 100` en Postgres,
-/// que coincide con `round(numeric * 0.08)` para un monto entero.
-int changeOrderFeeClp(int amountClp) => roundHalfAway(amountClp * 8, 100);
+/// 3,5 % (350 bps) de una orden de cambio. Igual que `calcular_comision_clp(monto, 350, 0, NULL)` en Postgres.
+int changeOrderFeeClp(int amountClp) => roundHalfAway(amountClp * 350, 10000);
 
 int changeOrderTotalClp(int amountClp) {
   if (amountClp <= 0) return 0;

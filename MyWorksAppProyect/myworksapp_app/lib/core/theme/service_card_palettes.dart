@@ -66,6 +66,30 @@ class ServiceCardPalette {
           iconBackground: Color(0xFFD8E2EC),
           accent: AppColors.brandNavy,
         );
+      case ServiceCategories.gasfiteria:
+        return const ServiceCardPalette(
+          background: Color(0xFFFFF3E6),
+          iconBackground: Color(0xFFFFE0C2),
+          accent: Color(0xFFD96B1B),
+        );
+      case ServiceCategories.locksmith:
+        return const ServiceCardPalette(
+          background: Color(0xFFF3F1FA),
+          iconBackground: Color(0xFFE3DDF5),
+          accent: Color(0xFF6B52A8),
+        );
+      case ServiceCategories.painting:
+        return const ServiceCardPalette(
+          background: Color(0xFFFDF0F5),
+          iconBackground: Color(0xFFF9DCE8),
+          accent: Color(0xFFC24B7A),
+        );
+      case ServiceCategories.hvac:
+        return const ServiceCardPalette(
+          background: Color(0xFFEAF4FB),
+          iconBackground: Color(0xFFD3E8F7),
+          accent: Color(0xFF2B7BB9),
+        );
       case ServiceCategories.moving:
         return const ServiceCardPalette(
           background: Color(0xFFF3EEFA),

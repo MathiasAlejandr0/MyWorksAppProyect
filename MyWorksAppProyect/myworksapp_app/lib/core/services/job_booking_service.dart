@@ -267,7 +267,7 @@ class JobBookingService {
       longitude: longitude,
       scheduledDate: scheduledDate,
       serviceMetadata: meta,
-      pricingMode: PricingConstants.modeLegacy,
+      pricingMode: PricingConstants.modeFixedPrice,
       paymentStatus: PricingConstants.paymentPending,
       pricingSnapshot: quote.toJson(),
       serviceSkuId: 'tier_$tierOptionId',

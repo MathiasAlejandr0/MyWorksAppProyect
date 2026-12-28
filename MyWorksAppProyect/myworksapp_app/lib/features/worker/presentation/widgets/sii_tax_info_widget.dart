@@ -1,3 +1,4 @@
+import '../../../../core/domain/payout_summary.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:myworksapp/core/theme/app_colors.dart';
@@ -119,6 +120,11 @@ class _SiiTaxInfoWidgetState extends State<SiiTaxInfoWidget> {
                           validator: (value) {
                             if (value == null || value.trim().length < 3) {
                               return 'Ingresa el RUT o la razón social';
+                            }
+                            final trimmed = value.trim();
+                            if (RegExp(r'^[0-9.\-]+-?[0-9kK]$').hasMatch(trimmed) &&
+                                !isValidChileanRut(trimmed)) {
+                              return 'RUT chileno inválido (revisa el dígito verificador)';
                             }
                             return null;
                           },

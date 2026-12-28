@@ -1,3 +1,4 @@
+import '../domain/commission_rules.dart';
 import '../domain/clp_rounding.dart';
 import '../domain/job_charge_preview.dart';
 import '../domain/price_quote.dart';
@@ -30,6 +31,7 @@ class PricingService {
     int? squareMeters,
     int? unitRateClp,
     int transportExtraClp = 0,
+    String? category,
   }) {
     final rate = publishedServiceClp(rate: unitRateClp ?? amountClp);
     final baseTotal = unit == WorkerPriceUnit.perSqm && (squareMeters ?? 0) > 0
@@ -38,15 +40,16 @@ class PricingService {
     final extra = transportExtraClp < 0 ? 0 : transportExtraClp;
     // El servidor cobra la tarifa publicada más traslado si el trabajo queda fuera del radar.
     final subtotal = baseTotal + extra;
-    final fee = serviceFeeFor(subtotal);
+    // Traslado tiene 0% de comisión profesional: la comisión se aplica SOLO sobre baseTotal.
+    final fee = serviceFeeFor(baseTotal, category: category);
     final unitLabel = unit == WorkerPriceUnit.perSqm ? 'por m²' : 'precio fijo';
     final m2 = squareMeters ?? 0;
     final transferNote = extra > 0
         ? ' Incluye ${_formatClp(extra)} de traslado porque el trabajo queda fuera del área cercana.'
         : ' Sin extra de traslado: el trabajo queda dentro del radar.';
     final message = unit == WorkerPriceUnit.perSqm && m2 > 0
-        ? 'Proyecto de $m2 m² × ${_formatClp(rate)}/m².$transferNote La comisión del servicio (5%, mínimo \$1.000) se descuenta del pago al profesional.'
-        : 'Tarifa del profesional ($unitLabel).$transferNote La comisión del servicio (5%, mínimo \$1.000) se descuenta del pago al profesional.';
+        ? 'Proyecto de $m2 m² × ${_formatClp(rate)}/m².$transferNote La comisión por rubro se descuenta solo sobre el servicio (traslado 0% comisión).'
+        : 'Tarifa del profesional ($unitLabel).$transferNote La comisión por rubro se descuenta solo sobre el servicio (traslado 0% comisión).';
     return PriceQuote(
       pricingMode: PricingConstants.modeFixedPrice,
       subtotalClp: subtotal,
@@ -107,7 +110,7 @@ class PricingService {
         'worker_payout_clp': subtotal - fee,
       },
       message:
-          'Precio fijo de referencia del ítem. La comisión del servicio (5%, mínimo \$1.000) se descuenta del profesional.',
+          'Precio fijo de referencia del ítem. La comisión según rubro se descuenta del profesional.',
     );
   }
 
@@ -139,7 +142,7 @@ class PricingService {
         'worker_payout_clp': subtotal - fee,
       },
       message:
-          'Pago adelantado por bloque de $blockHours horas. La comisión del servicio (5%, mínimo \$1.000) se descuenta del profesional.',
+          'Pago adelantado por bloque de $blockHours horas. La comisión según rubro se descuenta del profesional.',
     );
   }
 
@@ -148,12 +151,12 @@ class PricingService {
     required int visitFeeClp,
     String? comunaKey,
     int transportExtraClp = 0,
+    String? category,
   }) {
     final extra = transportExtraClp < 0 ? 0 : transportExtraClp;
-    // El servidor cobra `tarifa_visita + recargo_traslado`, sin comisión extra
-    // al cliente. Si el total no coincide, Webpay no abre.
     final subtotal = visitFeeClp + extra;
-    final fee = serviceFeeFor(subtotal);
+    // Traslado tiene 0% comisión profesional: comisión solo sobre visitFeeClp.
+    final fee = serviceFeeFor(visitFeeClp, category: category);
     return PriceQuote(
       pricingMode: PricingConstants.modeFixedPrice,
       subtotalClp: subtotal,
@@ -220,8 +223,14 @@ class PricingService {
   static const double serviceFeeRate = 0.05;
   static const int minServiceFeeClp = 1000;
 
-  int serviceFeeFor(int amountClp) {
+  int serviceFeeFor(int amountClp, {String? category}) {
     if (amountClp <= 0) return 0;
+    if (category != null && category.isNotEmpty) {
+      return CommercialPolicyV1.workerCommissionFor(
+        serviceClp: amountClp,
+        category: category,
+      );
+    }
     final percent = roundHalfAway(amountClp * 5, 100);
     final withMinimum = percent < minServiceFeeClp ? minServiceFeeClp : percent;
     return withMinimum > amountClp ? amountClp : withMinimum;

@@ -1,3 +1,4 @@
+import '../../../../core/domain/payout_summary.dart';
 import 'package:myworksapp/core/utils/santiago_time.dart';
 import 'package:intl/intl.dart';
 import 'package:myworksapp/core/utils/error_handler.dart';
@@ -107,7 +108,27 @@ class _WorkerVerificationCardState extends State<WorkerVerificationCard> {
     setState(() => _saving = true);
     var storedNote = note;
     try {
+      final rutMatch = RegExp(r'\b\d{1,2}\.?\d{3}\.?\d{3}-?[0-9kK]\b').firstMatch(note);
+      if (rutMatch != null && !isValidChileanRut(rutMatch.group(0)!)) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('El RUT ingresado no es válido. Revisa el dígito verificador.')),
+          );
+        }
+        return;
+      }
       if (_preview != null) {
+        final bytes = _preview!;
+        final isJpeg = bytes.length >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF;
+        final isPng = bytes.length >= 4 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47;
+        if (!isJpeg && !isPng) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('El documento debe ser una imagen JPEG o PNG válida.')),
+            );
+          }
+          return;
+        }
         final path = '${widget.userId}/documento.jpg';
         await supabase.storage.from('verificacion-profesional').uploadBinary(
               path,

@@ -20,14 +20,18 @@ class PricingGuardService {
   /// Rango de precios recomendado por servicio (en CLP)
   /// Estos valores son estimaciones y pueden ajustarse según datos reales
   static const Map<String, PriceRange> defaultPriceRanges = {
-    'limpieza': PriceRange(min: 15000, max: 50000, average: 25000),
-    'plomeria': PriceRange(min: 25000, max: 80000, average: 45000),
-    'electricidad': PriceRange(min: 30000, max: 100000, average: 60000),
-    'construccion': PriceRange(min: 50000, max: 200000, average: 100000),
-    'jardineria': PriceRange(min: 20000, max: 60000, average: 35000),
-    'montaje': PriceRange(min: 20000, max: 70000, average: 40000),
-    'mudanza': PriceRange(min: 40000, max: 150000, average: 80000),
-    'support_it': PriceRange(min: 20000, max: 60000, average: 35000),
+    'limpieza': PriceRange(min: 15000, max: 65000, average: 45000),
+    'plomeria': PriceRange(min: 25000, max: 90000, average: 48000),
+    'gasfiteria': PriceRange(min: 35000, max: 140000, average: 60000),
+    'electricidad': PriceRange(min: 24000, max: 100000, average: 48000),
+    'construccion': PriceRange(min: 38000, max: 250000, average: 120000),
+    'jardineria': PriceRange(min: 20000, max: 95000, average: 65000),
+    'ensamblaje': PriceRange(min: 20000, max: 75000, average: 45000),
+    'mudanza': PriceRange(min: 35000, max: 150000, average: 85000),
+    'soporte_tecnico': PriceRange(min: 20000, max: 70000, average: 45000),
+    'pintura': PriceRange(min: 40000, max: 250000, average: 80000),
+    'cerrajeria': PriceRange(min: 25000, max: 80000, average: 45000),
+    'climatizacion': PriceRange(min: 50000, max: 250000, average: 90000),
   };
 
   /// Verifica si un precio es extremo y retorna una alerta si es necesario

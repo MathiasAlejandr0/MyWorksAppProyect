@@ -61,7 +61,7 @@ class ChangeOrderService {
     return order;
   }
 
-  /// Cotización del cobro extra (monto + fee plataforma 8%).
+  /// Cotización del cobro extra (monto + tarifa cliente 3,5%).
   PriceQuote buildQuote(ChangeOrderModel order) {
     final fee = changeOrderFeeClp(order.montoClp);
     return PriceQuote(
@@ -97,19 +97,7 @@ class ChangeOrderService {
     if (job == null) throw AppError.notFound('Trabajo no encontrado');
     if (job.userId != clientUserId) throw AppError.permission('Sin permiso');
 
-    await _repository.update(ChangeOrderModel(
-      id: order.id,
-      jobId: order.jobId,
-      workerId: order.workerId,
-      tipo: order.tipo,
-      titulo: order.titulo,
-      descripcion: order.descripcion,
-      montoClp: order.montoClp,
-      estado: PricingConstants.changeOrderRejected,
-      paymentId: order.paymentId,
-      createdAt: order.createdAt,
-      respondedAt: DateTime.now(),
-    ));
+    await _repository.reject(order.id);
 
     if (job.status == PricingConstants.jobPausedChangeOrder) {
       await _stateMachine.transitionTo(
