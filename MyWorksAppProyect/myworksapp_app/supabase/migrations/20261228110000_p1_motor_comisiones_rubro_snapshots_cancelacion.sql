@@ -876,4 +876,127 @@ GRANT EXECUTE ON FUNCTION public.tarifa_cliente_orden_cambio_clp(text, integer, 
 REVOKE ALL ON FUNCTION public.comision_profesional_orden_cambio_clp(text, integer, integer) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.comision_profesional_orden_cambio_clp(text, integer, integer) TO authenticated, service_role;
 
+-- N-02: registrar el monto neto devuelto y la retención por cancelación.
+-- pagos.monto conserva el importe original cobrado.
+ALTER TABLE public.pagos
+  ADD COLUMN IF NOT EXISTS monto_reembolsado_clp integer NULL,
+  ADD COLUMN IF NOT EXISTS monto_retenido_cancelacion_clp integer NULL,
+  ADD COLUMN IF NOT EXISTS compensacion_cancelacion_clp integer NULL;
+
+ALTER TABLE public.pagos
+  DROP CONSTRAINT IF EXISTS pagos_montos_reembolso_chk;
+ALTER TABLE public.pagos
+  ADD CONSTRAINT pagos_montos_reembolso_chk CHECK (
+    (monto_reembolsado_clp IS NULL OR (monto_reembolsado_clp > 0 AND monto_reembolsado_clp <= monto))
+    AND (monto_retenido_cancelacion_clp IS NULL OR monto_retenido_cancelacion_clp >= 0)
+    AND (compensacion_cancelacion_clp IS NULL OR compensacion_cancelacion_clp >= 0)
+  );
+
+-- Fija de forma atómica el plan de reembolso de todos los cobros antes de llamar a Transbank.
+-- Un reintento reutiliza el plan guardado.
+CREATE OR REPLACE FUNCTION public.fijar_plan_reembolso_cancelacion(
+  p_id_trabajo text,
+  p_plan jsonb
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+  v_pago public.pagos;
+  v_item jsonb;
+  v_count integer;
+  v_saved integer;
+  v_refund integer;
+  v_retained integer;
+  v_comp integer;
+BEGIN
+  IF COALESCE(auth.role(), '') <> 'service_role' THEN
+    RAISE EXCEPTION 'forbidden';
+  END IF;
+
+  PERFORM 1 FROM public.trabajos WHERE id::text = p_id_trabajo FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Trabajo no encontrado';
+  END IF;
+
+  PERFORM 1 FROM public.pagos
+  WHERE id_trabajo::text = p_id_trabajo
+    AND tipo_pago IN ('principal', 'orden_cambio', 'horas_extra')
+    AND estado IN ('autorizado', 'retenido')
+  FOR UPDATE;
+
+  SELECT count(*), count(*) FILTER (WHERE monto_retenido_cancelacion_clp IS NOT NULL)
+    INTO v_count, v_saved
+  FROM public.pagos
+  WHERE id_trabajo::text = p_id_trabajo
+    AND tipo_pago IN ('principal', 'orden_cambio', 'horas_extra')
+    AND estado IN ('autorizado', 'retenido');
+
+  IF v_saved > 0 THEN
+    IF v_saved <> v_count THEN
+      RAISE EXCEPTION 'El plan de reembolso no coincide con los cobros pendientes';
+    END IF;
+  ELSE
+    IF p_plan IS NULL OR jsonb_typeof(p_plan) <> 'array' OR jsonb_array_length(p_plan) <> v_count OR v_count = 0 THEN
+      RAISE EXCEPTION 'El plan de reembolso no coincide con los cobros pendientes';
+    END IF;
+
+    FOR v_item IN SELECT value FROM jsonb_array_elements(p_plan)
+    LOOP
+      SELECT * INTO v_pago
+      FROM public.pagos
+      WHERE id::text = v_item ->> 'id'
+        AND id_trabajo::text = p_id_trabajo
+        AND tipo_pago IN ('principal', 'orden_cambio', 'horas_extra')
+        AND estado IN ('autorizado', 'retenido');
+      IF NOT FOUND THEN
+        RAISE EXCEPTION 'Cobro no encontrado en el plan de reembolso';
+      END IF;
+      IF v_pago.monto_retenido_cancelacion_clp IS NOT NULL THEN
+        RAISE EXCEPTION 'Cobro duplicado en el plan de reembolso';
+      END IF;
+
+      v_refund := (v_item ->> 'reembolso')::integer;
+      v_retained := (v_item ->> 'retenido')::integer;
+      v_comp := (v_item ->> 'compensacion')::integer;
+      IF v_refund IS NULL OR v_retained IS NULL OR v_comp IS NULL
+         OR v_refund <= 0 OR v_retained < 0 OR v_comp < 0 OR v_comp > v_retained
+         OR (v_item ->> 'monto')::numeric IS DISTINCT FROM v_pago.monto::numeric
+         OR v_refund + v_retained <> round(v_pago.monto::numeric) THEN
+        RAISE EXCEPTION 'Monto de reembolso inválido';
+      END IF;
+
+      -- Compatibilidad: un reembolso anterior ya solicitado sin detalle fue por el total.
+      IF v_pago.reembolso_solicitado_en IS NOT NULL AND v_pago.monto_reembolsado_clp IS NULL THEN
+        RAISE EXCEPTION 'Existe un reembolso anterior pendiente de registrar; requiere revisión';
+      END IF;
+
+      UPDATE public.pagos
+      SET monto_reembolsado_clp = v_refund,
+          monto_retenido_cancelacion_clp = v_retained,
+          compensacion_cancelacion_clp = v_comp
+      WHERE id = v_pago.id;
+    END LOOP;
+  END IF;
+
+  RETURN (
+    SELECT COALESCE(jsonb_agg(jsonb_build_object(
+      'id', p.id,
+      'reembolso', p.monto_reembolsado_clp,
+      'retenido', p.monto_retenido_cancelacion_clp,
+      'compensacion', p.compensacion_cancelacion_clp
+    ) ORDER BY p.creado_en, p.id), '[]'::jsonb)
+    FROM public.pagos p
+    WHERE p.id_trabajo::text = p_id_trabajo
+      AND p.tipo_pago IN ('principal', 'orden_cambio', 'horas_extra')
+      AND p.estado IN ('autorizado', 'retenido')
+  );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.fijar_plan_reembolso_cancelacion(text, jsonb) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.fijar_plan_reembolso_cancelacion(text, jsonb) TO service_role;
+
 COMMIT;

@@ -213,6 +213,11 @@ BEGIN
     RAISE EXCEPTION 'no autenticado';
   END IF;
 
+  -- Valores documentados en docs/ARQUITECTURA_MODALIDADES_COBRO.md.
+  IF v_tipo NOT IN ('extra_work', 'materials', 'overtime', 'hidden_damage') THEN
+    RAISE EXCEPTION 'Tipo de orden de cambio no permitido';
+  END IF;
+
   IF length(v_titulo) < 3 THEN
     RAISE EXCEPTION 'El título del cobro adicional debe tener al menos 3 caracteres';
   END IF;
@@ -234,6 +239,19 @@ BEGIN
     RAISE EXCEPTION 'Solo el profesional asignado puede solicitar cobros adicionales';
   END IF;
 
+  IF v_job.id_trabajador IS NULL THEN
+    RAISE EXCEPTION 'El trabajo no tiene un profesional asignado';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1
+    FROM public.disputas d
+    WHERE d.id_trabajo::text = v_job.id::text
+      AND public.disputa_esta_activa(d.estado)
+  ) THEN
+    RAISE EXCEPTION 'Hay una disputa abierta; no se pueden solicitar cobros adicionales';
+  END IF;
+
   IF v_job.estado IS DISTINCT FROM 'en_curso' THEN
     RAISE EXCEPTION 'Solo se pueden solicitar cobros adicionales con el trabajo en curso';
   END IF;
@@ -250,7 +268,7 @@ BEGIN
   INSERT INTO public.ordenes_cambio (
     id, id_trabajo, id_trabajador, tipo, titulo, descripcion, monto_clp, estado, creado_en
   ) VALUES (
-    v_id, v_job.id, v_uid, v_tipo, v_titulo, v_desc, p_monto_clp, 'pendiente_cliente', v_ahora
+    v_id, v_job.id, v_job.id_trabajador, v_tipo, v_titulo, v_desc, p_monto_clp, 'pendiente_cliente', v_ahora
   )
   RETURNING * INTO v_order;
 
