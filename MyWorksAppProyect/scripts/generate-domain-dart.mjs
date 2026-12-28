@@ -71,6 +71,7 @@ const jobs = extractObject('JobStatuses');
 const payments = extractObject('PaymentStatuses');
 const pricing = extractObject('PricingModes');
 const disputes = extractObject('DisputeStatuses');
+const serviceCategories = extractObject('ServiceCategories');
 const active = extractActiveStatuses();
 
 const header = `// GENERATED CODE - do not edit by hand.
@@ -119,6 +120,22 @@ const body = [
     'Dispute statuses - generated from shared/src/domain.ts',
   ),
   activeBlock,
+  dartConstClass(
+    'GeneratedServiceCategories',
+    serviceCategories,
+    '12 canonical service categories - generated from shared/src/domain.ts',
+  ),
+  `/// Ordered list of the 12 canonical service category slugs.
+class GeneratedServiceCategoryList {
+  GeneratedServiceCategoryList._();
+
+  static const List<String> values = [
+${serviceCategories.map((e) => `    '${e.value}',`).join('\n')}
+  ];
+
+  static bool contains(String category) => values.contains(category);
+}
+`,
 ].join('\n');
 
 fs.mkdirSync(path.dirname(outPath), { recursive: true });

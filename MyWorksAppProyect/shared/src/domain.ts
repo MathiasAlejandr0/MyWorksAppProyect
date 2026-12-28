@@ -101,3 +101,71 @@ export type DisputeStatus =
   (typeof DisputeStatuses)[keyof typeof DisputeStatuses];
 
 export const DISPUTE_STATUSES = Object.values(DisputeStatuses);
+
+// —— Service categories (12 rubros canónicos — fuente única de verdad) ——
+export const ServiceCategories = {
+  ensamblaje: 'ensamblaje',
+  electricidad: 'electricidad',
+  plomeria: 'plomeria',
+  gasfiteria: 'gasfiteria',
+  limpieza: 'limpieza',
+  pintura: 'pintura',
+  jardineria: 'jardineria',
+  cerrajeria: 'cerrajeria',
+  construccion: 'construccion',
+  soporteTecnico: 'soporte_tecnico',
+  mudanza: 'mudanza',
+  climatizacion: 'climatizacion',
+} as const;
+
+export type ServiceCategoryId =
+  (typeof ServiceCategories)[keyof typeof ServiceCategories];
+
+export const SERVICE_CATEGORIES: readonly ServiceCategoryId[] = [
+  ServiceCategories.ensamblaje,
+  ServiceCategories.electricidad,
+  ServiceCategories.plomeria,
+  ServiceCategories.gasfiteria,
+  ServiceCategories.limpieza,
+  ServiceCategories.pintura,
+  ServiceCategories.jardineria,
+  ServiceCategories.cerrajeria,
+  ServiceCategories.construccion,
+  ServiceCategories.soporteTecnico,
+  ServiceCategories.mudanza,
+  ServiceCategories.climatizacion,
+] as const;
+
+export const SERVICE_CATEGORY_LABELS: Record<ServiceCategoryId, string> = {
+  ensamblaje: 'Armado',
+  electricidad: 'Electricidad',
+  plomeria: 'Plomería',
+  gasfiteria: 'Gasfitería',
+  limpieza: 'Limpieza',
+  pintura: 'Pintura',
+  jardineria: 'Jardinería',
+  cerrajeria: 'Cerrajería',
+  construccion: 'Construcción',
+  soporte_tecnico: 'Soporte técnico',
+  mudanza: 'Mudanza',
+  climatizacion: 'Climatización',
+};
+
+export const SERVICE_CATEGORY_PROFESSIONS: Record<ServiceCategoryId, string> = {
+  ensamblaje: 'Armador',
+  electricidad: 'Electricista',
+  plomeria: 'Plomero',
+  gasfiteria: 'Gasfíter SEC',
+  limpieza: 'Limpieza',
+  pintura: 'Pintor',
+  jardineria: 'Jardinero',
+  cerrajeria: 'Cerrajero',
+  construccion: 'Constructor',
+  soporte_tecnico: 'Técnico TI',
+  mudanza: 'Mudanza',
+  climatizacion: 'Técnico Climatización',
+};
+
+export function isServiceCategoryId(value: string): value is ServiceCategoryId {
+  return (SERVICE_CATEGORIES as readonly string[]).includes(value);
+}
