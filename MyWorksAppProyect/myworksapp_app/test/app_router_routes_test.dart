@@ -81,8 +81,7 @@ void main() {
           interact: false,
           appRoute: route,
         );
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
       });
     }
   }
@@ -98,8 +97,7 @@ void main() {
           interact: false,
           appRoute: route,
         );
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
       });
     }
   }

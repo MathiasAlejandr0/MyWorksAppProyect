@@ -94,8 +94,7 @@ void main() {
       await _tap(t, find.text('Guardar cuenta'));
       await _pasos(t, 3);
     });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('guardado con error y sin cuenta previa', (t) async {
@@ -110,8 +109,7 @@ void main() {
       await _tap(t, find.text('Guardar cuenta'));
       await _pasos(t, 3);
     });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('la carga falla', (t) async {
@@ -120,8 +118,7 @@ void main() {
         role: 'trabajador',
         setup: (b) => b.failing.add('cobros_profesional'),
         script: (t) => _pasos(t, 4));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin sesión no carga ni guarda', (t) async {
@@ -130,7 +127,6 @@ void main() {
       await _pasos(t, 3);
       await _tap(t, find.text('Guardar cuenta'));
     });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

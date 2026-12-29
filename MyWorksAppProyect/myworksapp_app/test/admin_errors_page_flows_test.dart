@@ -130,8 +130,7 @@ void main() {
   testWidgets('incidencias con filas', (t) async {
     await smokeWidget(t, () => const AdminErrorsPage(),
         interact: false, role: 'admin', setup: _seed, script: _recorrido);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('incidencias vacías', (t) async {
@@ -141,8 +140,7 @@ void main() {
       b.seed('acciones_pendientes', []);
       b.seed('eventos_abuso', []);
     }, script: _recorrido);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('falla la carga de abuso', (t) async {
@@ -154,7 +152,6 @@ void main() {
           b.failing.add('eventos_abuso');
         },
         script: (t) => _pasos(t, 5));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

@@ -107,47 +107,41 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.AppMapTiles(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('MapTileCredits completo (core/map/app_map_tiles.dart)',
       (tester) async {
     await smokeWidget(
         tester, () => f0.MapTileCredits(alignment: Alignment.center),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('MapTileCredits mínimo (core/map/app_map_tiles.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.MapTileCredits(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'HelpCenterPage completo (core/presentation/pages/help_center_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.HelpCenterPage(userRole: 'id-1'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'HelpCenterPage mínimo (core/presentation/pages/help_center_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.HelpCenterPage(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'MaintenancePage completo (core/presentation/pages/maintenance_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.MaintenancePage(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('AppGuidedTour completo (core/widgets/app_guided_tour.dart)',
       (tester) async {
@@ -161,8 +155,7 @@ void main() {
             badgeLabel: 'id-1'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('AppGuidedTour mínimo (core/widgets/app_guided_tour.dart)',
       (tester) async {
@@ -175,8 +168,7 @@ void main() {
             onComplete: () async {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ConfirmationDialog completo (core/widgets/confirmation_dialog.dart)',
@@ -192,8 +184,7 @@ void main() {
             isDestructive: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ConfirmationDialog mínimo (core/widgets/confirmation_dialog.dart)',
@@ -204,16 +195,14 @@ void main() {
             title: 'id-1', message: 'id-1', onConfirm: () {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'CancelJobDialog completo (core/widgets/confirmation_dialog.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.CancelJobDialog(onConfirm: () {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('DemoTourOverlay completo (core/widgets/demo_tour_overlay.dart)',
       (tester) async {
@@ -224,8 +213,7 @@ void main() {
             steps: [f3.GuidedTourStep(title: 'id-1', description: 'id-1')]),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppAuthScaffold completo (core/widgets/design_system/app_auth_scaffold.dart)',
@@ -239,8 +227,7 @@ void main() {
             badge: 'id-1'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppAuthScaffold mínimo (core/widgets/design_system/app_auth_scaffold.dart)',
@@ -251,8 +238,7 @@ void main() {
             title: 'id-1', subtitle: 'id-1', child: const SizedBox()),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppBrandLogo completo (core/widgets/design_system/app_brand_logo.dart)',
@@ -267,24 +253,21 @@ void main() {
             forceOnLight: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppBrandLogo mínimo (core/widgets/design_system/app_brand_logo.dart)',
       (tester) async {
     await smokeWidget(tester, () => f7.AppBrandLogo(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppBrandFooter completo (core/widgets/design_system/app_brand_logo.dart)',
       (tester) async {
     await smokeWidget(tester, () => f7.AppBrandFooter(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppGradientAppBar completo (core/widgets/design_system/app_gradient_app_bar.dart)',
@@ -300,16 +283,14 @@ void main() {
             centerTitle: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppGradientAppBar mínimo (core/widgets/design_system/app_gradient_app_bar.dart)',
       (tester) async {
     await smokeWidget(tester, () => f8.AppGradientAppBar(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('AppleCard completo (core/widgets/design_system/apple_card.dart)',
       (tester) async {
@@ -327,15 +308,13 @@ void main() {
             enablePressEffect: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('AppleCard mínimo (core/widgets/design_system/apple_card.dart)',
       (tester) async {
     await smokeWidget(tester, () => f9.AppleCard(child: const SizedBox()),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AuthSoftBackground completo (core/widgets/design_system/auth_soft_background.dart)',
@@ -346,8 +325,7 @@ void main() {
             child: const SizedBox(), showDecorations: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AuthSoftBackground mínimo (core/widgets/design_system/auth_soft_background.dart)',
@@ -355,8 +333,7 @@ void main() {
     await smokeWidget(
         tester, () => f11.AuthSoftBackground(child: const SizedBox()),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'BrandPrimaryButton completo (core/widgets/design_system/auth_soft_background.dart)',
@@ -367,8 +344,7 @@ void main() {
             label: 'id-1', onPressed: () {}, isLoading: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'BrandPrimaryButton mínimo (core/widgets/design_system/auth_soft_background.dart)',
@@ -376,8 +352,7 @@ void main() {
     await smokeWidget(
         tester, () => f11.BrandPrimaryButton(label: 'id-1', onPressed: () {}),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'BrandLabeledField completo (core/widgets/design_system/auth_soft_background.dart)',
@@ -385,8 +360,7 @@ void main() {
     await smokeWidget(tester,
         () => f11.BrandLabeledField(label: 'id-1', child: const SizedBox()),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'BeforeAfterSlider completo (core/widgets/design_system/before_after_slider.dart)',
@@ -400,8 +374,7 @@ void main() {
             height: 1.0),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'BeforeAfterSlider mínimo (core/widgets/design_system/before_after_slider.dart)',
@@ -412,8 +385,7 @@ void main() {
             beforeImageUrl: 'id-1', afterImageUrl: 'id-1'),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'DangerButton completo (core/widgets/design_system/danger_button.dart)',
@@ -428,16 +400,14 @@ void main() {
             outlined: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'DangerButton mínimo (core/widgets/design_system/danger_button.dart)',
       (tester) async {
     await smokeWidget(tester, () => f13.DangerButton(label: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EmptyStateWidget completo (core/widgets/design_system/empty_state_widget.dart)',
@@ -455,8 +425,7 @@ void main() {
             iconColor: const Color(0xFF000000)),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EmptyStateWidget mínimo (core/widgets/design_system/empty_state_widget.dart)',
@@ -464,8 +433,7 @@ void main() {
     await smokeWidget(
         tester, () => f14.EmptyStateWidget(icon: Icons.star, title: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ErrorStateWidget completo (core/widgets/design_system/error_state_widget.dart)',
@@ -480,16 +448,14 @@ void main() {
             icon: Icons.star),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ErrorStateWidget mínimo (core/widgets/design_system/error_state_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f15.ErrorStateWidget(title: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LiveWorkerRadarWidget completo (core/widgets/design_system/live_worker_radar_widget.dart)',
@@ -501,8 +467,7 @@ void main() {
             city: 'id-1'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LiveWorkerRadarWidget mínimo (core/widgets/design_system/live_worker_radar_widget.dart)',
@@ -513,16 +478,14 @@ void main() {
             workers: [f17.WorkerModel.fromMap(sampleWorkerModel)]),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'HowItWorksCard completo (core/widgets/design_system/loading_skeleton.dart)',
       (tester) async {
     await smokeWidget(tester, () => f18.HowItWorksCard(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LoadingSkeleton completo (core/widgets/design_system/loading_skeleton.dart)',
@@ -533,72 +496,63 @@ void main() {
             width: 1.0, height: 1.0, borderRadius: BorderRadius.zero),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LoadingSkeleton mínimo (core/widgets/design_system/loading_skeleton.dart)',
       (tester) async {
     await smokeWidget(tester, () => f18.LoadingSkeleton(height: 1.0),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ListItemSkeleton completo (core/widgets/design_system/loading_skeleton.dart)',
       (tester) async {
     await smokeWidget(tester, () => f18.ListItemSkeleton(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobListSkeleton completo (core/widgets/design_system/loading_skeleton.dart)',
       (tester) async {
     await smokeWidget(tester, () => f18.JobListSkeleton(itemCount: 1),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobListSkeleton mínimo (core/widgets/design_system/loading_skeleton.dart)',
       (tester) async {
     await smokeWidget(tester, () => f18.JobListSkeleton(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'MeshGradientBackdrop completo (core/widgets/design_system/mesh_gradient_backdrop.dart)',
       (tester) async {
     await smokeWidget(tester, () => f19.MeshGradientBackdrop(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'MyWorksGuaranteeBadge completo (core/widgets/design_system/myworks_guarantee_badge.dart)',
       (tester) async {
     await smokeWidget(tester, () => f20.MyWorksGuaranteeBadge(compact: true),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'MyWorksGuaranteeBadge mínimo (core/widgets/design_system/myworks_guarantee_badge.dart)',
       (tester) async {
     await smokeWidget(tester, () => f20.MyWorksGuaranteeBadge(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ProWorkerBadge completo (core/widgets/design_system/myworks_guarantee_badge.dart)',
       (tester) async {
     await smokeWidget(tester, () => f20.ProWorkerBadge(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'NoWorkersEmptyState completo (core/widgets/design_system/no_workers_empty_state.dart)',
@@ -613,16 +567,14 @@ void main() {
             onExpandSearch: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'NoWorkersEmptyState mínimo (core/widgets/design_system/no_workers_empty_state.dart)',
       (tester) async {
     await smokeWidget(tester, () => f21.NoWorkersEmptyState(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PredictiveTrustMeterWidget completo (core/widgets/design_system/predictive_trust_meter.dart)',
@@ -633,16 +585,14 @@ void main() {
             score: 1.0, fairPriceIndex: 'id-1', reviewsCount: 1),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PredictiveTrustMeterWidget mínimo (core/widgets/design_system/predictive_trust_meter.dart)',
       (tester) async {
     await smokeWidget(tester, () => f22.PredictiveTrustMeterWidget(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PremiumGlyph completo (core/widgets/design_system/premium_glyphs.dart)',
@@ -655,8 +605,7 @@ void main() {
             color: const Color(0xFF000000)),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PremiumGlyph mínimo (core/widgets/design_system/premium_glyphs.dart)',
@@ -664,8 +613,7 @@ void main() {
     await smokeWidget(
         tester, () => f23.PremiumGlyph(kind: f23.PremiumGlyphKind.values.first),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PrimaryButton completo (core/widgets/design_system/primary_button.dart)',
@@ -681,16 +629,14 @@ void main() {
             height: 1.0),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PrimaryButton mínimo (core/widgets/design_system/primary_button.dart)',
       (tester) async {
     await smokeWidget(tester, () => f24.PrimaryButton(label: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ResponsiveShell completo (core/widgets/design_system/responsive_shell.dart)',
@@ -698,8 +644,7 @@ void main() {
     await smokeWidget(
         tester, () => f25.ResponsiveShell(child: const SizedBox()),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'SecondaryButton completo (core/widgets/design_system/secondary_button.dart)',
@@ -714,16 +659,14 @@ void main() {
             width: 1.0),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'SecondaryButton mínimo (core/widgets/design_system/secondary_button.dart)',
       (tester) async {
     await smokeWidget(tester, () => f26.SecondaryButton(label: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServiceCard completo (core/widgets/design_system/service_card.dart)',
@@ -745,8 +688,7 @@ void main() {
             categoryKey: 'id-1'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServiceCard mínimo (core/widgets/design_system/service_card.dart)',
@@ -754,8 +696,7 @@ void main() {
     await smokeWidget(
         tester, () => f27.ServiceCard(name: 'id-1', icon: Icons.star),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServiceCard.fromService completo (core/widgets/design_system/service_card.dart)',
@@ -768,8 +709,7 @@ void main() {
             compact: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServiceCard.fromService mínimo (core/widgets/design_system/service_card.dart)',
@@ -781,8 +721,7 @@ void main() {
             onTap: () {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServicePinDialog completo (core/widgets/design_system/service_pin_dialog.dart)',
@@ -793,16 +732,14 @@ void main() {
             title: 'id-1', subtitle: 'id-1', serverError: 'id-1'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServicePinDialog mínimo (core/widgets/design_system/service_pin_dialog.dart)',
       (tester) async {
     await smokeWidget(tester, () => f30.ServicePinDialog(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'SocialAuthButtons completo (core/widgets/design_system/social_auth_buttons.dart)',
@@ -813,8 +750,7 @@ void main() {
             isLoading: true, onGoogle: () {}, onApple: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'SocialAuthButtons mínimo (core/widgets/design_system/social_auth_buttons.dart)',
@@ -822,16 +758,14 @@ void main() {
     await smokeWidget(
         tester, () => f31.SocialAuthButtons(isLoading: true, onGoogle: () {}),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'SpatialEmergencyPulseDialog completo (core/widgets/design_system/spatial_emergency_pulse.dart)',
       (tester) async {
     await smokeWidget(tester, () => f32.SpatialEmergencyPulseDialog(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'StatusBadge completo (core/widgets/design_system/status_badge.dart)',
@@ -839,24 +773,21 @@ void main() {
     await smokeWidget(
         tester, () => f33.StatusBadge(status: 'id-1', compact: true),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'StatusBadge mínimo (core/widgets/design_system/status_badge.dart)',
       (tester) async {
     await smokeWidget(tester, () => f33.StatusBadge(status: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WebAiAssistantWidget completo (core/widgets/design_system/web_ai_assistant_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f34.WebAiAssistantWidget(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerCard completo (core/widgets/design_system/worker_card.dart)',
@@ -884,39 +815,34 @@ void main() {
             margin: EdgeInsets.zero),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('WorkerCard mínimo (core/widgets/design_system/worker_card.dart)',
       (tester) async {
     await smokeWidget(
         tester, () => f35.WorkerCard(name: 'id-1', profession: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'NoJobsEmptyState completo (core/widgets/empty_state_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f36.NoJobsEmptyState(onCreateJob: () {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('NoJobsEmptyState mínimo (core/widgets/empty_state_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f36.NoJobsEmptyState(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'NoWorkersEmptyState completo (core/widgets/empty_state_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f36.NoWorkersEmptyState(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'NoSearchResultsEmptyState completo (core/widgets/empty_state_widget.dart)',
@@ -924,31 +850,27 @@ void main() {
     await smokeWidget(
         tester, () => f36.NoSearchResultsEmptyState(onClearFilters: () {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'NoSearchResultsEmptyState mínimo (core/widgets/empty_state_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f36.NoSearchResultsEmptyState(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('ErrorDisplayWidget completo (core/widgets/error_widget.dart)',
       (tester) async {
     await smokeWidget(
         tester, () => f37.ErrorDisplayWidget(message: 'id-1', onRetry: () {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('ErrorDisplayWidget mínimo (core/widgets/error_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f37.ErrorDisplayWidget(message: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EscrowCheckoutSheet completo (core/widgets/escrow_checkout_sheet.dart)',
@@ -963,8 +885,7 @@ void main() {
             changeOrderId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EscrowCheckoutSheet mínimo (core/widgets/escrow_checkout_sheet.dart)',
@@ -976,8 +897,7 @@ void main() {
             quote: f39.PriceQuote.fromJson(samplePriceQuote)),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidencePhotoImage completo (core/widgets/evidence_photo_image.dart)',
@@ -988,16 +908,14 @@ void main() {
             photo: f41.JobPhotoModel.fromMap(sampleJobPhotoModel)),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'BrokenEvidencePlaceholder completo (core/widgets/evidence_photo_image.dart)',
       (tester) async {
     await smokeWidget(tester, () => f40.BrokenEvidencePlaceholder(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'HourlyBlockSelector completo (core/widgets/hourly_block_selector.dart)',
@@ -1005,8 +923,7 @@ void main() {
     await smokeWidget(tester,
         () => f42.HourlyBlockSelector(selectedHours: 1, onChanged: (_) {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('JobLocationMap completo (core/widgets/job_location_map.dart)',
       (tester) async {
@@ -1020,16 +937,14 @@ void main() {
             onTap: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('JobLocationMap mínimo (core/widgets/job_location_map.dart)',
       (tester) async {
     await smokeWidget(
         tester, () => f43.JobLocationMap(latitude: 1.0, longitude: 1.0),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('ActionButton completo (core/widgets/loading/action_button.dart)',
       (tester) async {
@@ -1045,36 +960,31 @@ void main() {
             icon: Icons.star),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('ActionButton mínimo (core/widgets/loading/action_button.dart)',
       (tester) async {
     await smokeWidget(tester, () => f44.ActionButton(label: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('GlobalLoader completo (core/widgets/loading/global_loader.dart)',
       (tester) async {
     await smokeWidget(tester, () => f45.GlobalLoader(child: const SizedBox()),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('LoadingWidget completo (core/widgets/loading_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f46.LoadingWidget(message: 'id-1'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('LoadingWidget mínimo (core/widgets/loading_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f46.LoadingWidget(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LocationPickerWidget completo (core/widgets/location_picker_widget.dart)',
@@ -1085,8 +995,7 @@ void main() {
             onLocationSelected: (_, __, ___) {}, initialAddress: 'id-1'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LocationPickerWidget mínimo (core/widgets/location_picker_widget.dart)',
@@ -1094,8 +1003,7 @@ void main() {
     await smokeWidget(tester,
         () => f47.LocationPickerWidget(onLocationSelected: (_, __, ___) {}),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LocationStatusCard completo (core/widgets/location_picker_widget.dart)',
@@ -1112,8 +1020,7 @@ void main() {
             onRefresh: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LocationStatusCard mínimo (core/widgets/location_picker_widget.dart)',
@@ -1126,8 +1033,7 @@ void main() {
             hasCoords: true),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'NotificationListenerScope completo (core/widgets/notification_listener_scope.dart)',
@@ -1135,8 +1041,7 @@ void main() {
     await smokeWidget(
         tester, () => f48.NotificationListenerScope(child: const SizedBox()),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('PaginatedList completo (core/widgets/paginated_list.dart)',
       (tester) async {
@@ -1153,8 +1058,7 @@ void main() {
             padding: EdgeInsets.zero),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('PaginatedList mínimo (core/widgets/paginated_list.dart)',
       (tester) async {
@@ -1165,8 +1069,7 @@ void main() {
             itemBuilder: (_, __, ___) => const SizedBox()),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'CameraPermissionPage completo (core/widgets/permissions/camera_permission_page.dart)',
@@ -1174,16 +1077,14 @@ void main() {
     await smokeWidget(tester,
         () => f50.CameraPermissionPage(onGranted: () {}, onDenied: () {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'CameraPermissionPage mínimo (core/widgets/permissions/camera_permission_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f50.CameraPermissionPage(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LocationPermissionPage completo (core/widgets/permissions/location_permission_page.dart)',
@@ -1191,16 +1092,14 @@ void main() {
     await smokeWidget(tester,
         () => f51.LocationPermissionPage(onGranted: () {}, onDenied: () {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LocationPermissionPage mínimo (core/widgets/permissions/location_permission_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f51.LocationPermissionPage(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'StoragePermissionPage completo (core/widgets/permissions/storage_permission_page.dart)',
@@ -1208,16 +1107,14 @@ void main() {
     await smokeWidget(tester,
         () => f53.StoragePermissionPage(onGranted: () {}, onDenied: () {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'StoragePermissionPage mínimo (core/widgets/permissions/storage_permission_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f53.StoragePermissionPage(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PortfolioMediaTile completo (core/widgets/portfolio_media_tile.dart)',
@@ -1233,8 +1130,7 @@ void main() {
             compact: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PortfolioMediaTile mínimo (core/widgets/portfolio_media_tile.dart)',
@@ -1242,8 +1138,7 @@ void main() {
     await smokeWidget(tester,
         () => f54.PortfolioMediaTile(photoPath: 'id-1', mediaType: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PricingModeSelector completo (core/widgets/pricing_mode_selector.dart)',
@@ -1254,8 +1149,7 @@ void main() {
             selected: 'id-1', onChanged: (_) {}, workerPreselected: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PricingModeSelector mínimo (core/widgets/pricing_mode_selector.dart)',
@@ -1263,8 +1157,7 @@ void main() {
     await smokeWidget(tester,
         () => f55.PricingModeSelector(selected: 'id-1', onChanged: (_) {}),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServerAlignedQuoteCard completo (core/widgets/pricing_quote_card.dart)',
@@ -1278,8 +1171,7 @@ void main() {
             serviceName: 'id-1'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServerAlignedQuoteCard mínimo (core/widgets/pricing_quote_card.dart)',
@@ -1291,8 +1183,7 @@ void main() {
             quote: f39.PriceQuote.fromJson(samplePriceQuote)),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PricingQuoteCard completo (core/widgets/pricing_quote_card.dart)',
@@ -1306,8 +1197,7 @@ void main() {
             footerNote: 'id-1'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('PricingQuoteCard mínimo (core/widgets/pricing_quote_card.dart)',
       (tester) async {
@@ -1317,8 +1207,7 @@ void main() {
             quote: f39.PriceQuote.fromJson(samplePriceQuote)),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ProfileAvatarImage completo (core/widgets/profile_avatar_picker.dart)',
@@ -1332,16 +1221,14 @@ void main() {
             onDarkBackground: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ProfileAvatarImage mínimo (core/widgets/profile_avatar_picker.dart)',
       (tester) async {
     await smokeWidget(tester, () => f57.ProfileAvatarImage(displayName: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ProfileAvatarView completo (core/widgets/profile_avatar_picker.dart)',
@@ -1355,16 +1242,14 @@ void main() {
             onDarkBackground: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ProfileAvatarView mínimo (core/widgets/profile_avatar_picker.dart)',
       (tester) async {
     await smokeWidget(tester, () => f57.ProfileAvatarView(displayName: 'id-1'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ProfileAvatarPicker completo (core/widgets/profile_avatar_picker.dart)',
@@ -1380,8 +1265,7 @@ void main() {
             onRemove: () async {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ProfileAvatarPicker mínimo (core/widgets/profile_avatar_picker.dart)',
@@ -1392,24 +1276,21 @@ void main() {
             displayName: 'id-1', onPickFromSource: (_) async {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('SavedCardTile completo (core/widgets/saved_card_tile.dart)',
       (tester) async {
     await smokeWidget(tester,
         () => f58.SavedCardTile(onCardRemoved: () async {}, enabled: true),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('SavedCardTile mínimo (core/widgets/saved_card_tile.dart)',
       (tester) async {
     await smokeWidget(
         tester, () => f58.SavedCardTile(onCardRemoved: () async {}),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServiceDisclaimerDialog completo (core/widgets/service_disclaimer_dialog.dart)',
@@ -1422,8 +1303,7 @@ void main() {
             chargeAmountClp: 1),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServiceDisclaimerDialog mínimo (core/widgets/service_disclaimer_dialog.dart)',
@@ -1435,8 +1315,7 @@ void main() {
             serviceName: 'id-1'),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('SkeletonList completo (core/widgets/skeleton_loading.dart)',
       (tester) async {
@@ -1446,43 +1325,37 @@ void main() {
             itemCount: 1, itemHeight: 1.0, padding: EdgeInsets.zero),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('SkeletonList mínimo (core/widgets/skeleton_loading.dart)',
       (tester) async {
     await smokeWidget(tester, () => f60.SkeletonList(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('SkeletonItem completo (core/widgets/skeleton_loading.dart)',
       (tester) async {
     await smokeWidget(tester, () => f60.SkeletonItem(height: 1.0, width: 1.0),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('SkeletonItem mínimo (core/widgets/skeleton_loading.dart)',
       (tester) async {
     await smokeWidget(tester, () => f60.SkeletonItem(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('ShimmerEffect completo (core/widgets/skeleton_loading.dart)',
       (tester) async {
     await smokeWidget(tester, () => f60.ShimmerEffect(child: const SizedBox()),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets('SkeletonCard completo (core/widgets/skeleton_loading.dart)',
       (tester) async {
     await smokeWidget(tester, () => f60.SkeletonCard(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WebpayWebViewPage completo (core/widgets/webpay_webview_page.dart)',
@@ -1496,15 +1369,13 @@ void main() {
             watchOutcome: () async => null),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WebpayWebViewPage mínimo (core/widgets/webpay_webview_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f61.WebpayWebViewPage(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
 }

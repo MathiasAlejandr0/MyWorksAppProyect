@@ -78,8 +78,7 @@ void main() {
         ),
         script: _script,
       );
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
     });
   }
 }

@@ -230,9 +230,8 @@ class JobRepository {
     const chunkSize = 200;
     final busy = <String>{};
     for (var i = 0; i < workerIds.length; i += chunkSize) {
-      final end = i + chunkSize > workerIds.length
-          ? workerIds.length
-          : i + chunkSize;
+      final end =
+          i + chunkSize > workerIds.length ? workerIds.length : i + chunkSize;
       final chunk = workerIds.sublist(i, end);
       try {
         final rows = await supabase.rpc(
@@ -360,9 +359,8 @@ class JobRepository {
         'intentar_pin_inicio',
         params: {'p_trabajo_id': jobId, 'p_pin': pin.trim()},
       );
-      final map = raw is Map
-          ? Map<String, dynamic>.from(raw)
-          : <String, dynamic>{};
+      final map =
+          raw is Map ? Map<String, dynamic>.from(raw) : <String, dynamic>{};
       if (map['ok'] == true) return;
       final message = (map['mensaje'] as String?)?.trim();
       throw AppError.validation(
@@ -502,11 +500,9 @@ class JobRepository {
       final current = out[id] ?? const WorkerJobStats();
       final created = DateTime.tryParse(row['creado_en'] as String? ?? '');
       out[id] = WorkerJobStats(
-        cancelled:
-            current.cancelled +
+        cancelled: current.cancelled +
             (row['estado'] == AppConstants.jobStatusCancelled ? 1 : 0),
-        lastActivity:
-            created == null ||
+        lastActivity: created == null ||
                 (current.lastActivity != null &&
                     !created.isAfter(current.lastActivity!))
             ? current.lastActivity

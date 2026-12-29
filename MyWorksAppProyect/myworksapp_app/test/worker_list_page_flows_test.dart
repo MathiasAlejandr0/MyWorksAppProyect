@@ -105,8 +105,7 @@ void main() {
       setup: (b) => seedCatalog(b, n: 4),
       script: _recorrido,
     );
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin servicio y sin profesionales', (t) async {
@@ -122,8 +121,7 @@ void main() {
       },
       script: _recorrido,
     );
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('servicio inexistente y matching que falla', (t) async {
@@ -139,7 +137,6 @@ void main() {
       },
       script: _recorrido,
     );
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

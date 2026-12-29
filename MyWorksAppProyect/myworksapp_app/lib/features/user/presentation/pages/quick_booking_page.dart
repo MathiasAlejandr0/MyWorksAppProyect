@@ -25,6 +25,7 @@ import '../../../../utils/content_filter.dart';
 import '../widgets/time_slot_selector.dart';
 import '../../../../core/widgets/design_system/app_gradient_app_bar.dart';
 import '../../../../core/widgets/escrow_checkout_sheet.dart';
+import '../../../../core/widgets/service_disclaimer_dialog.dart';
 import '../../../../core/widgets/loading_widget.dart';
 import '../../../../core/widgets/pricing_quote_card.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
@@ -173,6 +174,20 @@ class _QuickBookingPageState extends ConsumerState<QuickBookingPage> {
           ? notes
           : 'Visita programada con ${_workerUser?.name ?? 'trabajador'}';
 
+      final legalService =
+          await _serviceRepository.getServiceById(widget.serviceId);
+      if (!mounted) return;
+      Map<String, dynamic>? legalMetadata;
+      if (ServiceLegalDeclaration.textFor(legalService?.category) != null) {
+        final accepted = await ServiceLegalDeclaration.confirmSpecific(
+          context,
+          legalService!.category,
+        );
+        if (!mounted || !accepted) return;
+        legalMetadata =
+            ServiceLegalDeclaration.acceptedMetadata(legalService.category);
+      }
+
       final bookingService = ref.read(jobBookingServiceProvider);
       final booking = await bookingService.createVisitBooking(
         userId: auth.id,
@@ -182,6 +197,7 @@ class _QuickBookingPageState extends ConsumerState<QuickBookingPage> {
         visitFeeClp: _worker!.visitFee.round(),
         scheduledDate: scheduledDate,
         description: description,
+        serviceMetadata: legalMetadata,
         comunaKey: inferComunaKey(address),
       );
 

@@ -16,8 +16,9 @@ void main() {
     expect(publishedServiceClp(rate: 1500.6, squareMeters: 40), 60040);
     expect(roundHalfAway(7 * 8, 100), 1);
     expect(roundHalfAway(6 * 8, 100), 0);
-    expect(changeOrderFeeClp(15), 1);
-    expect(changeOrderTotalClp(1000), 1035);
+    // Orden de cambio v1: 3,5 % con mínimo $500.
+    expect(changeOrderFeeClp(15), 500);
+    expect(changeOrderTotalClp(1000), 1500);
   });
 
   test('horas extra no usan el 1,08 binario', () {

@@ -3,13 +3,15 @@
 // Regenerate: node scripts/generate-domain-dart.mjs
 // ignore_for_file: public_member_api_docs
 
-/// Roles - generated from shared/src/domain.ts
+/// Roles (5: usuario, trabajador, administrador, soporte, qa) - generated from shared/src/domain.ts
 class GeneratedUserRoles {
   GeneratedUserRoles._();
 
   static const String user = 'usuario';
   static const String worker = 'trabajador';
   static const String admin = 'administrador';
+  static const String support = 'soporte';
+  static const String qa = 'qa';
 }
 
 /// Job statuses - generated from shared/src/domain.ts

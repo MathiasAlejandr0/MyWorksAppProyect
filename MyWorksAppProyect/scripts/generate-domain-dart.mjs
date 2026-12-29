@@ -97,7 +97,7 @@ const body = [
   dartConstClass(
     'GeneratedUserRoles',
     roles,
-    'Roles - generated from shared/src/domain.ts',
+    'Roles (5: usuario, trabajador, administrador, soporte, qa) - generated from shared/src/domain.ts',
   ),
   dartConstClass(
     'GeneratedJobStatuses',

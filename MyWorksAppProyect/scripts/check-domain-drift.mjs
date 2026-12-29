@@ -197,20 +197,25 @@ const dartAllConsts = new Set([
   ...extractDartStringConsts(pricing),
 ]);
 
-// Roles from AppConstants (role*)
-const dartRoles = new Set(
-  [...extractDartStringConsts(constants)].filter((v) =>
-    ['user', 'worker', 'admin'].includes(v),
-  ),
-);
-// Prefer explicit role* fields
-const roleFromConsts = [...constants.matchAll(
-  /static\s+const\s+String\s+role\w+\s*=\s*'([^']+)'/g,
-)].map((m) => m[1]);
-if (roleFromConsts.length > 0) {
-  dartRoles.clear();
-  for (const r of roleFromConsts) dartRoles.add(r);
+// Roles: el archivo Dart generado es el espejo de los 5 roles de UserRoles.
+function extractDartClassConsts(source, className) {
+  const re = new RegExp(
+    'class\\s+' + className + '\\s*\\{([\\s\\S]*?)\\n\\}',
+  );
+  const m = source.match(re);
+  if (!m) return new Set();
+  return new Set(
+    [...m[1].matchAll(/static\s+const\s+String\s+\w+\s*=\s*'([^']+)'/g)].map(
+      (x) => x[1],
+    ),
+  );
 }
+const dartRoles = extractDartClassConsts(generated, 'GeneratedUserRoles');
+const dartCategories = extractDartClassConsts(
+  generated,
+  'GeneratedServiceCategories',
+);
+const serviceCategoriesTs = extractTsObjectValues(domain, 'ServiceCategories');
 
 // Job statuses: AppConstants.jobStatus* + PricingConstants.job*
 const dartJobStatuses = new Set();
@@ -248,3 +253,72 @@ for (const src of [constants, pricing, disputeModel]) {
     if (src.includes(`'${v}'`)) dartDispute.add(v);
   }
 }
+const constMap = buildDartConstMap(constants, pricing);
+let dartWorkerActive;
+if (generated.includes('GeneratedWorkerActiveJobStatuses')) {
+  const body = extractDartListLiterals(generated, 'values');
+  dartWorkerActive = resolveDartRefs(body, constMap);
+} else {
+  const activeListBody = extractDartListLiterals(workerStatus, 'activeStatuses');
+  dartWorkerActive = resolveDartRefs(activeListBody, constMap);
+}
+
+let failed = false;
+console.log('Domain drift check (domain.ts ↔ Dart)\n');
+
+failed |= report(
+  'UserRoles in domain.ts missing in Dart',
+  missingIn(userRolesTs, dartRoles),
+);
+failed |= report(
+  'Dart roles missing in domain.ts UserRoles',
+  missingIn(dartRoles, userRolesTs),
+);
+
+failed |= report(
+  'ServiceCategories in domain.ts missing in Dart generated_domain.dart',
+  missingIn(serviceCategoriesTs, dartCategories),
+);
+failed |= report(
+  'Dart GeneratedServiceCategories missing in domain.ts ServiceCategories',
+  missingIn(dartCategories, serviceCategoriesTs),
+);
+
+failed |= report(
+  'JobStatuses in domain.ts missing in Dart',
+  missingIn(jobStatusesTs, dartJobStatuses),
+);
+failed |= report(
+  'Dart job statuses missing in domain.ts JobStatuses',
+  missingIn(dartJobStatuses, jobStatusesTs),
+);
+
+failed |= report(
+  'PaymentStatuses in domain.ts missing in Dart',
+  missingIn(paymentStatusesTs, dartPayment.size ? dartPayment : dartAllConsts),
+);
+failed |= report(
+  'PricingModes in domain.ts missing in Dart',
+  missingIn(pricingModesTs, dartModes.size ? dartModes : dartAllConsts),
+);
+failed |= report(
+  'DisputeStatuses in domain.ts missing in Dart',
+  missingIn(disputeStatusesTs, dartDispute),
+);
+
+failed |= report(
+  'WORKER_ACTIVE_JOB_STATUSES missing in Dart WorkerJobStatus.activeStatuses',
+  missingIn(workerActiveTs, dartWorkerActive),
+);
+failed |= report(
+  'Dart WorkerJobStatus.activeStatuses missing in WORKER_ACTIVE_JOB_STATUSES',
+  missingIn(dartWorkerActive, workerActiveTs),
+);
+
+if (failed) {
+  console.error('\nDomain drift detected. Align shared/src/domain.ts with Dart constants.');
+  process.exit(1);
+}
+
+console.log('OK — no domain drift between domain.ts and Dart constants.');
+process.exit(0);

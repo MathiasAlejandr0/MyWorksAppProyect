@@ -11,6 +11,8 @@ export const UserRoles = {
   user: 'usuario',
   worker: 'trabajador',
   admin: 'administrador',
+  support: 'soporte',
+  qa: 'qa',
 } as const;
 
 export type UserRole = (typeof UserRoles)[keyof typeof UserRoles];
@@ -19,6 +21,8 @@ export const USER_ROLES = [
   UserRoles.user,
   UserRoles.worker,
   UserRoles.admin,
+  UserRoles.support,
+  UserRoles.qa,
 ] as const;
 
 // —— Job statuses (AppConstants + PricingConstants) ——

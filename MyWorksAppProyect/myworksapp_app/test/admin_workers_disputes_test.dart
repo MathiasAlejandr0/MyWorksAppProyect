@@ -103,8 +103,7 @@ void main() {
           }
         },
       );
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
     });
   }
 
@@ -158,8 +157,7 @@ void main() {
           }
         },
       );
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
     });
   }
 }

@@ -121,8 +121,7 @@ void main() {
       ]);
       _rpcs(b);
     }, script: _proponer);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('proponer sin horas libres y con error', (t) async {
@@ -132,8 +131,7 @@ void main() {
       _rpcs(b, horas: false);
       b.rpcErrors['proponer_reprogramacion'] = 'Hora no disponible';
     }, script: _proponer);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('falla al leer horas libres', (t) async {
@@ -143,8 +141,7 @@ void main() {
       _rpcs(b);
       b.failing.add('horarios_libres_profesional');
     }, script: _proponer);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   for (final accion in ['Aceptar nueva hora', 'Rechazar']) {
@@ -161,8 +158,7 @@ void main() {
         await _tap(t, find.text(accion));
         await _pasos(t, 3);
       });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
     });
   }
 
@@ -177,8 +173,7 @@ void main() {
       await _tap(t, find.text('Retirar mi propuesta'));
       await _pasos(t, 3);
     });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('trabajo en curso solo muestra historial', (t) async {
@@ -189,8 +184,7 @@ void main() {
           b.seed('reprogramaciones_trabajo', [_prop('p1', 'aceptada', _pro)]);
         },
         script: (t) => _pasos(t, 4));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('historial que no carga', (t) async {
@@ -201,7 +195,6 @@ void main() {
           b.failing.add('reprogramaciones_trabajo');
         },
         script: (t) => _pasos(t, 4));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

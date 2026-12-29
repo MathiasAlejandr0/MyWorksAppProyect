@@ -36,72 +36,63 @@ void main() {
     await smokeWidget(
         tester, () => f0.ForgotPasswordPage(sendReset: (_) async {}),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ForgotPasswordPage mínimo (features/auth/presentation/pages/forgot_password_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.ForgotPasswordPage(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LoginPage completo (features/auth/presentation/pages/login_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.LoginPage(role: 'id-1'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'LoginPage mínimo (features/auth/presentation/pages/login_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.LoginPage(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ProfilePage completo (features/auth/presentation/pages/profile_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.ProfilePage(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RegisterPage completo (features/auth/presentation/pages/register_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f3.RegisterPage(role: 'id-1'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RegisterPage mínimo (features/auth/presentation/pages/register_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f3.RegisterPage(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ResetPasswordNewPage completo (features/auth/presentation/pages/reset_password_new_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.ResetPasswordNewPage(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PasswordStrengthMeter completo (features/auth/presentation/widgets/password_strength_meter.dart)',
       (tester) async {
     await smokeWidget(tester, () => f5.PasswordStrengthMeter(value: 'valor-de-prueba'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RoleSelectorChips completo (features/auth/presentation/widgets/role_selector_chips.dart)',
@@ -114,8 +105,7 @@ void main() {
             roles: [f7.UserRole.values.first]),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RoleSelectorChips mínimo (features/auth/presentation/widgets/role_selector_chips.dart)',
@@ -126,23 +116,20 @@ void main() {
             selected: f7.UserRole.values.first, onChanged: (_) {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'SignOutButton completo (features/auth/presentation/widgets/sign_out_button.dart)',
       (tester) async {
     await smokeWidget(tester, () => f8.SignOutButton(label: 'id-1'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'SignOutButton mínimo (features/auth/presentation/widgets/sign_out_button.dart)',
       (tester) async {
     await smokeWidget(tester, () => f8.SignOutButton(),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
 }

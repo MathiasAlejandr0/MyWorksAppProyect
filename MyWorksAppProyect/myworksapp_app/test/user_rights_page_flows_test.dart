@@ -45,15 +45,13 @@ void main() {
   testWidgets('cancelar en la segunda confirmación', (t) async {
     await smokeWidget(t, () => const UserRightsPage(),
         interact: false, script: (t) => _eliminar(t, cancelar: true));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('eliminar con éxito', (t) async {
     await smokeWidget(t, () => const UserRightsPage(),
         interact: false, script: (t) => _eliminar(t));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('eliminar con error del backend', (t) async {
@@ -61,8 +59,7 @@ void main() {
         interact: false,
         setup: (b) => b.failing.add('perfiles'),
         script: (t) => _eliminar(t));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin sesión: eliminar y exportar', (t) async {
@@ -71,8 +68,7 @@ void main() {
       await _eliminar(t);
       await _tap(t, 'Exportar Mis Datos');
     });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('exportar con error', (t) async {
@@ -85,7 +81,6 @@ void main() {
           FakeBackend.instance.failAll = false;
           await _pasos(t, 2);
         });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

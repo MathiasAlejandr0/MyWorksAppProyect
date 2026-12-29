@@ -61,8 +61,7 @@ void main() {
           size: const Size(500, 2600),
           setup: _ficha(),
           script: _guardar);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
     });
   }
 
@@ -73,8 +72,7 @@ void main() {
         size: const Size(500, 2600),
         setup: _ficha(conTarifas: false, falla: true),
         script: _guardar);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('tema oscuro', (t) async {
@@ -89,7 +87,6 @@ void main() {
         size: const Size(500, 2600),
         setup: _ficha(),
         script: (t) => _pasos(t, 3));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

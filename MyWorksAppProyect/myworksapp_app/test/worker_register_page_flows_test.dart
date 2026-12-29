@@ -42,8 +42,7 @@ void main() {
       await t.tap(find.text('Completar perfil'));
       await _pasos(t, 1);
     });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('perfil creado navega a precios', (t) async {
@@ -52,8 +51,7 @@ void main() {
         role: 'trabajador',
         size: const Size(500, 1400),
         script: _llenarYEnviar);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('error al guardar el perfil', (t) async {
@@ -63,8 +61,7 @@ void main() {
         size: const Size(500, 1400),
         setup: (b) => b.failing.addAll(['trabajadores', 'trabajadores:post']),
         script: _llenarYEnviar);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin sesión pide iniciar sesión', (t) async {
@@ -73,7 +70,6 @@ void main() {
         interact: false,
         size: const Size(500, 1400),
         script: _llenarYEnviar);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

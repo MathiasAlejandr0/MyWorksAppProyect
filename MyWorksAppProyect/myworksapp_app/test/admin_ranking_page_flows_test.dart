@@ -86,8 +86,7 @@ void main() {
         size: const Size(900, 2000),
         setup: (b) => _rpcs(b),
         script: _recorrer);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin muestra y errores al guardar y resolver', (t) async {
@@ -99,8 +98,7 @@ void main() {
       b.rpcErrors['guardar_config_ranking'] = 'sin permiso';
       b.rpcErrors['resolver_senal_resena'] = 'sin permiso';
     }, script: _recorrer);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('falla al aprender y al cargar', (t) async {
@@ -111,14 +109,12 @@ void main() {
       _rpcs(b);
       b.rpcErrors['aprender_pesos_ranking_admin'] = 'caído';
     }, script: _recorrer);
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
     await smokeWidget(t, () => const AdminRankingPage(),
         interact: false,
         role: 'administrador',
         setup: (b) => b.rpcErrors['obtener_config_ranking'] = 'caído',
         script: (t) => _pasos(t, 3));
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

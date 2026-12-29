@@ -44,8 +44,7 @@ void main() {
         await t.tap(tile.first, warnIfMissed: false);
         await _pasos(t, 2);
       });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
     });
   }
 
@@ -64,8 +63,7 @@ void main() {
             await _pasos(t, 3);
           }
         });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('cerrar sesión: cancelar y confirmar', (t) async {
@@ -83,7 +81,6 @@ void main() {
       await t.tap(find.widgetWithText(FilledButton, 'Cerrar sesión'));
       await _pasos(t, 4);
     });
-    expect(t.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(t);
   });
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/dialog_controllers_scope.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/database/models/job_model.dart';
@@ -136,57 +137,60 @@ class _RescheduleSectionState extends State<RescheduleSection> {
     DateTime? chosen;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => AlertDialog(
-          title: const Text('Proponer otra hora'),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'La otra parte debe aceptarla. El pago retenido no cambia.',
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<DateTime>(
-                  initialValue: chosen,
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Nueva hora'),
-                  items: options
-                      .map(
-                        (slot) => DropdownMenuItem(
-                          value: slot,
-                          child: Text(_label(slot)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) => setLocal(() => chosen = value),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: reasonCtrl,
-                  maxLength: 300,
-                  decoration:
-                      const InputDecoration(labelText: 'Motivo (opcional)'),
-                ),
-              ],
+      builder: (ctx) => DialogControllersScope(
+        controllers: [reasonCtrl],
+        child: StatefulBuilder(
+          builder: (ctx, setLocal) => AlertDialog(
+            title: const Text('Proponer otra hora'),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'La otra parte debe aceptarla. El pago retenido no cambia.',
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<DateTime>(
+                    initialValue: chosen,
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Nueva hora'),
+                    items: options
+                        .map(
+                          (slot) => DropdownMenuItem(
+                            value: slot,
+                            child: Text(_label(slot)),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (value) => setLocal(() => chosen = value),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: reasonCtrl,
+                    maxLength: 300,
+                    decoration:
+                        const InputDecoration(labelText: 'Motivo (opcional)'),
+                  ),
+                ],
+              ),
             ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Cancelar'),
+              ),
+              FilledButton(
+                onPressed:
+                    chosen == null ? null : () => Navigator.pop(ctx, true),
+                child: const Text('Enviar propuesta'),
+              ),
+            ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancelar'),
-            ),
-            FilledButton(
-              onPressed: chosen == null ? null : () => Navigator.pop(ctx, true),
-              child: const Text('Enviar propuesta'),
-            ),
-          ],
         ),
       ),
     );
     final reason = reasonCtrl.text;
-    reasonCtrl.dispose();
     if (confirmed != true || chosen == null) return;
     await _run(() async {
       await _repo.propose(jobId: widget.job.id, at: chosen!, reason: reason);

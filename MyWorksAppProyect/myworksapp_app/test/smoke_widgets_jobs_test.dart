@@ -78,8 +78,7 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado pendiente rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -90,16 +89,14 @@ void main() {
           'estado': 'pendiente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado aceptado rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado aceptado rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -110,16 +107,14 @@ void main() {
           'estado': 'aceptado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado en_camino rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado en_camino rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -130,16 +125,14 @@ void main() {
           'estado': 'en_camino',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado en_curso rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado en_curso rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -150,16 +143,14 @@ void main() {
           'estado': 'en_curso',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado completado rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado completado rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -170,16 +161,14 @@ void main() {
           'estado': 'completado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado cancelado rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado cancelado rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -190,16 +179,14 @@ void main() {
           'estado': 'cancelado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado expirado rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado expirado rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -210,16 +197,14 @@ void main() {
           'estado': 'expirado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado no_asistio rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado no_asistio rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -230,16 +215,14 @@ void main() {
           'estado': 'no_asistio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado esperando_pago rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado esperando_pago rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -250,16 +233,14 @@ void main() {
           'estado': 'esperando_pago',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado esperando_cotizaciones rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado esperando_cotizaciones rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -270,8 +251,7 @@ void main() {
           'estado': 'esperando_cotizaciones',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado cotizacion_seleccionada rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -279,8 +259,7 @@ void main() {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado cotizacion_seleccionada rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -291,16 +270,14 @@ void main() {
           'estado': 'cotizacion_seleccionada',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado pausado_orden_cambio rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario', overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado pausado_orden_cambio rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -311,8 +288,7 @@ void main() {
           'estado': 'pausado_orden_cambio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -320,8 +296,7 @@ void main() {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage estado esperando_aprobacion_cliente rol trabajador (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
@@ -332,16 +307,14 @@ void main() {
           'estado': 'esperando_aprobacion_cliente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterCameraPage completo (features/jobs/presentation/pages/evidence_shutter_camera_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f0.EvidenceShutterCameraPage(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado pendiente rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -349,8 +322,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado pendiente rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -362,8 +334,7 @@ void main() {
           'estado': 'pendiente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado aceptado rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -371,8 +342,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado aceptado rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -384,8 +354,7 @@ void main() {
           'estado': 'aceptado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado en_camino rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -393,8 +362,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado en_camino rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -406,8 +374,7 @@ void main() {
           'estado': 'en_camino',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado en_curso rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -415,8 +382,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado en_curso rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -428,8 +394,7 @@ void main() {
           'estado': 'en_curso',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado completado rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -437,8 +402,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado completado rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -450,8 +414,7 @@ void main() {
           'estado': 'completado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado cancelado rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -459,8 +422,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado cancelado rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -472,8 +434,7 @@ void main() {
           'estado': 'cancelado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado expirado rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -481,8 +442,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado expirado rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -494,8 +454,7 @@ void main() {
           'estado': 'expirado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado no_asistio rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -503,8 +462,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado no_asistio rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -516,8 +474,7 @@ void main() {
           'estado': 'no_asistio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado esperando_pago rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -525,8 +482,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado esperando_pago rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -538,8 +494,7 @@ void main() {
           'estado': 'esperando_pago',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado esperando_cotizaciones rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -547,8 +502,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado esperando_cotizaciones rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -560,8 +514,7 @@ void main() {
           'estado': 'esperando_cotizaciones',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado cotizacion_seleccionada rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -570,8 +523,7 @@ void main() {
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado cotizacion_seleccionada rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -583,8 +535,7 @@ void main() {
           'estado': 'cotizacion_seleccionada',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado pausado_orden_cambio rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -592,8 +543,7 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario', overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado pausado_orden_cambio rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -605,8 +555,7 @@ void main() {
           'estado': 'pausado_orden_cambio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -615,8 +564,7 @@ void main() {
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage estado esperando_aprobacion_cliente rol trabajador (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -628,8 +576,7 @@ void main() {
           'estado': 'esperando_aprobacion_cliente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPage completo (features/jobs/presentation/pages/job_detail_page.dart)',
@@ -637,16 +584,14 @@ void main() {
     await smokeWidget(tester,
         () => f1.JobDetailPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado pendiente rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado pendiente rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -657,16 +602,14 @@ void main() {
           'estado': 'pendiente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado aceptado rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado aceptado rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -677,16 +620,14 @@ void main() {
           'estado': 'aceptado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado en_camino rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado en_camino rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -697,16 +638,14 @@ void main() {
           'estado': 'en_camino',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado en_curso rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado en_curso rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -717,16 +656,14 @@ void main() {
           'estado': 'en_curso',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado completado rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado completado rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -737,16 +674,14 @@ void main() {
           'estado': 'completado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado cancelado rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado cancelado rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -757,16 +692,14 @@ void main() {
           'estado': 'cancelado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado expirado rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado expirado rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -777,16 +710,14 @@ void main() {
           'estado': 'expirado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado no_asistio rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado no_asistio rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -797,16 +728,14 @@ void main() {
           'estado': 'no_asistio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado esperando_pago rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado esperando_pago rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -817,16 +746,14 @@ void main() {
           'estado': 'esperando_pago',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado esperando_cotizaciones rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado esperando_cotizaciones rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -837,8 +764,7 @@ void main() {
           'estado': 'esperando_cotizaciones',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado cotizacion_seleccionada rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
@@ -846,8 +772,7 @@ void main() {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado cotizacion_seleccionada rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -858,16 +783,14 @@ void main() {
           'estado': 'cotizacion_seleccionada',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado pausado_orden_cambio rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario', overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado pausado_orden_cambio rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -878,8 +801,7 @@ void main() {
           'estado': 'pausado_orden_cambio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/pages/job_history_page.dart)',
@@ -887,8 +809,7 @@ void main() {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage estado esperando_aprobacion_cliente rol trabajador (features/jobs/presentation/pages/job_history_page.dart)',
@@ -899,16 +820,14 @@ void main() {
           'estado': 'esperando_aprobacion_cliente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryPage completo (features/jobs/presentation/pages/job_history_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.JobHistoryPage(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado pendiente rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -919,8 +838,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado pendiente rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -934,8 +852,7 @@ void main() {
           'estado': 'pendiente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado aceptado rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -946,8 +863,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado aceptado rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -961,8 +877,7 @@ void main() {
           'estado': 'aceptado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado en_camino rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -973,8 +888,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado en_camino rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -988,8 +902,7 @@ void main() {
           'estado': 'en_camino',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado en_curso rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1000,8 +913,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado en_curso rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1015,8 +927,7 @@ void main() {
           'estado': 'en_curso',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado completado rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1027,8 +938,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado completado rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1042,8 +952,7 @@ void main() {
           'estado': 'completado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado cancelado rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1054,8 +963,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado cancelado rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1069,8 +977,7 @@ void main() {
           'estado': 'cancelado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado expirado rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1081,8 +988,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado expirado rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1096,8 +1002,7 @@ void main() {
           'estado': 'expirado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado no_asistio rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1108,8 +1013,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado no_asistio rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1123,8 +1027,7 @@ void main() {
           'estado': 'no_asistio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado esperando_pago rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1135,8 +1038,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado esperando_pago rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1150,8 +1052,7 @@ void main() {
           'estado': 'esperando_pago',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado esperando_cotizaciones rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1162,8 +1063,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado esperando_cotizaciones rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1177,8 +1077,7 @@ void main() {
           'estado': 'esperando_cotizaciones',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado cotizacion_seleccionada rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1189,8 +1088,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado cotizacion_seleccionada rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1204,8 +1102,7 @@ void main() {
           'estado': 'cotizacion_seleccionada',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado pausado_orden_cambio rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1216,8 +1113,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado pausado_orden_cambio rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1231,8 +1127,7 @@ void main() {
           'estado': 'pausado_orden_cambio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1243,8 +1138,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage estado esperando_aprobacion_cliente rol trabajador (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1258,8 +1152,7 @@ void main() {
           'estado': 'esperando_aprobacion_cliente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage completo (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1270,8 +1163,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', canAddPhotos: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobPhotosPage mínimo (features/jobs/presentation/pages/job_photos_page.dart)',
@@ -1279,16 +1171,14 @@ void main() {
     await smokeWidget(tester,
         () => f3.JobPhotosPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado pendiente rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado pendiente rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1299,16 +1189,14 @@ void main() {
           'estado': 'pendiente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado aceptado rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado aceptado rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1319,16 +1207,14 @@ void main() {
           'estado': 'aceptado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado en_camino rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado en_camino rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1339,16 +1225,14 @@ void main() {
           'estado': 'en_camino',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado en_curso rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado en_curso rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1359,16 +1243,14 @@ void main() {
           'estado': 'en_curso',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado completado rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado completado rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1379,16 +1261,14 @@ void main() {
           'estado': 'completado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado cancelado rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado cancelado rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1399,16 +1279,14 @@ void main() {
           'estado': 'cancelado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado expirado rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado expirado rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1419,16 +1297,14 @@ void main() {
           'estado': 'expirado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado no_asistio rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado no_asistio rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1439,16 +1315,14 @@ void main() {
           'estado': 'no_asistio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado esperando_pago rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado esperando_pago rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1459,16 +1333,14 @@ void main() {
           'estado': 'esperando_pago',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado esperando_cotizaciones rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado esperando_cotizaciones rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1479,8 +1351,7 @@ void main() {
           'estado': 'esperando_cotizaciones',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado cotizacion_seleccionada rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1488,8 +1359,7 @@ void main() {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado cotizacion_seleccionada rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1500,16 +1370,14 @@ void main() {
           'estado': 'cotizacion_seleccionada',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado pausado_orden_cambio rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario', overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado pausado_orden_cambio rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1520,8 +1388,7 @@ void main() {
           'estado': 'pausado_orden_cambio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1529,8 +1396,7 @@ void main() {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage estado esperando_aprobacion_cliente rol trabajador (features/jobs/presentation/pages/job_schedule_page.dart)',
@@ -1541,16 +1407,14 @@ void main() {
           'estado': 'esperando_aprobacion_cliente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobSchedulePage completo (features/jobs/presentation/pages/job_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.JobSchedulePage(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ChangeOrdersSection completo (features/jobs/presentation/widgets/change_orders_section.dart)',
@@ -1565,8 +1429,7 @@ void main() {
             canRequest: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ChangeOrdersSection mínimo (features/jobs/presentation/widgets/change_orders_section.dart)',
@@ -1578,8 +1441,7 @@ void main() {
             isWorker: true),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ClientLiveTracking completo (features/jobs/presentation/widgets/client_live_tracking.dart)',
@@ -1593,8 +1455,7 @@ void main() {
             destinationLng: 1.0),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ClientLiveTracking mínimo (features/jobs/presentation/widgets/client_live_tracking.dart)',
@@ -1605,16 +1466,14 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', jobStatus: 'id-1'),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ClientStartPinCard completo (features/jobs/presentation/widgets/client_start_pin_card.dart)',
       (tester) async {
     await smokeWidget(tester, () => f8.ClientStartPinCard(pin: 'id-1'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'DisputeSection completo (features/jobs/presentation/widgets/dispute_section.dart)',
@@ -1635,8 +1494,7 @@ void main() {
             pendingAgreementId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'DisputeSection mínimo (features/jobs/presentation/widgets/dispute_section.dart)',
@@ -1649,8 +1507,7 @@ void main() {
             isParticipant: true),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterButton completo (features/jobs/presentation/widgets/evidence_shutter_button.dart)',
@@ -1664,8 +1521,7 @@ void main() {
             isRecording: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EvidenceShutterButton mínimo (features/jobs/presentation/widgets/evidence_shutter_button.dart)',
@@ -1676,8 +1532,7 @@ void main() {
             onPhoto: () {}, onVideoStart: () {}, onVideoEnd: () {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobAcceptedLocationCard completo (features/jobs/presentation/widgets/job_accepted_location_card.dart)',
@@ -1692,8 +1547,7 @@ void main() {
             isLoadingAddress: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobAcceptedLocationCard mínimo (features/jobs/presentation/widgets/job_accepted_location_card.dart)',
@@ -1704,8 +1558,7 @@ void main() {
             address: 'id-1', latitude: 1.0, longitude: 1.0),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado pendiente rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1733,8 +1586,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado aceptado rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1762,8 +1614,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado en_camino rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1791,8 +1642,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado en_curso rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1820,8 +1670,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado completado rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1849,8 +1698,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado cancelado rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1878,8 +1726,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado expirado rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1907,8 +1754,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado no_asistio rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1936,8 +1782,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado esperando_pago rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1965,8 +1810,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado esperando_cotizaciones rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -1994,8 +1838,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado cotizacion_seleccionada rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -2023,8 +1866,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado pausado_orden_cambio rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -2052,8 +1894,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -2081,8 +1922,7 @@ void main() {
             onRatingChanged: () {}),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection completo (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -2109,8 +1949,7 @@ void main() {
             onRatingChanged: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailActionsSection mínimo (features/jobs/presentation/widgets/job_detail_actions_section.dart)',
@@ -2133,8 +1972,7 @@ void main() {
             onCompleteJob: () {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailClientApprovalCard completo (features/jobs/presentation/widgets/job_detail_client_approval_card.dart)',
@@ -2148,8 +1986,7 @@ void main() {
             onReject: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado pendiente rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2161,8 +1998,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'pendiente'})),
         role: 'usuario',
         overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado aceptado rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2174,8 +2010,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'aceptado'})),
         role: 'usuario',
         overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado en_camino rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2187,8 +2022,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'en_camino'})),
         role: 'usuario',
         overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado en_curso rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2200,8 +2034,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'en_curso'})),
         role: 'usuario',
         overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado completado rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2213,8 +2046,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'completado'})),
         role: 'usuario',
         overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado cancelado rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2226,8 +2058,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'cancelado'})),
         role: 'usuario',
         overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado expirado rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2239,8 +2070,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'expirado'})),
         role: 'usuario',
         overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado no_asistio rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2252,8 +2082,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'no_asistio'})),
         role: 'usuario',
         overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado esperando_pago rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2265,8 +2094,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'esperando_pago'})),
         role: 'usuario',
         overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado esperando_cotizaciones rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2278,8 +2106,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'esperando_cotizaciones'})),
         role: 'usuario',
         overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado cotizacion_seleccionada rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2291,8 +2118,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'cotizacion_seleccionada'})),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado pausado_orden_cambio rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2304,8 +2130,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'pausado_orden_cambio'})),
         role: 'usuario',
         overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2317,8 +2142,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'esperando_aprobacion_cliente'})),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailDescriptionSection completo (features/jobs/presentation/widgets/job_detail_description_section.dart)',
@@ -2329,8 +2153,7 @@ void main() {
             job: f14.JobModel.fromMap(sampleJobModel)),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado pendiente rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2354,8 +2177,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado aceptado rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2379,8 +2201,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado en_camino rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2404,8 +2225,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado en_curso rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2429,8 +2249,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado completado rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2454,8 +2273,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado cancelado rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2479,8 +2297,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado expirado rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2504,8 +2321,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado no_asistio rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2529,8 +2345,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado esperando_pago rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2554,8 +2369,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado esperando_cotizaciones rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2579,8 +2393,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado cotizacion_seleccionada rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2604,8 +2417,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado pausado_orden_cambio rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2629,8 +2441,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2654,8 +2465,7 @@ void main() {
             blockedByDispute: true),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection completo (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2678,8 +2488,7 @@ void main() {
             blockedByDispute: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailPaymentEscrowSection mínimo (features/jobs/presentation/widgets/job_detail_payment_escrow_section.dart)',
@@ -2701,8 +2510,7 @@ void main() {
             onRejectCompletion: () {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailScheduledDateRow completo (features/jobs/presentation/widgets/job_detail_scheduled_date_row.dart)',
@@ -2713,8 +2521,7 @@ void main() {
             scheduledDate: DateTime.utc(2026, 1, 2, 15)),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado pendiente rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2726,8 +2533,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'pendiente'})),
         role: 'usuario',
         overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado aceptado rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2739,8 +2545,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'aceptado'})),
         role: 'usuario',
         overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado en_camino rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2752,8 +2557,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'en_camino'})),
         role: 'usuario',
         overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado en_curso rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2765,8 +2569,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'en_curso'})),
         role: 'usuario',
         overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado completado rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2778,8 +2581,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'completado'})),
         role: 'usuario',
         overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado cancelado rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2791,8 +2593,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'cancelado'})),
         role: 'usuario',
         overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado expirado rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2804,8 +2605,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'expirado'})),
         role: 'usuario',
         overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado no_asistio rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2817,8 +2617,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'no_asistio'})),
         role: 'usuario',
         overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado esperando_pago rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2830,8 +2629,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'esperando_pago'})),
         role: 'usuario',
         overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado esperando_cotizaciones rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2843,8 +2641,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'esperando_cotizaciones'})),
         role: 'usuario',
         overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado cotizacion_seleccionada rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2856,8 +2653,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'cotizacion_seleccionada'})),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado pausado_orden_cambio rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2869,8 +2665,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'pausado_orden_cambio'})),
         role: 'usuario',
         overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2882,8 +2677,7 @@ void main() {
                 {...sampleJobModel, 'estado': 'esperando_aprobacion_cliente'})),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobDetailStatusHeader completo (features/jobs/presentation/widgets/job_detail_status_header.dart)',
@@ -2894,8 +2688,7 @@ void main() {
             job: f14.JobModel.fromMap(sampleJobModel)),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryLiveCard completo (features/jobs/presentation/widgets/job_history_cards.dart)',
@@ -2910,8 +2703,7 @@ void main() {
             onTap: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryCompletedCard completo (features/jobs/presentation/widgets/job_history_cards.dart)',
@@ -2926,8 +2718,7 @@ void main() {
             onTap: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobHistoryClosedCard completo (features/jobs/presentation/widgets/job_history_cards.dart)',
@@ -2942,8 +2733,7 @@ void main() {
             onTap: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobLocationPreviewSection completo (features/jobs/presentation/widgets/job_location_preview_section.dart)',
@@ -2957,8 +2747,7 @@ void main() {
             isLoadingAddress: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobLocationPreviewSection mínimo (features/jobs/presentation/widgets/job_location_preview_section.dart)',
@@ -2969,16 +2758,14 @@ void main() {
             address: 'id-1', latitude: 1.0, longitude: 1.0),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'JobStatusTimeline completo (features/jobs/presentation/widgets/job_status_timeline.dart)',
       (tester) async {
     await smokeWidget(tester, () => f24.JobStatusTimeline(status: 'id-1'),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'OpenQuoteStatusBanner completo (features/jobs/presentation/widgets/open_quote_status_banner.dart)',
@@ -2992,8 +2779,7 @@ void main() {
             proposalsCount: 1),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'OpenQuoteStatusBanner mínimo (features/jobs/presentation/widgets/open_quote_status_banner.dart)',
@@ -3001,8 +2787,7 @@ void main() {
     await smokeWidget(tester,
         () => f25.OpenQuoteStatusBanner(jobStatus: 'id-1', isClient: true),
         seeded: false, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'QuoteProposalsSection completo (features/jobs/presentation/widgets/quote_proposals_section.dart)',
@@ -3019,8 +2804,7 @@ void main() {
                 onSubmitQuote: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'QuoteProposalsSection mínimo (features/jobs/presentation/widgets/quote_proposals_section.dart)',
@@ -3032,8 +2816,7 @@ void main() {
             ], isClient: true, jobStatus: 'id-1'),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado pendiente rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3049,8 +2832,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'pendiente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado aceptado rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3066,8 +2848,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'aceptado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado en_camino rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3083,8 +2864,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'en_camino'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado en_curso rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3100,8 +2880,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'en_curso'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado completado rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3117,8 +2896,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'completado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado cancelado rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3134,8 +2912,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'cancelado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado expirado rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3151,8 +2928,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'expirado'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado no_asistio rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3168,8 +2944,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'no_asistio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado esperando_pago rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3185,8 +2960,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'esperando_pago'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado esperando_cotizaciones rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3202,8 +2976,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'esperando_cotizaciones'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado cotizacion_seleccionada rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3219,8 +2992,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'cotizacion_seleccionada'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado pausado_orden_cambio rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3236,8 +3008,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'pausado_orden_cambio'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection estado esperando_aprobacion_cliente rol usuario (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3253,8 +3024,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         role: 'usuario',
         overrides: const {'estado': 'esperando_aprobacion_cliente'});
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection completo (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3269,8 +3039,7 @@ void main() {
             workerRepository: f29.WorkerRepository()),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RescheduleSection mínimo (features/jobs/presentation/widgets/reschedule_section.dart)',
@@ -3283,8 +3052,7 @@ void main() {
             onChanged: () async {}),
         seeded: false,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerGpsPublisher completo (features/jobs/presentation/widgets/worker_gps_publisher.dart)',
@@ -3295,15 +3063,13 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', active: true),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerQuoteFormDialog completo (features/jobs/presentation/widgets/worker_quote_form_dialog.dart)',
       (tester) async {
     await smokeWidget(tester, () => f31.WorkerQuoteFormDialog(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
 }

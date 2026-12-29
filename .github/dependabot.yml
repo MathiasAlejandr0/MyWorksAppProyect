@@ -72,6 +72,8 @@ updates:
       - dependencies
     ignore:
       - dependency-name: glib
+      # Evitar desfase con @tauri-apps/* (npm), ignorado en el bloque npm desktop.
+      - dependency-name: tauri
     groups:
       tauri-minor-patch:
         update-types:

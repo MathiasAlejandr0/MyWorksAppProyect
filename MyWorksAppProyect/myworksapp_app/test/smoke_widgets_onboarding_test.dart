@@ -20,8 +20,7 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.OnboardingPage(),
         seeded: true, role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'OnboardingNavBar completo (features/onboarding/presentation/pages/onboarding_page.dart)',
@@ -36,7 +35,6 @@ void main() {
             onFinish: () {}),
         seeded: true,
         role: 'usuario');
-    expect(tester.takeException(), isNull);
-    expect(find.byType(SizedBox), findsOneWidget);
+    expectSmokeHealthy(tester);
   });
 }
