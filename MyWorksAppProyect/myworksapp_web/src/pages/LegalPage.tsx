@@ -1,17 +1,12 @@
 import { Link } from 'react-router-dom';
 import { SiteFooter } from '../components/SiteFooter';
-import { openTestingSurvey } from '../components/testingSurveyEvents';
 import { usePageMeta } from '../hooks/usePageMeta';
-import {
-  ACADEMIC_BANNER_TEXT,
-  ACADEMIC_META_DESCRIPTION,
-  TRANSBANK_TEST_CARDS_URL,
-} from '../legal/academicCopy';
+import { ACADEMIC_META_DESCRIPTION } from '../legal/academicCopy';
 
 type Kind = 'aviso' | 'terminos' | 'privacidad';
 
 const TITLES: Record<Kind, string> = {
-  aviso: 'Aviso legal',
+  aviso: 'Pago protegido y aviso legal',
   terminos: 'Términos y condiciones',
   privacidad: 'Política de privacidad',
 };
@@ -19,14 +14,35 @@ const TITLES: Record<Kind, string> = {
 export function LegalPage({ kind }: { kind: Kind }) {
   usePageMeta(TITLES[kind], ACADEMIC_META_DESCRIPTION);
   return (
-    <div className="min-h-screen app-shell">
-      <main className="container legal-page">
-        <p className="section-kicker">PROYECTO DE TÍTULO</p>
+    <div className="v4-page-shell">
+      <header className="web-header">
+        <div className="web-header-inner">
+          <div className="web-brand-group">
+            <Link to="/" className="web-brand-link" aria-label="Volver al inicio de MyWorksApp">
+              <img src="/brand/mark.svg" alt="" width={30} height={30} aria-hidden />
+              <span>MyWorksApp</span>
+            </Link>
+          </div>
+          <nav className="web-nav" aria-label="Navegación legal">
+            <Link to="/" className="web-nav-link">
+              Volver al inicio
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <main className="v4-legal-main">
+        <p className="v4-legal-kicker">MARCO LEGAL Y TRANSPARENCIA · CHILE</p>
         <h1>{TITLES[kind]}</h1>
-        <p>{ACADEMIC_BANNER_TEXT}</p>
-        {kind === 'privacidad' ? <PrivacyBody /> : <TermsBody />}
-        <p>
-          <Link to="/">Volver al inicio</Link>
+        {kind === 'privacidad' ? (
+          <PrivacyBody />
+        ) : kind === 'aviso' ? (
+          <ProtectedPaymentBody />
+        ) : (
+          <TermsBody />
+        )}
+        <p className="v4-legal-back">
+          <Link to="/">← Volver al inicio</Link>
         </p>
       </main>
       <SiteFooter />
@@ -34,56 +50,68 @@ export function LegalPage({ kind }: { kind: Kind }) {
   );
 }
 
+function ProtectedPaymentBody() {
+  return (
+    <>
+      <h2>¿Cómo funciona el Pago protegido con PIN?</h2>
+      <p>
+        Al confirmar tu pedido en MyWorksApp, pagas de forma segura a través de Transbank (débito,
+        crédito o CuentaRUT). Tu dinero queda retenido hasta que el profesional ingrese tu PIN de
+        llegada y tú confirmes que el trabajo quedó bien.
+      </p>
+      <h2>Plazos de confirmación y liberación</h2>
+      <p>
+        Una vez que el profesional marca el servicio como terminado, cuentas con hasta{' '}
+        <strong>5 días corridos (120 horas)</strong> para confirmar conformidad o abrir un reclamo,
+        con recordatorios a las 24, 72 y 96 horas. Si abres un reclamo, el pago permanece retenido
+        mientras nuestro equipo realiza una revisión humana.
+      </p>
+      <h2>Alcance del sello Profesional Verificado</h2>
+      <p>
+        El sello <strong>Profesional Verificado</strong> indica que el trabajador validó su
+        identidad con RUT y cédula de identidad, y en rubros regulados (electricidad y gas y
+        calefont) cuenta con licencia SEC vigente verificada. El Pago Protegido no constituye un
+        seguro de daños.
+      </p>
+    </>
+  );
+}
+
 function TermsBody() {
   return (
     <>
-      <h2>Naturaleza académica</h2>
+      <h2>1. Objeto y rol de MyWorksApp</h2>
       <p>
-        MyWorksApp es un prototipo de título de la carrera Ingeniería en Informática de Duoc UC,
-        sede Puerto Montt. Se publica con fines educativos y sin fines de lucro. No es un servicio
-        comercial.
+        MyWorksApp es una plataforma tecnológica de intermediación que conecta a personas que
+        requieren servicios domiciliarios en Chile con profesionales independientes verificados en
+        12 oficios del hogar.
       </p>
-      <h2>Sin empresa ni relación comercial</h2>
+      <h2>2. Precio claro y Pago protegido con PIN</h2>
       <p>
-        No existe una empresa constituida detrás de este sitio. Visitarlo, crear una cuenta de
-        demostración o recorrer un pedido no genera una relación comercial, un contrato de
-        prestación de servicios ni una obligación de pago real.
+        Antes de pagar verás el desglose completo: tarifa del servicio, traslado si corresponde y
+        cargo por uso de la plataforma. El pago se procesa mediante Transbank y se retiene hasta
+        tu confirmación o el cumplimiento del plazo administrativo de 5 días corridos (120 horas),
+        con revisión humana ante cualquier reclamo.
       </p>
-      <h2>Contenido de demostración</h2>
+      <h2>3. Garantía legal y derechos del consumidor (Ley 19.496)</h2>
       <p>
-        Los profesionales, perfiles, reseñas, valoraciones y cifras son ficticios o de demostración.
-        No representan personas, oficios ni resultados reales.
+        En conformidad con la Ley N.° 19.496 sobre Protección de los Derechos de los Consumidores,
+        cuentas con garantía legal de 30 días hábiles respecto de la prestación deficiente del
+        servicio y derecho a información veraz y oportuna.
       </p>
-      <h2>Pagos</h2>
+      <h2>4. Habilitaciones por rubro</h2>
       <p>
-        Webpay y Oneclick operan en el ambiente de integración de Transbank. Los pagos se realizan
-        con tarjetas de prueba; ninguna transacción es real y no se cobra dinero real. No ingreses
-        datos de tarjetas reales. Las tarjetas públicas de ese ambiente están en la documentación de
-        Transbank:{' '}
-        <a href={TRANSBANK_TEST_CARDS_URL} rel="noopener noreferrer">
-          tarjetas de prueba
-        </a>
-        .
+        Los servicios de <strong>Electricidad</strong> y <strong>Gas y calefont</strong> exigen
+        licencia vigente de la Superintendencia de Electricidad y Combustibles (SEC). Para{' '}
+        <strong>Mudanza</strong> se solicita declaración de salvoconducto (Ley 20.227) y para{' '}
+        <strong>Cerrajería</strong> declaración de propiedad o posesión del inmueble.
       </p>
-      <h2>Limitación de responsabilidad</h2>
+      <h2>5. Cancelaciones y reembolsos</h2>
       <p>
-        El equipo del proyecto de título MyWorksApp ofrece el sitio tal cual, como material
-        académico. No responde por decisiones tomadas al creer que es un servicio comercial, ni por
-        pérdidas derivadas del uso del prototipo.
+        Las cancelaciones anticipadas antes de la visita se reembolsan según la ventana de aviso
+        previo informada al agendar, procesando las devoluciones por el mismo medio de pago de
+        Transbank.
       </p>
-      <h2>Duoc UC</h2>
-      <p>
-        Duoc UC no es responsable del contenido de este sitio, de los datos que se ingresen ni de
-        los pedidos de demostración. El proyecto lo desarrolla el equipo del proyecto de título
-        MyWorksApp.
-      </p>
-      <h2>Marcas de terceros</h2>
-      <p>
-        Transbank, Google y Cloudflare aparecen solo como integración técnica: el cobro con tarjeta,
-        el inicio de sesión y la verificación anti-robots. No hay auspicio, patrocinio ni relación
-        comercial con esas marcas.
-      </p>
-      <ContactBlock />
     </>
   );
 }
@@ -91,71 +119,29 @@ function TermsBody() {
 function PrivacyBody() {
   return (
     <>
-      <h2>Responsable</h2>
+      <h2>1. Protección de datos personales (Ley 19.628 y Ley 21.719)</h2>
       <p>
-        El responsable del tratamiento es el equipo del proyecto de título MyWorksApp. No hay una
-        empresa ni una persona designada con un cargo comercial. Duoc UC no es responsable de estos
-        datos ni del contenido del sitio.
+        Tratamos tus datos personales únicamente para gestionar solicitudes de servicio, validar la
+        identidad de profesionales, procesar pagos protegidos con Transbank y atender reclamos o
+        soporte.
       </p>
-      <h2>Qué datos se recogen y para qué</h2>
+      <h2>2. Datos recopilados y minimización</h2>
       <p>
-        Los datos se usan solo para operar este prototipo educativo y la encuesta de pruebas. No
-        forman una base comercial.
+        Recopilamos datos de contacto, dirección del servicio, historial de pedidos y, en el caso
+        de profesionales, antecedentes de verificación de identidad y licencias habilitantes. No
+        almacenamos los números completos de tus tarjetas bancarias.
       </p>
-      <ul>
-        <li>Cuenta: nombre, correo y contraseña (la guarda el servicio de acceso, no en texto plano), para entrar.</li>
-        <li>Ficha: teléfono y direcciones, para simular una visita.</li>
-        <li>Pedido: descripción, horario, dirección y, si usas el mapa o el GPS, coordenadas.</li>
-        <li>Chat del pedido, fotos de evidencia y valoraciones de demostración.</li>
-        <li>Encuesta de testing: rol, plataforma, respuestas y comentarios, para el informe de pruebas.</li>
-        <li>Verificación anti-robots de Cloudflare (Turnstile): un token de que no eres un robot.</li>
-        <li>
-          Si entras con Google, ese proveedor entrega la identidad de la cuenta. El número de la
-          tarjeta de prueba se escribe en Transbank, en su ambiente de integración. Este sitio no
-          pide ni guarda el número ni el código de seguridad. Si inscribes una tarjeta de prueba,
-          solo pueden quedar visibles los últimos cuatro dígitos. Ninguna transacción mueve dinero
-          real.
-        </li>
-      </ul>
-      <h2>Ley 19.628</h2>
+      <h2>3. Purga automática de documentos de identidad</h2>
       <p>
-        El tratamiento se limita a lo necesario para el prototipo, conforme a la Ley 19.628 sobre
-        protección de la vida privada. Puedes pedir la eliminación de tus datos. Si tienes cuenta,
-        entra a <Link to="/cuenta">Mi cuenta</Link> y usa «Solicitar eliminación»: anonimiza el
-        nombre y el correo, borra el teléfono, la foto y las direcciones, y marca la cuenta como
-        eliminada. Si no puedes entrar, o esa acción no está disponible, usa la encuesta de testing.
-        La revisa el equipo del proyecto de título MyWorksApp.
+        Las fotografías de cédula de identidad y selfie utilizadas para verificar la identidad de
+        profesionales se eliminan automáticamente en un plazo máximo de{' '}
+        <strong>30 días</strong> desde la resolución de la verificación, conservando únicamente el
+        estado de validación y metadatos mínimos de auditoría.
       </p>
-      <p>Los datos de prueba se borran periódicamente.</p>
-      <h2>Pagos y marcas</h2>
+      <h2>4. Derechos ARCOP</h2>
       <p>
-        Webpay y Oneclick operan en el ambiente de integración de Transbank. Los pagos se realizan
-        con tarjetas de prueba; ninguna transacción es real y no se cobra dinero real. No ingreses
-        datos de tarjetas reales. Transbank, Google y Cloudflare se usan solo como integración
-        técnica. Las tarjetas públicas están en la documentación de Transbank:{' '}
-        <a href={TRANSBANK_TEST_CARDS_URL} rel="noopener noreferrer">
-          tarjetas de prueba
-        </a>
-        .
-      </p>
-      <ContactBlock />
-    </>
-  );
-}
-
-function ContactBlock() {
-  return (
-    <>
-      <h2>Contacto académico</h2>
-      <p>
-        No hay un correo personal publicado para este proyecto. Para una consulta académica o para
-        pedir la eliminación de datos de prueba, usa la encuesta de testing de este sitio o, si ya
-        tienes cuenta, <Link to="/cuenta">Mi cuenta</Link>.
-      </p>
-      <p>
-        <button type="button" className="btn-outline-orange" onClick={openTestingSurvey}>
-          Abrir la encuesta de testing
-        </button>
+        Puedes solicitar acceso, rectificación, cancelación, oposición o portabilidad de tus datos
+        desde tu cuenta o escribiendo a soporte@myworksapp.cl.
       </p>
     </>
   );

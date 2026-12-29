@@ -1,4 +1,7 @@
 @import '../../shared/design-tokens.css';
+@import './styles/v4-landing.css';
+
+
 
 :root {
   --font-family: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
@@ -21,10 +24,8 @@ body {
   font-family: var(--font-family);
   font-stretch: normal;
   font-optical-sizing: auto;
-  background-color: var(--bg-dominant-dark);
-  background-image: var(--atmosphere);
-  background-attachment: fixed;
-  color: var(--text-main-dark);
+  background-color: var(--bg);
+  color: var(--ink);
   min-height: 100vh;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;

@@ -1884,6 +1884,7 @@ export function App() {
       clearError={clearError}
       goToCategories={goToCategories}
       openCategory={openCategory}
+      onSearch={(query) => void searchService(query)}
       showAuth={showAuth}
       availableCategoryIds={availableCategoryIds}
       checkoutNotice={bookingError}
