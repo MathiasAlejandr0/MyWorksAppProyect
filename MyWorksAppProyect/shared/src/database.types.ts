@@ -121,6 +121,33 @@ export type Database = {
           },
         ]
       }
+      auditoria_acceso_verificacion: {
+        Row: {
+          accion: string
+          creado_en: string
+          detalle: string | null
+          id: string
+          id_operador: string
+          id_trabajador: string
+        }
+        Insert: {
+          accion: string
+          creado_en?: string
+          detalle?: string | null
+          id?: string
+          id_operador: string
+          id_trabajador: string
+        }
+        Update: {
+          accion?: string
+          creado_en?: string
+          detalle?: string | null
+          id?: string
+          id_operador?: string
+          id_trabajador?: string
+        }
+        Relationships: []
+      }
       auditoria_consola: {
         Row: {
           accion: string
@@ -457,18 +484,24 @@ export type Database = {
           creado_en: string
           id: string
           nombre: string
+          orden: number
+          profesion: string | null
         }
         Insert: {
           activa?: boolean
           creado_en?: string
           id: string
           nombre: string
+          orden?: number
+          profesion?: string | null
         }
         Update: {
           activa?: boolean
           creado_en?: string
           id?: string
           nombre?: string
+          orden?: number
+          profesion?: string | null
         }
         Relationships: []
       }
@@ -1006,9 +1039,14 @@ export type Database = {
           creado_en: string
           distancia_metros: number | null
           duplicado: boolean
+          gps_indiciario: boolean
+          gps_mocked: boolean
+          gps_precision_m: number | null
           hash_original: string | null
           hash_perceptual: string | null
           hash_sha256: string | null
+          hash_sha256_servidor: string | null
+          hash_verificado_servidor: boolean
           id: string
           id_trabajo: string
           imagen_webp: string | null
@@ -1022,9 +1060,14 @@ export type Database = {
           creado_en: string
           distancia_metros?: number | null
           duplicado?: boolean
+          gps_indiciario?: boolean
+          gps_mocked?: boolean
+          gps_precision_m?: number | null
           hash_original?: string | null
           hash_perceptual?: string | null
           hash_sha256?: string | null
+          hash_sha256_servidor?: string | null
+          hash_verificado_servidor?: boolean
           id: string
           id_trabajo: string
           imagen_webp?: string | null
@@ -1038,9 +1081,14 @@ export type Database = {
           creado_en?: string
           distancia_metros?: number | null
           duplicado?: boolean
+          gps_indiciario?: boolean
+          gps_mocked?: boolean
+          gps_precision_m?: number | null
           hash_original?: string | null
           hash_perceptual?: string | null
           hash_sha256?: string | null
+          hash_sha256_servidor?: string | null
+          hash_verificado_servidor?: boolean
           id?: string
           id_trabajo?: string
           imagen_webp?: string | null
@@ -1138,6 +1186,8 @@ export type Database = {
       }
       liquidaciones: {
         Row: {
+          bruto_clp: number | null
+          comision_clp: number | null
           creado_en: string
           estado_transferencia: string
           id: string
@@ -1147,11 +1197,14 @@ export type Database = {
           id_trabajo: string
           liberada_por_sistema: boolean
           monto_clp: number
+          neto_clp: number | null
           notas: string | null
           proveedor: string
           referencia_transferencia: string
         }
         Insert: {
+          bruto_clp?: number | null
+          comision_clp?: number | null
           creado_en?: string
           estado_transferencia?: string
           id?: string
@@ -1161,11 +1214,14 @@ export type Database = {
           id_trabajo: string
           liberada_por_sistema?: boolean
           monto_clp: number
+          neto_clp?: number | null
           notas?: string | null
           proveedor?: string
           referencia_transferencia: string
         }
         Update: {
+          bruto_clp?: number | null
+          comision_clp?: number | null
           creado_en?: string
           estado_transferencia?: string
           id?: string
@@ -1175,6 +1231,7 @@ export type Database = {
           id_trabajo?: string
           liberada_por_sistema?: boolean
           monto_clp?: number
+          neto_clp?: number | null
           notas?: string | null
           proveedor?: string
           referencia_transferencia?: string
@@ -1436,24 +1493,35 @@ export type Database = {
           autorizado_en: string | null
           buy_order: string | null
           cobro_reclamado_en: string | null
+          comision_cliente_clp: number | null
+          comision_clp: number | null
+          compensacion_cancelacion_clp: number | null
           creado_en: string
           estado: string
           handoff_consumido_en: string | null
           id: string
+          id_categoria: string | null
           id_orden_cambio: string | null
+          id_regla_comision: string | null
           id_trabajo: string
           id_transaccion: string | null
           liberado_en: string | null
           metodo_pago: string | null
           moneda: string
           monto: number
+          monto_reembolsado_clp: number | null
+          monto_retenido_cancelacion_clp: number | null
+          monto_traslado_clp: number
+          neto_profesional_clp: number | null
           orden_detalle_oneclick: string | null
           origen_retorno: string | null
           reembolsado_en: string | null
           reembolso_solicitado_en: string | null
+          tasa_comision_bps: number | null
           tipo_pago: string
           token_tbk: string | null
           url_tbk: string | null
+          version_regla: number | null
         }
         Insert: {
           actualizado_en: string
@@ -1464,24 +1532,35 @@ export type Database = {
           autorizado_en?: string | null
           buy_order?: string | null
           cobro_reclamado_en?: string | null
+          comision_cliente_clp?: number | null
+          comision_clp?: number | null
+          compensacion_cancelacion_clp?: number | null
           creado_en: string
           estado: string
           handoff_consumido_en?: string | null
           id: string
+          id_categoria?: string | null
           id_orden_cambio?: string | null
+          id_regla_comision?: string | null
           id_trabajo: string
           id_transaccion?: string | null
           liberado_en?: string | null
           metodo_pago?: string | null
           moneda?: string
           monto: number
+          monto_reembolsado_clp?: number | null
+          monto_retenido_cancelacion_clp?: number | null
+          monto_traslado_clp?: number
+          neto_profesional_clp?: number | null
           orden_detalle_oneclick?: string | null
           origen_retorno?: string | null
           reembolsado_en?: string | null
           reembolso_solicitado_en?: string | null
+          tasa_comision_bps?: number | null
           tipo_pago?: string
           token_tbk?: string | null
           url_tbk?: string | null
+          version_regla?: number | null
         }
         Update: {
           actualizado_en?: string
@@ -1492,24 +1571,35 @@ export type Database = {
           autorizado_en?: string | null
           buy_order?: string | null
           cobro_reclamado_en?: string | null
+          comision_cliente_clp?: number | null
+          comision_clp?: number | null
+          compensacion_cancelacion_clp?: number | null
           creado_en?: string
           estado?: string
           handoff_consumido_en?: string | null
           id?: string
+          id_categoria?: string | null
           id_orden_cambio?: string | null
+          id_regla_comision?: string | null
           id_trabajo?: string
           id_transaccion?: string | null
           liberado_en?: string | null
           metodo_pago?: string | null
           moneda?: string
           monto?: number
+          monto_reembolsado_clp?: number | null
+          monto_retenido_cancelacion_clp?: number | null
+          monto_traslado_clp?: number
+          neto_profesional_clp?: number | null
           orden_detalle_oneclick?: string | null
           origen_retorno?: string | null
           reembolsado_en?: string | null
           reembolso_solicitado_en?: string | null
+          tasa_comision_bps?: number | null
           tipo_pago?: string
           token_tbk?: string | null
           url_tbk?: string | null
+          version_regla?: number | null
         }
         Relationships: [
           {
@@ -1607,6 +1697,84 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      politica_comercial: {
+        Row: {
+          actualizado_en: string
+          cancel_cliente_libre_horas: number
+          cancel_cliente_retencion_minima_clp: number
+          cancel_cliente_tardia_horas: number
+          cancel_profesional_tardia_horas: number
+          compensacion_tardia_extra_traslado_clp: number
+          compensacion_tardia_pct_sin_traslado: number
+          compensacion_tardia_tope_sin_traslado_clp: number
+          escrow_conformidad_auto_horas: number
+          escrow_recordatorios_horas: number[]
+          garantia_legal_dias_habiles: number
+          id: number
+          orden_cambio_cliente_minimo_clp: number
+          orden_cambio_cliente_pct: number
+          orden_cambio_profesional_aplica_pct_rubro: boolean
+          payout_exige_rut_titular_igual_verificado: boolean
+          payout_horas_habiles_post_liberacion_min: number
+          traslado_comision_profesional_pct: number
+          traslado_maximo_clp: number
+          traslado_minimo_clp: number
+          traslado_tarifa_km_clp: number
+          traslado_tope_km: number
+          version: string
+        }
+        Insert: {
+          actualizado_en?: string
+          cancel_cliente_libre_horas?: number
+          cancel_cliente_retencion_minima_clp?: number
+          cancel_cliente_tardia_horas?: number
+          cancel_profesional_tardia_horas?: number
+          compensacion_tardia_extra_traslado_clp?: number
+          compensacion_tardia_pct_sin_traslado?: number
+          compensacion_tardia_tope_sin_traslado_clp?: number
+          escrow_conformidad_auto_horas?: number
+          escrow_recordatorios_horas?: number[]
+          garantia_legal_dias_habiles?: number
+          id?: number
+          orden_cambio_cliente_minimo_clp?: number
+          orden_cambio_cliente_pct?: number
+          orden_cambio_profesional_aplica_pct_rubro?: boolean
+          payout_exige_rut_titular_igual_verificado?: boolean
+          payout_horas_habiles_post_liberacion_min?: number
+          traslado_comision_profesional_pct?: number
+          traslado_maximo_clp?: number
+          traslado_minimo_clp?: number
+          traslado_tarifa_km_clp?: number
+          traslado_tope_km?: number
+          version?: string
+        }
+        Update: {
+          actualizado_en?: string
+          cancel_cliente_libre_horas?: number
+          cancel_cliente_retencion_minima_clp?: number
+          cancel_cliente_tardia_horas?: number
+          cancel_profesional_tardia_horas?: number
+          compensacion_tardia_extra_traslado_clp?: number
+          compensacion_tardia_pct_sin_traslado?: number
+          compensacion_tardia_tope_sin_traslado_clp?: number
+          escrow_conformidad_auto_horas?: number
+          escrow_recordatorios_horas?: number[]
+          garantia_legal_dias_habiles?: number
+          id?: number
+          orden_cambio_cliente_minimo_clp?: number
+          orden_cambio_cliente_pct?: number
+          orden_cambio_profesional_aplica_pct_rubro?: boolean
+          payout_exige_rut_titular_igual_verificado?: boolean
+          payout_horas_habiles_post_liberacion_min?: number
+          traslado_comision_profesional_pct?: number
+          traslado_maximo_clp?: number
+          traslado_minimo_clp?: number
+          traslado_tarifa_km_clp?: number
+          traslado_tope_km?: number
+          version?: string
+        }
+        Relationships: []
       }
       portafolio_trabajador: {
         Row: {
@@ -1879,6 +2047,115 @@ export type Database = {
             columns: ["id_usuario"]
             isOneToOne: false
             referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reglas_comision: {
+        Row: {
+          creado_en: string
+          creado_por: string | null
+          id: string
+          id_categoria: string | null
+          minimo_cliente_clp: number
+          minimo_profesional_clp: number
+          tasa_cliente_bps: number
+          tasa_profesional_bps: number
+          tipo_cobro: string
+          tope_cliente_clp: number | null
+          tope_profesional_clp: number | null
+          traslado_comision_bps: number
+          version: number
+          vigente_desde: string
+          vigente_hasta: string | null
+        }
+        Insert: {
+          creado_en?: string
+          creado_por?: string | null
+          id?: string
+          id_categoria?: string | null
+          minimo_cliente_clp?: number
+          minimo_profesional_clp?: number
+          tasa_cliente_bps?: number
+          tasa_profesional_bps: number
+          tipo_cobro: string
+          tope_cliente_clp?: number | null
+          tope_profesional_clp?: number | null
+          traslado_comision_bps?: number
+          version?: number
+          vigente_desde?: string
+          vigente_hasta?: string | null
+        }
+        Update: {
+          creado_en?: string
+          creado_por?: string | null
+          id?: string
+          id_categoria?: string | null
+          minimo_cliente_clp?: number
+          minimo_profesional_clp?: number
+          tasa_cliente_bps?: number
+          tasa_profesional_bps?: number
+          tipo_cobro?: string
+          tope_cliente_clp?: number | null
+          tope_profesional_clp?: number | null
+          traslado_comision_bps?: number
+          version?: number
+          vigente_desde?: string
+          vigente_hasta?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reglas_comision_id_categoria_fkey"
+            columns: ["id_categoria"]
+            isOneToOne: false
+            referencedRelation: "categorias_servicio"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reglas_legales_rubro: {
+        Row: {
+          actualizado_en: string
+          id_categoria: string
+          limite_obra_menor_no_estructural: boolean
+          normativa_ref: string
+          nota_legal: string
+          permitido: boolean
+          requiere_certificacion_sec: boolean
+          requiere_protocolo_propiedad: boolean
+          requiere_salvoconducto_ley_20227: boolean
+          restricciones: Json
+        }
+        Insert: {
+          actualizado_en?: string
+          id_categoria: string
+          limite_obra_menor_no_estructural?: boolean
+          normativa_ref: string
+          nota_legal: string
+          permitido?: boolean
+          requiere_certificacion_sec?: boolean
+          requiere_protocolo_propiedad?: boolean
+          requiere_salvoconducto_ley_20227?: boolean
+          restricciones?: Json
+        }
+        Update: {
+          actualizado_en?: string
+          id_categoria?: string
+          limite_obra_menor_no_estructural?: boolean
+          normativa_ref?: string
+          nota_legal?: string
+          permitido?: boolean
+          requiere_certificacion_sec?: boolean
+          requiere_protocolo_propiedad?: boolean
+          requiere_salvoconducto_ley_20227?: boolean
+          restricciones?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reglas_legales_rubro_id_categoria_fkey"
+            columns: ["id_categoria"]
+            isOneToOne: false
+            referencedRelation: "categorias_servicio"
             referencedColumns: ["id"]
           },
         ]
@@ -2327,14 +2604,19 @@ export type Database = {
       trabajadores: {
         Row: {
           calificacion: number
+          categoria_servicio: string | null
           conteo_rechazos: number
           descripcion: string | null
           disponible: number
+          documento_hash_sha256: string | null
+          documento_purgado_en: string | null
           es_elite: boolean | null
           estado_verificacion: string
           id_comuna: string | null
           id_usuario: string
           latitud_base: number | null
+          licencia_sec_numero: string | null
+          licencia_sec_verificada: boolean
           longitud_base: number | null
           nota_verificacion: string | null
           origen_base: string | null
@@ -2345,24 +2627,32 @@ export type Database = {
           radio_servicio_km: number
           radio_urbano_km: number
           ranking_actualizado_en: string | null
+          rut_profesional: string | null
+          rut_verificado: boolean
           score_desglose: Json
           score_listado: number
           tarifa_fuera_radio_clp: number
           tarifa_visita: number
           trabajos_completados: number
           usa_horario: boolean
+          verificacion_resuelta_en: string | null
           zona_trabajo: string | null
         }
         Insert: {
           calificacion?: number
+          categoria_servicio?: string | null
           conteo_rechazos?: number
           descripcion?: string | null
           disponible?: number
+          documento_hash_sha256?: string | null
+          documento_purgado_en?: string | null
           es_elite?: boolean | null
           estado_verificacion?: string
           id_comuna?: string | null
           id_usuario: string
           latitud_base?: number | null
+          licencia_sec_numero?: string | null
+          licencia_sec_verificada?: boolean
           longitud_base?: number | null
           nota_verificacion?: string | null
           origen_base?: string | null
@@ -2373,24 +2663,32 @@ export type Database = {
           radio_servicio_km?: number
           radio_urbano_km?: number
           ranking_actualizado_en?: string | null
+          rut_profesional?: string | null
+          rut_verificado?: boolean
           score_desglose?: Json
           score_listado?: number
           tarifa_fuera_radio_clp?: number
           tarifa_visita?: number
           trabajos_completados?: number
           usa_horario?: boolean
+          verificacion_resuelta_en?: string | null
           zona_trabajo?: string | null
         }
         Update: {
           calificacion?: number
+          categoria_servicio?: string | null
           conteo_rechazos?: number
           descripcion?: string | null
           disponible?: number
+          documento_hash_sha256?: string | null
+          documento_purgado_en?: string | null
           es_elite?: boolean | null
           estado_verificacion?: string
           id_comuna?: string | null
           id_usuario?: string
           latitud_base?: number | null
+          licencia_sec_numero?: string | null
+          licencia_sec_verificada?: boolean
           longitud_base?: number | null
           nota_verificacion?: string | null
           origen_base?: string | null
@@ -2401,12 +2699,15 @@ export type Database = {
           radio_servicio_km?: number
           radio_urbano_km?: number
           ranking_actualizado_en?: string | null
+          rut_profesional?: string | null
+          rut_verificado?: boolean
           score_desglose?: Json
           score_listado?: number
           tarifa_fuera_radio_clp?: number
           tarifa_visita?: number
           trabajos_completados?: number
           usa_horario?: boolean
+          verificacion_resuelta_en?: string | null
           zona_trabajo?: string | null
         }
         Relationships: [
@@ -2758,6 +3059,114 @@ export type Database = {
         Args: { p_id: string; p_motivo: string }
         Returns: undefined
       }
+      calcular_comision_clp: {
+        Args: { p_minimo?: number; p_monto: number; p_tasa_bps: number; p_tope?: number }
+        Returns: number
+      }
+      calcular_desglose_cobro_clp: {
+        Args: {
+          p_categoria: string
+          p_momento?: string
+          p_tarifa_servicio_clp: number
+          p_traslado_clp?: number
+        }
+        Returns: {
+          comision_cliente_clp: number
+          comision_profesional_clp: number
+          id_regla: string
+          neto_profesional_clp: number
+          tarifa_servicio_clp: number
+          tasa_cliente_bps: number
+          tasa_profesional_bps: number
+          total_cliente_clp: number
+          traslado_clp: number
+          version_regla: number
+        }[]
+      }
+      calcular_politica_cancelacion: {
+        Args: {
+          p_actor: string
+          p_estado_trabajo: string
+          p_horas_anticipacion: number
+          p_monto_total_clp: number
+          p_tarifa_cliente_clp?: number
+          p_traslado_clp?: number
+        }
+        Returns: Json
+      }
+      comision_orden_cambio_clp: { Args: { p_monto: number }; Returns: number }
+      comision_profesional_orden_cambio_clp: {
+        Args: {
+          p_categoria: string
+          p_comisiones_pro_previas_clp?: number
+          p_monto_orden: number
+        }
+        Returns: number
+      }
+      comision_servicio_clp: {
+        Args: { p_bruto: number; p_categoria: string }
+        Returns: number
+      }
+      confirmar_hash_evidencia_servidor: {
+        Args: { p_hash_sha256_servidor: string; p_id_foto: string }
+        Returns: Json
+      }
+      consola_actualizar_politica_comercial: {
+        Args: { p_cambios: Json; p_motivo: string }
+        Returns: Json
+      }
+      consola_estado_rut_liquidacion: {
+        Args: { p_ids: string[] }
+        Returns: {
+          estado_rut: string
+          id_trabajador: string
+        }[]
+      }
+      consola_versionar_regla_comision: {
+        Args: {
+          p_id_categoria: string
+          p_minimo_cliente_clp: number
+          p_minimo_profesional_clp: number
+          p_motivo: string
+          p_tasa_cliente_bps: number
+          p_tasa_profesional_bps: number
+          p_tipo_cobro: string
+          p_tope_cliente_clp: number
+          p_tope_profesional_clp: number
+        }
+        Returns: Json
+      }
+      crear_orden_cambio: {
+        Args: {
+          p_descripcion: string
+          p_id: string
+          p_id_trabajo: string
+          p_monto_clp: number
+          p_tipo: string
+          p_titulo: string
+        }
+        Returns: Database["public"]["Tables"]["ordenes_cambio"]["Row"]
+      }
+      estado_rut_liquidacion: { Args: { p_id_trabajador: string }; Returns: string }
+      exigir_rut_titular_liquidacion: {
+        Args: { p_id_trabajador: string }
+        Returns: undefined
+      }
+      fijar_plan_reembolso_cancelacion: {
+        Args: { p_id_trabajo: string; p_plan: Json }
+        Returns: Json
+      }
+      listar_documentos_verificacion_a_purgar: {
+        Args: { p_dias_gracia?: number }
+        Returns: {
+          estado_verificacion: string
+          id_usuario: string
+          ruta_prefijo: string
+          verificacion_resuelta_en: string
+        }[]
+      }
+      monto_a_cobrar_orden_cambio: { Args: { p_id: string }; Returns: number }
+      normalizar_rut_comparacion: { Args: { p_rut: string }; Returns: string }
       registrar_evidencia_web: {
         Args: {
           p_hash_original: string
@@ -3546,6 +3955,10 @@ export type Database = {
         Args: { p_id_pago: string; p_notas?: string; p_referencia: string }
         Returns: Json
       }
+      regla_comision_vigente: {
+        Args: { p_categoria: string; p_momento?: string; p_tipo?: string }
+        Returns: Database["public"]["Tables"]["reglas_comision"]["Row"]
+      }
       resolver_senal_resena: {
         Args: { p_estado: string; p_id: string }
         Returns: undefined
@@ -3608,6 +4021,7 @@ export type Database = {
         }
       }
       rol_consola: { Args: never; Returns: string }
+      rut_chileno_valido: { Args: { p_rut: string }; Returns: boolean }
       seleccionar_cotizacion: {
         Args: { p_id_cotizacion: string }
         Returns: {
@@ -3708,6 +4122,14 @@ export type Database = {
         }
       }
       slug_geo: { Args: { p_texto: string }; Returns: string }
+      snapshot_liquidacion_pago: {
+        Args: { p_id_pago: string }
+        Returns: {
+          bruto_clp: number
+          comision_clp: number
+          neto_clp: number
+        }[]
+      }
       soporte_comentar_disputa: {
         Args: { p_comentario: string; p_id: string }
         Returns: undefined
@@ -3737,6 +4159,14 @@ export type Database = {
         }[]
       }
       sus_puntaje: { Args: { p_id_encuesta: string }; Returns: number }
+      tarifa_cliente_orden_cambio_clp: {
+        Args: {
+          p_categoria: string
+          p_monto_orden: number
+          p_tarifas_cliente_previas_clp?: number
+        }
+        Returns: number
+      }
       texto_a_timestamptz: { Args: { p_valor: string }; Returns: string }
       texto_tiene_contacto: { Args: { p_texto: string }; Returns: boolean }
       trabajador_reservable: {
@@ -3745,6 +4175,10 @@ export type Database = {
       }
       trabajo_admite_disputa: { Args: { p_estado: string }; Returns: boolean }
       trabajo_tiene_evidencia: {
+        Args: { p_trabajo_id: string }
+        Returns: boolean
+      }
+      trabajo_tiene_evidencia_confiable: {
         Args: { p_trabajo_id: string }
         Returns: boolean
       }
@@ -3786,6 +4220,14 @@ export type Database = {
       transiciones_trabajo_posibles: {
         Args: { p_desde: string; p_modalidad?: string }
         Returns: string[]
+      }
+      validar_reglas_legales_trabajo: {
+        Args: {
+          p_id_servicio: string
+          p_id_trabajador: string
+          p_metadatos?: Json
+        }
+        Returns: undefined
       }
       ver_reputacion_cliente: {
         Args: { p_cliente: string }
