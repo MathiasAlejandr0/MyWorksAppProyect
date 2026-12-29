@@ -3,7 +3,7 @@ import '../../design_system/app_radius.dart';
 import '../../design_system/app_spacing.dart';
 import '../../theme/app_colors.dart';
 
-/// Badge de Garantía Escrow — theme-aware, tokens del design system.
+/// Badge de Pago protegido con PIN — theme-aware, tokens del design system.
 class MyWorksGuaranteeBadge extends StatelessWidget {
   final bool compact;
 
@@ -34,7 +34,7 @@ class MyWorksGuaranteeBadge extends StatelessWidget {
                 size: 14, color: AppColors.emerald),
             SizedBox(width: 4),
             Text(
-              'Garantía Escrow 100%',
+              'Pago protegido con PIN',
               style: TextStyle(
                 color: AppColors.emerald,
                 fontSize: 11,
@@ -83,7 +83,7 @@ class MyWorksGuaranteeBadge extends StatelessWidget {
                     // pantallas angostas sin desbordar.
                     Expanded(
                       child: Text(
-                        'Garantía con Escrow',
+                        'Pago protegido con PIN',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
@@ -94,7 +94,7 @@ class MyWorksGuaranteeBadge extends StatelessWidget {
                       ),
                     ),
                     const Text(
-                      '100% Seguro',
+                      'Transbank',
                       style: TextStyle(
                         color: AppColors.emerald,
                         fontSize: 12,
@@ -111,7 +111,7 @@ class MyWorksGuaranteeBadge extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Tu pago se libera solo cuando el trabajo está completo y aprobado.',
+                  'El profesional ingresa tu PIN al llegar. Tu pago se libera cuando confirmas que el trabajo está completo o al cumplirse el plazo administrativo de 5 días corridos.',
                   style: TextStyle(
                     fontSize: 11.5,
                     height: 1.35,

@@ -5,12 +5,12 @@ test.describe('Home smoke', () => {
     await page.goto('/');
 
     await expect(page.locator('#root')).not.toBeEmpty({ timeout: 15_000 });
-    await expect(page.getByText('My Works App').first()).toBeVisible({
+    await expect(page.getByText('MyWorksApp').first()).toBeVisible({
       timeout: 15_000,
     });
 
     await expect(
-      page.getByRole('button', { name: /buscar servicio/i }),
+      page.getByRole('button', { name: 'Buscar', exact: true }),
     ).toBeVisible();
   });
 
@@ -47,7 +47,7 @@ test.describe('Checkout Webpay UI', () => {
 
   test('flujo invitado ofrece datos personales sin PAN', async ({ page }) => {
     await page.goto('/');
-    const buscar = page.getByRole('button', { name: /buscar servicio/i });
+    const buscar = page.getByRole('button', { name: 'Buscar', exact: true });
     await expect(buscar).toBeVisible({ timeout: 15_000 });
     // No forzamos búsqueda con backend; validamos copy de urgencia en landing.
     await expect(page.locator('input[autocomplete="cc-number"]')).toHaveCount(0);

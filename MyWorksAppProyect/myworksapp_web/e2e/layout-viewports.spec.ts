@@ -119,8 +119,10 @@ test('a 1280 la barra de reserva queda dentro de la ventana', async ({ page }) =
   await mockCatalog(page);
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Ingresar' })).toHaveCount(1);
-  await page.getByRole('button', { name: /buscar servicio/i }).click();
-  await page.getByRole('button', { name: /plomería/i }).click();
+  const agua = page.getByRole('tab', { name: 'Agua y grifería', exact: true });
+  await agua.click();
+  await expect(agua).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('search').getByRole('button', { name: 'Buscar', exact: true }).click();
   await page.locator('.pro-card', { hasText: 'Pedro Rojas' }).click();
   const bar = page.getByRole('region', { name: 'Reserva rápida' });
   await expect(bar).toBeVisible();
@@ -156,11 +158,17 @@ test('Ingresar queda dentro de la ventana a 1280 y a 390', async ({ page }) => {
   }
 });
 
-test('a 390 la portada muestra Ingresar y Registrarse', async ({ page }) => {
+test('a 390 la portada permite ingresar y abrir el registro', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Ingresar' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Registrarse' })).toBeVisible();
+  const ingresar = page.getByRole('button', { name: 'Ingresar', exact: true });
+  await expect(ingresar).toBeVisible();
+  await expect(ingresar).toBeInViewport();
+  await ingresar.click();
+  const registro = page.getByRole('dialog').getByRole('button', { name: '¿No tienes cuenta? Regístrate' });
+  await expect(registro).toBeVisible();
+  await registro.click();
+  await expect(page.getByRole('heading', { name: 'Crear cuenta' })).toBeVisible();
 });
 
 test('Ver mi pedido rellena el correo del invitado', async ({ page }) => {
@@ -337,8 +345,10 @@ test('a 390 el formulario de invitado no corta el monto', async ({ page }) => {
   });
   await mockCatalog(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /buscar servicio/i }).click();
-  await page.getByRole('button', { name: /plomería/i }).click();
+  const agua = page.getByRole('tab', { name: 'Agua y grifería', exact: true });
+  await agua.click();
+  await expect(agua).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('search').getByRole('button', { name: 'Buscar', exact: true }).click();
   await page.getByRole('button', { name: 'Usar GPS' }).click();
   await expect(page.getByRole('button', { name: 'Ubicación lista' })).toBeVisible();
   await page.locator('.pro-card', { hasText: 'Pedro Rojas' }).click();
@@ -353,7 +363,7 @@ test('a 390 el formulario de invitado no corta el monto', async ({ page }) => {
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText('Pedido sin sesión')).toBeVisible();
   await expect(dialog.getByTestId('academic-demo-note')).toHaveText(
-    'Sitio académico de demostración. Los pagos se realizan con tarjetas de prueba de Transbank (ambiente de integración); no se cobra dinero real. No ingreses datos de tarjetas reales.',
+    'Pago protegido con PIN: tu pago se procesa con Transbank (débito, crédito o CuentaRUT) y solo se libera cuando confirmes que el trabajo quedó bien. No es un seguro de daños.',
   );
   const amount = dialog.getByText('35.000 CLP');
   await expect(amount).toBeVisible();
@@ -378,7 +388,7 @@ test('con el trabajo cerrado se puede volver al inicio desde el seguimiento', as
     page.locator('.tracking-complete-card').getByRole('button', { name: 'Volver al inicio' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Inicio', exact: true }).click();
-  await expect(page.getByRole('button', { name: /buscar servicio/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Buscar', exact: true })).toBeVisible();
 });
 
 test('en móvil el inicio del seguimiento cerrado sigue visible', async ({ page }) => {
@@ -390,5 +400,5 @@ test('en móvil el inicio del seguimiento cerrado sigue visible', async ({ page 
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Inicio', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Inicio', exact: true }).click();
-  await expect(page.getByRole('button', { name: /buscar servicio/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Buscar', exact: true })).toBeVisible();
 });

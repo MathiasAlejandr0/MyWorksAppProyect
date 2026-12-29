@@ -817,6 +817,18 @@ class _ServiceRequestPageState extends ConsumerState<ServiceRequestPage> {
                     tourKey: _locationKey,
                     width: double.infinity,
                     child: LocationPickerWidget(
+                      onLocationCleared: () {
+                        if (_selectedAddress.isEmpty &&
+                            _selectedLatitude == null &&
+                            _selectedLongitude == null) {
+                          return;
+                        }
+                        setState(() {
+                          _selectedAddress = '';
+                          _selectedLatitude = null;
+                          _selectedLongitude = null;
+                        });
+                      },
                       onLocationSelected: (address, latitude, longitude) {
                         if (_selectedAddress == address &&
                             _selectedLatitude == latitude &&

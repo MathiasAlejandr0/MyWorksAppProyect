@@ -65,8 +65,10 @@ test('el catálogo web usa por defecto el orden cercanía, nota y precio', async
   });
 
   await page.goto('/');
-  await page.getByRole('button', { name: /buscar servicio/i }).click();
-  await page.getByRole('button', { name: /plomería/i }).click();
+  const agua = page.getByRole('tab', { name: 'Agua y grifería', exact: true });
+  await agua.click();
+  await expect(agua).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('search').getByRole('button', { name: 'Buscar', exact: true }).click();
 
   const cards = page.locator('.pro-card');
   await expect(cards.first()).toBeVisible({ timeout: 15_000 });

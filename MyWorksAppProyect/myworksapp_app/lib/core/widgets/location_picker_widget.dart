@@ -14,12 +14,15 @@ import 'job_location_map.dart';
 import '../map/app_map_tiles.dart';
 
 class LocationPickerWidget extends StatefulWidget {
-  final Function(String address, double latitude, double longitude) onLocationSelected;
+  final Function(String address, double latitude, double longitude)
+      onLocationSelected;
+  final VoidCallback? onLocationCleared;
   final String? initialAddress;
 
   const LocationPickerWidget({
     super.key,
     required this.onLocationSelected,
+    this.onLocationCleared,
     this.initialAddress,
   });
 
@@ -83,7 +86,7 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
         return;
       }
 
-      // GPS con límite de tiempo; si no responde, última conocida o la demo.
+      // GPS con límite de tiempo; si no responde, última conocida o selección manual.
       final position = await UserLocationService.instance.currentPosition(
         accuracy: LocationAccuracy.high,
       );
@@ -107,20 +110,19 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
 
   void _useFallbackLocation() {
     if (!mounted) return;
-    const fallbackAddr = UserLocationService.demoFallbackLabel;
-    const lat = UserLocationService.demoFallbackLatitude;
-    const lng = UserLocationService.demoFallbackLongitude;
     setState(() {
-      _currentAddress = fallbackAddr;
-      _latitude = lat;
-      _longitude = lng;
+      _currentAddress = 'Selecciona tu comuna';
+      _latitude = null;
+      _longitude = null;
       _isLoading = false;
       _hasError = false;
     });
-    _emitLocation(fallbackAddr, lat, lng);
+    _lastEmittedAddress = null;
+    widget.onLocationCleared?.call();
   }
 
-  Future<void> _getAddressFromCoordinates(double latitude, double longitude) async {
+  Future<void> _getAddressFromCoordinates(
+      double latitude, double longitude) async {
     try {
       final placemarks = await Geocoding(locale: const Locale('es'))
           .placemarkFromCoordinates(latitude, longitude)
@@ -174,10 +176,9 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
   }
 
   Future<void> _pickOnMap() async {
-    final initial = ll.LatLng(
-      _latitude ?? UserLocationService.demoFallbackLatitude,
-      _longitude ?? UserLocationService.demoFallbackLongitude,
-    );
+    final initial = _latitude != null && _longitude != null
+        ? ll.LatLng(_latitude!, _longitude!)
+        : null;
     final picked = await showModalBottomSheet<ll.LatLng>(
       context: context,
       isScrollControlled: true,
@@ -189,8 +190,9 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
 
   /// Permite corregir la dirección a mano (p. ej. el GPS del emulador).
   Future<void> _editAddress() async {
+    final needsLocation = _latitude == null || _longitude == null;
     final controller = TextEditingController(
-      text: _isLoading ? '' : _currentAddress,
+      text: _isLoading || needsLocation ? '' : _currentAddress,
     );
     final text = await showDialog<String>(
       context: context,
@@ -198,14 +200,38 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
         controllers: [controller],
         child: AlertDialog(
           title: const Text('Editar dirección'),
-          content: TextField(
-            controller: controller,
-            autofocus: true,
-            decoration: const InputDecoration(
-              hintText: 'Calle y número, comuna',
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (needsLocation)
+                  DropdownButtonFormField<String>(
+                    isExpanded: true,
+                    hint: const Text('Selecciona tu comuna'),
+                    items: [
+                      for (final city
+                          in (ChileComunas.cityCenters.keys.toList()..sort()))
+                        DropdownMenuItem(value: city, child: Text(city)),
+                    ],
+                    onChanged: (city) {
+                      if (city == null) return;
+                      controller.text = city;
+                      controller.selection = TextSelection.collapsed(
+                        offset: city.length,
+                      );
+                    },
+                  ),
+                TextField(
+                  controller: controller,
+                  autofocus: !needsLocation,
+                  decoration: const InputDecoration(
+                    hintText: 'Calle y número, comuna',
+                  ),
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (v) => Navigator.of(ctx).pop(v),
+                ),
+              ],
             ),
-            textInputAction: TextInputAction.done,
-            onSubmitted: (v) => Navigator.of(ctx).pop(v),
           ),
           actions: [
             TextButton(
@@ -226,19 +252,41 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
     double? lat = _latitude;
     double? lng = _longitude;
     var address = query;
-    try {
-      final geo = await UserLocationService.instance.fromAddress(query);
-      if (geo?.latitude != null && geo?.longitude != null) {
-        lat = geo!.latitude;
-        lng = geo.longitude;
-        address = geo.displayLabel;
+    final selectedCity = needsLocation
+        ? ChileComunas.cityCenters.keys.cast<String?>().firstWhere(
+              (city) => city == query,
+              orElse: () => null,
+            )
+        : null;
+    if (selectedCity != null) {
+      final center = ChileComunas.cityCenter(selectedCity)!;
+      final region = ChileComunas.regionOf(selectedCity);
+      lat = center.$1;
+      lng = center.$2;
+      address = region != null ? '$selectedCity, $region' : selectedCity;
+    } else {
+      try {
+        final geo = await UserLocationService.instance.fromAddress(query);
+        if (geo?.latitude != null && geo?.longitude != null) {
+          lat = geo!.latitude;
+          lng = geo.longitude;
+          address = geo.displayLabel;
+        }
+      } catch (_) {
+        // Sin geocodificación: se conserva la coordenada actual.
       }
-    } catch (_) {
-      // Sin geocodificación: se conserva la coordenada actual.
     }
     if (!mounted) return;
-    lat ??= UserLocationService.demoFallbackLatitude;
-    lng ??= UserLocationService.demoFallbackLongitude;
+    if (lat == null || lng == null) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'No encontramos esa dirección. Selecciona tu comuna o marca el lugar en el mapa.',
+          ),
+        ),
+      );
+      return;
+    }
     setState(() {
       _currentAddress = address;
       _latitude = lat;
@@ -286,15 +334,19 @@ class _LocationPickerWidgetState extends State<LocationPickerWidget> {
 
     if (place.locality != null && place.locality!.isNotEmpty) {
       parts.add(place.locality!);
-    } else if (place.subAdministrativeArea != null && place.subAdministrativeArea!.isNotEmpty) {
+    } else if (place.subAdministrativeArea != null &&
+        place.subAdministrativeArea!.isNotEmpty) {
       parts.add(place.subAdministrativeArea!);
     }
 
-    if (place.administrativeArea != null && place.administrativeArea!.isNotEmpty) {
+    if (place.administrativeArea != null &&
+        place.administrativeArea!.isNotEmpty) {
       parts.add(place.administrativeArea!);
     }
 
-    if (parts.length < 2 && place.country != null && place.country!.isNotEmpty) {
+    if (parts.length < 2 &&
+        place.country != null &&
+        place.country!.isNotEmpty) {
       parts.add(place.country!);
     }
 
@@ -364,7 +416,9 @@ class LocationCardPalette {
         icon: dark ? const Color(0xFFFF8A80) : Colors.red.shade700,
         title: dark ? const Color(0xFFFFB4AB) : Colors.red.shade900,
         body: dark ? AppColors.white : AppColors.textPrimary,
-        hint: dark ? AppColors.onCanvasMuted(Brightness.dark) : const Color(0xFF55555B),
+        hint: dark
+            ? AppColors.onCanvasMuted(Brightness.dark)
+            : const Color(0xFF55555B),
       );
     }
     final loading = status == LocationStatus.loading;
@@ -374,7 +428,9 @@ class LocationCardPalette {
       icon: dark ? AppColors.brandCopperLight : AppColors.copper,
       title: dark ? AppColors.white : AppColors.textPrimary,
       body: dark ? AppColors.white : AppColors.textPrimary,
-      hint: dark ? AppColors.onCanvasMuted(Brightness.dark) : const Color(0xFF55555B),
+      hint: dark
+          ? AppColors.onCanvasMuted(Brightness.dark)
+          : const Color(0xFF55555B),
     );
   }
 }
@@ -404,7 +460,8 @@ class LocationStatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasError = status == LocationStatus.error;
     final isLoading = status == LocationStatus.loading;
-    final palette = LocationCardPalette.of(Theme.of(context).brightness, status);
+    final palette =
+        LocationCardPalette.of(Theme.of(context).brightness, status);
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -428,7 +485,9 @@ class LocationStatusCard extends StatelessWidget {
                     ? Icons.error_outline
                     : isLoading
                         ? Icons.my_location
-                        : Icons.check_circle,
+                        : hasCoords
+                            ? Icons.check_circle
+                            : Icons.location_on_outlined,
                 color: palette.icon,
                 size: 24,
               ),
@@ -442,7 +501,9 @@ class LocationStatusCard extends StatelessWidget {
                           ? 'Error de ubicación'
                           : isLoading
                               ? 'Detectando ubicación'
-                              : 'Ubicación detectada',
+                              : hasCoords
+                                  ? 'Ubicación detectada'
+                                  : 'Ubicación pendiente',
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: palette.title,
@@ -474,7 +535,10 @@ class LocationStatusCard extends StatelessWidget {
                           )
                         : Text(
                             address,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
                                   fontWeight: FontWeight.w500,
                                   color: palette.body,
                                 ),
@@ -510,7 +574,7 @@ class LocationStatusCard extends StatelessWidget {
             Text(
               hasCoords
                   ? 'Toca el mapa o arrastra el pin azul. También puedes usar GPS o una dirección escrita.'
-                  : 'Esperando coordenadas GPS...',
+                  : 'Marca el lugar en el mapa, escribe una dirección o usa el GPS.',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: palette.hint,
                     fontStyle: FontStyle.italic,
@@ -526,14 +590,18 @@ class LocationStatusCard extends StatelessWidget {
 class _ClientMapPickerSheet extends StatefulWidget {
   const _ClientMapPickerSheet({required this.initial});
 
-  final ll.LatLng initial;
+  final ll.LatLng? initial;
 
   @override
   State<_ClientMapPickerSheet> createState() => _ClientMapPickerSheetState();
 }
 
 class _ClientMapPickerSheetState extends State<_ClientMapPickerSheet> {
-  late ll.LatLng _point = widget.initial;
+  late ll.LatLng? _point = widget.initial;
+
+  // Vista inicial de Chile continental y sus principales islas; no selecciona
+  // ningún punto hasta que la persona toque el mapa.
+  static const _chileCenter = ll.LatLng(-36.0, -71.5);
   final _map = MapController();
   bool _dragging = false;
 
@@ -552,7 +620,7 @@ class _ClientMapPickerSheetState extends State<_ClientMapPickerSheet> {
       height: height,
       child: Column(
         children: [
-            const Padding(
+          const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Text(
               'Toca el mapa o arrastra el pin azul',
@@ -563,8 +631,8 @@ class _ClientMapPickerSheetState extends State<_ClientMapPickerSheet> {
             child: FlutterMap(
               mapController: _map,
               options: MapOptions(
-                initialCenter: _point,
-                initialZoom: 15,
+                initialCenter: _point ?? _chileCenter,
+                initialZoom: _point == null ? 3.5 : 15,
                 onTap: _dragging
                     ? null
                     : (_, point) => setState(() => _point = point),
@@ -581,32 +649,34 @@ class _ClientMapPickerSheetState extends State<_ClientMapPickerSheet> {
                 const MapTileCredits(),
                 MarkerLayer(
                   markers: [
-                    Marker(
-                      point: _point,
-                      width: 44,
-                      height: 44,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onPanStart: (_) => setState(() => _dragging = true),
-                        onPanUpdate: (details) {
-                          try {
-                            final camera = _map.camera;
-                            final current = camera.latLngToScreenOffset(_point);
-                            final next = camera.screenOffsetToLatLng(
-                              current + details.delta,
-                            );
-                            setState(() => _point = next);
-                          } catch (_) {}
-                        },
-                        onPanEnd: (_) => setState(() => _dragging = false),
-                        onPanCancel: () => setState(() => _dragging = false),
-                        child: const Icon(
-                          Icons.location_on,
-                          color: Color(0xFF2563EB),
-                          size: 36,
+                    if (_point != null)
+                      Marker(
+                        point: _point!,
+                        width: 44,
+                        height: 44,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onPanStart: (_) => setState(() => _dragging = true),
+                          onPanUpdate: (details) {
+                            try {
+                              final camera = _map.camera;
+                              final current =
+                                  camera.latLngToScreenOffset(_point!);
+                              final next = camera.screenOffsetToLatLng(
+                                current + details.delta,
+                              );
+                              setState(() => _point = next);
+                            } catch (_) {}
+                          },
+                          onPanEnd: (_) => setState(() => _dragging = false),
+                          onPanCancel: () => setState(() => _dragging = false),
+                          child: const Icon(
+                            Icons.location_on,
+                            color: Color(0xFF2563EB),
+                            size: 36,
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ],
@@ -622,7 +692,9 @@ class _ClientMapPickerSheetState extends State<_ClientMapPickerSheet> {
                 ),
                 const Spacer(),
                 FilledButton(
-                  onPressed: () => Navigator.pop(context, _point),
+                  onPressed: _point == null
+                      ? null
+                      : () => Navigator.pop(context, _point),
                   // El tema global usa ancho mínimo infinito; dentro de un
                   // Row hay que acotarlo para que el botón se pueda dibujar.
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),

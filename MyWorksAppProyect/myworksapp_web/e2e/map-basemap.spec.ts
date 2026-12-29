@@ -146,8 +146,10 @@ async function openPlumbingMap(page: Page, requests: string[]) {
   });
   await mockCatalog(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /buscar servicio/i }).click();
-  await page.getByRole('button', { name: /plomería/i }).click();
+  const agua = page.getByRole('tab', { name: 'Agua y grifería', exact: true });
+  await agua.click();
+  await expect(agua).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('search').getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.locator('.premium-search-map-leaflet')).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('.premium-search-map-badge')).toContainText(/3 en el mapa · plomería/i);
   await expect(page.locator('.search-map-legend')).toContainText('Profesionales cerca');

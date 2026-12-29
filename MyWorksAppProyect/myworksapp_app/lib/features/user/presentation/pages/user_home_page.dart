@@ -286,7 +286,6 @@ class _UserHomePageState extends ConsumerState<UserHomePage>
     _ensureInProgressLoaded(user?.id);
     final brightness = Theme.of(context).brightness;
     final titleColor = AppColors.onCanvas(brightness);
-    final mutedColor = AppColors.onCanvasMuted(brightness);
     final isAdmin = user?.role == AppConstants.roleAdmin;
 
     return DemoTourOverlay(
