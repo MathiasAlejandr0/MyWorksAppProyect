@@ -12,7 +12,7 @@ class AppGradientAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.leading,
     this.automaticallyImplyLeading = true,
     this.bottom,
-    this.centerTitle = false,
+    this.centerTitle = true,
   });
 
   final Widget? title;
@@ -65,6 +65,7 @@ class AppGradientAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: title != null
           ? DefaultTextStyle(
               style: TextStyle(
+                fontFamily: 'Plus Jakarta Sans',
                 color: fgColor,
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
@@ -120,6 +121,7 @@ class _CupertinoBar extends StatelessWidget implements PreferredSizeWidget {
       middle: title != null
           ? DefaultTextStyle(
               style: TextStyle(
+                fontFamily: 'Plus Jakarta Sans',
                 color: fgColor,
                 fontWeight: FontWeight.w700,
                 fontSize: 17,

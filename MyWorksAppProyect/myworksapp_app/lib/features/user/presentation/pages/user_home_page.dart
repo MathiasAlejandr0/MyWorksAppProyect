@@ -53,6 +53,8 @@ class _UserHomePageState extends ConsumerState<UserHomePage>
   final _firstServiceKey = GlobalKey();
   List<ServiceModel> _allServices = [];
   String _query = '';
+  String _selectedComuna = 'Tu comuna';
+  String _selectedTradeId = 'all';
   late Future<List<ServiceModel>> _servicesFuture;
   bool _hasUnreadNotices = false;
   int _unreadMessages = 0;
@@ -233,6 +235,49 @@ class _UserHomePageState extends ConsumerState<UserHomePage>
     }).toList();
   }
 
+  Future<void> _pickComuna() async {
+    const comunas = [
+      'Tu comuna',
+      'Todo Chile',
+      'Providencia',
+      'Santiago',
+      'Viña del Mar',
+      'Concepción',
+      'La Serena',
+      'Antofagasta',
+      'Temuco',
+      'Valdivia',
+      'Punta Arenas',
+    ];
+    final chosen = await showModalBottomSheet<String>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            const ListTile(
+              title: Text(
+                'Elige tu comuna',
+                style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.navy),
+              ),
+            ),
+            for (final c in comunas)
+              ListTile(
+                title: Text(c),
+                trailing: c == _selectedComuna
+                    ? const Icon(Icons.check, color: AppColors.navy)
+                    : null,
+                onTap: () => Navigator.pop(ctx, c),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (chosen != null && mounted) {
+      setState(() => _selectedComuna = chosen);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
@@ -241,7 +286,6 @@ class _UserHomePageState extends ConsumerState<UserHomePage>
     _ensureInProgressLoaded(user?.id);
     final brightness = Theme.of(context).brightness;
     final titleColor = AppColors.onCanvas(brightness);
-    final mutedColor = AppColors.onCanvasMuted(brightness);
     final isAdmin = user?.role == AppConstants.roleAdmin;
 
     return DemoTourOverlay(
@@ -353,28 +397,74 @@ class _UserHomePageState extends ConsumerState<UserHomePage>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Text(
-                                '¡Hola de nuevo, $userName!',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: -0.5,
-                                  height: 1.15,
-                                  color: titleColor,
+                              Container(
+                                padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
+                                decoration: BoxDecoration(
+                                  gradient: AppColors.headerGradient,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          'Hola, $userName',
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xEBFFFFFF),
+                                          ),
+                                        ),
+                                        InkWell(
+                                          borderRadius: BorderRadius.circular(8),
+                                          onTap: _pickComuna,
+                                          child: Container(
+                                            constraints: const BoxConstraints(minHeight: 40),
+                                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.comunaBg,
+                                              border: Border.all(color: AppColors.comunaBorder),
+                                              borderRadius: BorderRadius.circular(8),
+                                            ),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                const Icon(Icons.location_on_outlined, size: 15, color: AppColors.white),
+                                                const SizedBox(width: 5),
+                                                Text(
+                                                  _selectedComuna,
+                                                  style: const TextStyle(
+                                                    fontSize: 14,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: AppColors.white,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 3),
+                                                const Icon(Icons.keyboard_arrow_down, size: 16, color: AppColors.white),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 12),
+                                    const Text(
+                                      'Hola, ¿qué necesitas hoy?',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w700,
+                                        height: 1.2,
+                                        letterSpacing: -0.55,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(height: 6),
-                              Text(
-                                '¿Qué necesitas hoy?',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
-                                  color: mutedColor,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 14),
                               ..._inProgressCards(),
                               Align(
                                 alignment: Alignment.centerLeft,
@@ -395,7 +485,18 @@ class _UserHomePageState extends ConsumerState<UserHomePage>
                                       setState(() => _query = value),
                                 ),
                               ),
-                              const SizedBox(height: 16),
+                              const SizedBox(height: 12),
+                              _CanonicalTradesBar(
+                                selectedId: _selectedTradeId,
+                                onSelected: (id, query) {
+                                  setState(() {
+                                    _selectedTradeId = id;
+                                    _query = query;
+                                    _searchController.text = query;
+                                  });
+                                },
+                              ),
+                              const SizedBox(height: 14),
                               const HowItWorksCard(),
                               if (isAdmin) ...[
                                 const SizedBox(height: 12),
@@ -961,6 +1062,84 @@ class _NavItem extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+
+/// Selector tipográfico horizontal de los 12 oficios canónicos (DESIGN-TOKENS-V4.md §4.3).
+class _CanonicalTradesBar extends StatelessWidget {
+  const _CanonicalTradesBar({
+    required this.selectedId,
+    required this.onSelected,
+  });
+
+  final String selectedId;
+  final void Function(String id, String query) onSelected;
+
+  static const _trades = <(String, String, String)>[
+    ('gasfiteria', 'Gas y calefont', 'gasfiteria'),
+    ('plomeria', 'Agua y grifería', 'plomeria'),
+    ('electricidad', 'Electricidad', 'electricidad'),
+    ('limpieza', 'Limpieza', 'limpieza'),
+    ('jardineria', 'Jardinería', 'jardineria'),
+    ('ensamblaje', 'Armado', 'armado'),
+    ('pintura', 'Pintura', 'pintura'),
+    ('cerrajeria', 'Cerrajería', 'cerrajeria'),
+    ('construccion', 'Construcción', 'construccion'),
+    ('soporte_tecnico', 'Soporte TI', 'soporte'),
+    ('mudanza', 'Mudanza', 'mudanza'),
+    ('climatizacion', 'Climatización', 'climatizacion'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 48,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: _trades.length,
+        separatorBuilder: (_, index) {
+          final isPrevActive = _trades[index].$1 == selectedId;
+          if (isPrevActive) return const SizedBox(width: 4);
+          return const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 2, vertical: 16),
+            child: SizedBox(
+              width: 1,
+              child: ColoredBox(color: AppColors.lineStrong),
+            ),
+          );
+        },
+        itemBuilder: (context, index) {
+          final (id, label, query) = _trades[index];
+          final active = id == selectedId;
+          return Semantics(
+            selected: active,
+            button: true,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => onSelected(active ? 'all' : id, active ? '' : query),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                alignment: Alignment.center,
+                padding: EdgeInsets.symmetric(horizontal: active ? 14 : 11),
+                decoration: BoxDecoration(
+                  color: active ? AppColors.navy : Colors.transparent,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 15.5,
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w600,
+                    color: active ? AppColors.white : AppColors.navy,
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -16,6 +16,7 @@ import '../../../../core/services/analytics_service.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/design_system/protected_payment_seal.dart';
 import '../../../../core/theme/app_decorations.dart';
 import '../../../../core/utils/constants.dart';
 import '../../../../core/utils/error_handler.dart';
@@ -237,6 +238,8 @@ class _WorkerDetailPageState extends ConsumerState<WorkerDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _buildProfileHeader(context),
+                  const SizedBox(height: 11),
+                  const ProtectedPaymentSeal.profile(),
                   const SizedBox(height: AppSpacing.md),
                   _buildAboutCard(context),
                   const SizedBox(height: AppSpacing.md),

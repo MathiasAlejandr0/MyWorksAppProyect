@@ -51,7 +51,8 @@ void main() {
   tearDown(() => GeolocatorPlatform.instance = original);
 
   group('UserLocationService.currentPosition', () {
-    test('GPS colgado: usa la última posición conocida sin esperar más', () async {
+    test('GPS colgado: usa la última posición conocida sin esperar más',
+        () async {
       GeolocatorPlatform.instance =
           _FakeGeolocator(lastKnown: _pos(-41.47, -72.93));
       final sw = Stopwatch()..start();
@@ -71,7 +72,8 @@ void main() {
       expect(p?.longitude, -72.9);
     });
 
-    test('todo colgado: devuelve null en pocos segundos, nunca lanza', () async {
+    test('todo colgado: devuelve null en pocos segundos, nunca lanza',
+        () async {
       GeolocatorPlatform.instance = _FakeGeolocator(lastKnownHangs: true);
       final p = await UserLocationService.instance
           .currentPosition(timeout: const Duration(milliseconds: 50));
@@ -90,7 +92,7 @@ void main() {
 
   testWidgets(
       'Solicitar servicio: con el GPS colgado no se queda en "Obteniendo..." '
-      'y usa Puerto Montt', (tester) async {
+      'y pide seleccionar una comuna', (tester) async {
     GeolocatorPlatform.instance = _FakeGeolocator();
     String? emitted;
     await tester.pumpWidget(
@@ -104,15 +106,17 @@ void main() {
     );
     expect(find.text('Obteniendo tu ubicación GPS...'), findsOneWidget);
 
-    await tester.pump(UserLocationService.gpsTimeout + const Duration(seconds: 5));
+    await tester
+        .pump(UserLocationService.gpsTimeout + const Duration(seconds: 5));
     await tester.pump();
     // flutter_map 8 deja el throttle de baldosas (220 ms) pendiente.
     await tester.pump(const Duration(milliseconds: 250));
     await tester.pump(const Duration(milliseconds: 250));
 
     expect(find.text('Obteniendo tu ubicación GPS...'), findsNothing);
-    expect(find.text(UserLocationService.demoFallbackLabel), findsOneWidget);
-    expect(emitted, UserLocationService.demoFallbackLabel);
+    expect(find.text('Selecciona tu comuna'), findsOneWidget);
+    expect(find.text(UserLocationService.demoFallbackLabel), findsNothing);
+    expect(emitted, isNull);
     // Al soltar el mapa, flutter_map 8 puede dejar el timeout HTTP de la
     // baldosa (7 s). Hay que drenarlo antes de cerrar el test.
     await tester.pumpWidget(const SizedBox.shrink());

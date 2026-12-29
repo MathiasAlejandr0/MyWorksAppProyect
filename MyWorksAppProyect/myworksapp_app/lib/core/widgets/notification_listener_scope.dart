@@ -175,10 +175,10 @@ InAppNoticePalette inAppNoticePalette(Brightness brightness) {
     );
   }
   return const InAppNoticePalette(
-    background: Color(0xFF00205B),
-    title: Color(0xFFF7F8FA),
+    background: AppColors.navy,
+    title: AppColors.white,
     body: Color(0xFFE4E7EE),
-    icon: AppColors.brandOrange,
-    border: Color(0xFFFF5E03),
+    icon: AppColors.brandCopperLight,
+    border: AppColors.brandCopperLight,
   );
 }

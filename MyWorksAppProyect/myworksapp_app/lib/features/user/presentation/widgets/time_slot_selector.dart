@@ -79,7 +79,13 @@ class _SlotChip extends StatelessWidget {
     final disabledColor = Theme.of(context).disabledColor;
 
     return FilterChip(
-      label: Text(label),
+      label: Text(
+        label,
+        style: const TextStyle(
+          fontFamily: 'DM Sans',
+          fontFeatures: [FontFeature.tabularFigures()],
+        ),
+      ),
       avatar: reserved
           ? Icon(Icons.lock_outline, size: 16, color: disabledColor)
           : null,

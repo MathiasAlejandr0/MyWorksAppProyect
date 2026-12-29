@@ -108,8 +108,10 @@ test('demo web: catálogo con coordenada real y pedido sin tarjeta en el sitio',
   });
 
   await page.goto('/');
-  await page.getByRole('button', { name: /buscar servicio/i }).click();
-  await page.getByRole('button', { name: /plomería/i }).click();
+  const agua = page.getByRole('tab', { name: 'Agua y grifería', exact: true });
+  await agua.click();
+  await expect(agua).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('search').getByRole('button', { name: 'Buscar', exact: true }).click();
 
   const card = page.locator('.pro-card', { hasText: 'Pedro Rojas' });
   await expect(card).toBeVisible({ timeout: 15_000 });
@@ -194,10 +196,13 @@ test('oculta un oficio sin profesionales y explica la búsqueda vacía', async (
   });
 
   await page.goto('/');
-  await expect(page.getByRole('button', { name: /plomería/i }).first()).toBeVisible();
-  await expect(page.getByRole('button', { name: /jardinería/i })).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: 'Agua y grifería', exact: true })).toBeVisible();
+  await expect(page.getByRole('tab')).toHaveCount(2);
+  await expect(page.getByRole('tab', { name: /jardinería/i })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^jardinería$/i })).toHaveCount(0);
 
-  await page.getByRole('button', { name: /armado/i }).first().click();
+  await page.getByRole('tab', { name: 'Armado', exact: true }).click();
+  await page.getByRole('search').getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Todavía no hay profesionales' })).toBeVisible();
   await page.getByRole('button', { name: /ver otras categorías/i }).click();
   await expect(page.getByRole('heading', { name: 'Todas las categorías' })).toBeVisible();

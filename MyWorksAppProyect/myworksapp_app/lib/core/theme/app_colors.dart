@@ -2,43 +2,61 @@ import 'package:flutter/material.dart';
 
 import 'generated_brand_colors.dart';
 
-/// Sistema de colores del Design System — Inspirado en Apple HIG & Psicología del Color.
+/// Sistema de colores del Design System v4 Nacional (OKLCH 60-30-10).
 ///
-/// Implementa la regla 60-30-10:
-/// - 60% Dominante (Canal neutro y superficies en capas)
-/// - 30% Estructura y Confianza (Navy / Slate & Grises Tintados)
-/// - 10% Acento (Naranja Energético exclusivo para CTAs y focos activos)
-///
-/// `brandOrange`, `brandNavy` y `emerald`/`success` salen de
-/// [GeneratedBrandColors] (`npm run generate:colors` en shared).
+/// - 60 % Superficies luminosas cálidas (#FFFFFF, #FAF8F5, #F3EFE8)
+/// - 30 % Estructura azul marino (#0B2239, degradado #0F2D4A → #091C30)
+/// - 10 % Acento cobre bruñido (#B9440A)
 class AppColors {
   AppColors._();
 
+  // ========== TOKENS V4 CANÓNICOS (DESIGN-TOKENS-V4.md) ==========
+
+  static const Color bg = Color(0xFFFFFFFF);
+  static const Color alabaster = Color(0xFFFAF8F5);
+  static const Color limestone = Color(0xFFF3EFE8);
+  static const Color navy = Color(0xFF0B2239);
+  static const Color navyTop = Color(0xFF0F2D4A);
+  static const Color navyBottom = Color(0xFF091C30);
+  static const Color copper = Color(0xFFB9440A);
+  static const Color copperHover = Color(0xFFA8410F);
+  static const Color copperPressed = Color(0xFF963D13);
+  static const Color brandCopperLight = Color(0xFFE8763A);
+  static const Color brandMarkBg = Color(0xFF163A61);
+  static const Color ink = Color(0xFF0B2239);
+  static const Color muted = Color(0xFF3E4C5E);
+  static const Color green = Color(0xFF0D5C39);
+
+  static const Color hairlinePhoto = Color(0x120B2239);
+  static const Color sealBorder = Color(0x170B2239);
+  static const Color line = Color(0x1A0B2239);
+  static const Color lineStrong = Color(0x240B2239);
+  static const Color inputBorder = Color(0x380B2239);
+  static const Color radioBorder = Color(0x610B2239);
+  static const Color comunaBg = Color(0x12FFFFFF);
+  static const Color comunaBorder = Color(0x4CFFFFFF);
+
+  static const LinearGradient headerGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [navyTop, navyBottom],
+    stops: [0.0, 1.0],
+  );
+
   // ========== BRAND & ACCENT (10% - FOCO DE ACCIÓN) ==========
 
-  /// Naranjo principal vibrante — Exclusivo para CTAs primarios y focos estratégicos
   static const Color brandOrange = GeneratedBrandColors.brandOrange;
-
-  /// Naranjo neón / caliente para gradientes y estados destacados de alta visibilidad
   static const Color brandOrangeVibrant = GeneratedBrandColors.brandOrangeVibrant;
+  static const Color brandOrangeDark = copperPressed;
+  static const Color brandOrangeSoft = Color(0x1FB9440A);
 
-  /// Naranjo oscuro — gradientes y estados pressed
-  static const Color brandOrangeDark = Color(0xFFD9530F);
-
-  /// Fondo suave tintado de naranja para badges y selecciones
-  static const Color brandOrangeSoft = Color(0x33FF5E03);
-
-  /// Alias legacy
   static const Color brandBlueSoft = brandOrangeSoft;
   static const Color brandTeal = brandOrange;
 
-  // ========== ESTRUCTURA & CONFIANZA (30% - SLATE / NAVY) ==========
+  // ========== ESTRUCTURA & CONFIANZA (30% - MARINO) ==========
 
-  /// Azul marino profundo — aporta seriedad, respaldo de escrow y seguridad
   static const Color brandNavy = GeneratedBrandColors.brandNavy;
-
-  /// Azul Slate intermedio para encabezados secundarios e iconografía estructural
-  static const Color brandSlate = Color(0xFF2C3E50);
+  static const Color brandSlate = muted;
 
   // ========== PRIMARY ALIASES (compatibilidad) ==========
 
@@ -46,73 +64,59 @@ class AppColors {
   static const Color primaryDark = brandOrangeDark;
   static const Color secondary = brandNavy;
 
-  // ========== APPLE SEMANTIC STATUS (TINTED) ==========
+  // ========== SEMANTIC STATUS ==========
 
-  /// Completado / Verificado — Verde Esmeralda Suave
   static const Color success = GeneratedBrandColors.emerald;
-  static const Color successSoft = Color(0x332F9E64);
+  static const Color successSoft = Color(0x240D5C39);
   static const Color emerald = GeneratedBrandColors.emerald;
 
-  /// Urgente / Error / Cancelado — Coral Carmesí
   static const Color error = GeneratedBrandColors.crimsonError;
-  static const Color errorSoft = Color(0x33E23D35);
+  static const Color errorSoft = Color(0x24C82820);
   static const Color crimson = error;
 
-  /// Pendiente / En Revisión — Ámbar Cálido
-  static const Color warning = Color(0xFFC9A227);
-  static const Color warningSoft = Color(0x33C9A227);
+  static const Color warning = Color(0xFFB37A00);
+  static const Color warningSoft = Color(0x24B37A00);
 
-  static const Color info = Color(0xFF4C8DDB);
-  static const Color infoSoft = Color(0x334C8DDB);
+  static const Color info = Color(0xFF163A61);
+  static const Color infoSoft = Color(0x1F163A61);
 
   // ========== NEUTRALS & TEXT (60% - CANVAS & TYPOGRAPHY) ==========
 
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
 
-  /// Texto Primario (Apple Dark Label)
-  static const Color textPrimary = Color(0xFF1D1D1F);
+  static const Color textPrimary = ink;
+  static const Color textSecondary = muted;
+  static const Color textTertiary = Color(0xFF3E4C5E);
 
-  /// Texto secundario en superficies claras. En canvas oscuro usar [onCanvasMuted].
-  static const Color textSecondary = Color(0xFF8E8E93);
+  static const Color grayLight = alabaster;
+  static const Color grayMedium = muted;
+  static const Color grayDark = navy;
+  static const Color grayBorder = Color(0xFFD8DEE6);
 
-  /// Texto Terciario / Deshabilitado
-  static const Color textTertiary = Color(0xFFC7C7CC);
+  // ========== SYSTEM BACKGROUNDS (LAYERS) ==========
 
-  /// Grises neutros tintados estilo Apple
-  static const Color grayLight = Color(0xFFF2F2F7);
-  static const Color grayMedium = Color(0xFF8E8E93);
-  static const Color grayDark = Color(0xFF1C1C1E);
-  static const Color grayBorder = Color(0xFFE5E5EA);
+  static const Color backgroundLight = bg;
+  static const Color grayBackground = alabaster;
 
-  // ========== APPLE SYSTEM BACKGROUNDS (LAYERS) ==========
-
-  /// Fondo de pantalla principal (Light: Apple System Grouped Background)
-  static const Color backgroundLight = Color(0xFFF7F5F2);
-  static const Color grayBackground = backgroundLight;
-
-  /// Fondo de pantalla en Dark Mode (navy cinematográfico del mockup)
   static const Color backgroundDark = GeneratedBrandColors.bgCanvasDarkAlt;
-  static const Color surfaceLight = Color(0xFFFFFFFF);
+  static const Color surfaceLight = bg;
   static const Color surfaceDark = GeneratedBrandColors.bgSurfaceDark;
   static const Color surfaceDarkElevated = GeneratedBrandColors.bgElevatedDark;
 
-  // ========== GLASSMORPHISM & TRANSLUCENCY ==========
+  // ========== TRANSLUCENCY ==========
 
-  /// Fondo esmerilado translucido estilo iOS
-  static Color glassBackgroundLight = const Color(0xFFFFFFFF).withValues(alpha: 0.75);
-  static Color glassBackgroundDark = GeneratedBrandColors.bgSurfaceDark.withValues(alpha: 0.82);
-  static Color glassBorderLight = const Color(0xFFFFFFFF).withValues(alpha: 0.4);
-  static Color glassBorderDark = const Color(0xFFFFFFFF).withValues(alpha: 0.12);
+  static Color glassBackgroundLight = const Color(0xFFFFFFFF).withValues(alpha: 0.92);
+  static Color glassBackgroundDark = GeneratedBrandColors.bgSurfaceDark.withValues(alpha: 0.90);
+  static Color glassBorderLight = line;
+  static Color glassBorderDark = const Color(0xFFFFFFFF).withValues(alpha: 0.14);
 
   // ========== HELPER METHODS ==========
 
-  /// Texto principal sobre el canvas (fondo de pantalla). Nunca usa grayDark en dark.
   static Color onCanvas(Brightness brightness) {
     return brightness == Brightness.dark ? white : textPrimary;
   }
 
-  /// Título de pantalla: blanco si el canvas es oscuro (tema o luminancia).
   static Color headlineOnScreen(BuildContext context) {
     final theme = Theme.of(context);
     final canvasLuminance = theme.scaffoldBackgroundColor.computeLuminance();
@@ -122,19 +126,17 @@ class AppColors {
     return textPrimary;
   }
 
-  /// Texto secundario con contraste WCAG-AA sobre navy `#0B1424`.
   static Color onCanvasMuted(Brightness brightness) {
     return brightness == Brightness.dark
         ? GeneratedBrandColors.textMutedDark
         : textSecondary;
   }
 
-  /// Iconos decorativos: visibles en dark (naranja ~55%) sin tapar el contenido.
   static Color decorOnCanvas(Brightness brightness, {bool structural = false}) {
     if (brightness == Brightness.dark) {
-      return brandOrange.withValues(alpha: 0.55);
+      return brandCopperLight.withValues(alpha: 0.45);
     }
-    return (structural ? brandNavy : brandOrange).withValues(alpha: 0.38);
+    return (structural ? navy : copper).withValues(alpha: 0.25);
   }
 
   static Color getTextColorForBackground(Color backgroundColor) {
@@ -150,32 +152,25 @@ class AppColors {
     return isDarkMode ? backgroundDark : backgroundLight;
   }
 
-  /// Superficie elevada según brillo del tema.
   static Color surfaceOf(BuildContext context) {
     return getSurfaceColor(Theme.of(context).brightness == Brightness.dark);
   }
 
-  /// Superficie más elevada (cards secundarias).
   static Color surfaceElevatedOf(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? surfaceDarkElevated : surfaceLight;
+    return isDark ? surfaceDarkElevated : alabaster;
   }
 
-  /// Borde sutil sobre canvas/tarjeta.
   static Color hairlineOf(BuildContext context, {Color? accent}) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     if (accent != null) {
       return accent.withValues(alpha: isDark ? 0.28 : 0.22);
     }
-    return isDark
-        ? white.withValues(alpha: 0.12)
-        : grayBorder.withValues(alpha: 0.9);
+    return isDark ? white.withValues(alpha: 0.14) : line;
   }
 
-  /// Relleno de campo / chip sobre canvas.
   static Color fieldFillOf(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? white.withValues(alpha: 0.08) : white;
+    return isDark ? white.withValues(alpha: 0.08) : alabaster;
   }
 }
-

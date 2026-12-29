@@ -6,7 +6,7 @@ type BrandLogoProps = {
 };
 
 export function BrandLogo({
-  size = 36,
+  size = 30,
   showText = true,
   tagline,
   onClick,
@@ -18,7 +18,7 @@ export function BrandLogo({
       </div>
       {showText && (
         <div className="brand-logo-text">
-          <span className="brand-logo-name">My Works App</span>
+          <span className="brand-logo-name">MyWorksApp</span>
           {tagline && <span className="brand-logo-tagline">{tagline}</span>}
         </div>
       )}

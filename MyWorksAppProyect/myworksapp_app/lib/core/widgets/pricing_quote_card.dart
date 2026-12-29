@@ -4,6 +4,7 @@ import '../domain/price_quote.dart';
 import '../services/payment_service.dart';
 import '../services/pricing_service.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
 import '../theme/app_decorations.dart';
 import '../utils/clp_format.dart';
 
@@ -221,6 +222,8 @@ class PricingQuoteCard extends StatelessWidget {
                     ? Theme.of(context).textTheme.titleMedium
                     : Theme.of(context).textTheme.bodyMedium)
                 ?.copyWith(
+              fontFamily: AppTypography.displayFont,
+              fontFeatures: AppTypography.tabularFigures,
               fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
               color: accent ? AppColors.brandOrange : null,
             ),
