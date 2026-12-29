@@ -16,6 +16,47 @@ export interface CreateJobInput {
   scheduledAt?: string;
   /** Alineado a PricingModes Flutter — default precio_fijo (visita). */
   pricingMode?: 'precio_fijo' | 'bloque_horas' | 'cotizacion_abierta' | 'legado';
+  /** Metadatos del servicio; aquí viajan las declaraciones legales del rubro. */
+  serviceMetadata?: Record<string, unknown>;
+  /** Solicita al cliente la confirmación explícita de la declaración legal. */
+  confirmLegalDeclaration?: (declaration: string) => boolean | Promise<boolean>;
+}
+
+/**
+ * Declaraciones legales exigidas por reglas_legales_rubro: mudanza
+ * (salvoconducto Ley 20.227) y cerrajería (propiedad/posesión).
+ */
+export function legalDeclarationFor(category: string | null | undefined):
+  { field: 'salvoconducto_declarado' | 'protocolo_propiedad_aceptado'; text: string } | null {
+  if (category === 'mudanza') {
+    return {
+      field: 'salvoconducto_declarado',
+      text: 'Confirmo que cuento o contaré antes de la mudanza con el salvoconducto de mudanza exigido por la Ley 20.227, y entiendo que MyWorksApp no ofrece seguro de carga.',
+    };
+  }
+  if (category === 'cerrajeria') {
+    return {
+      field: 'protocolo_propiedad_aceptado',
+      text: 'Declaro que soy propietario, arrendatario o tengo derecho a acceder al inmueble o vehículo, y que presentaré mi cédula de identidad y un documento que lo acredite antes de la apertura.',
+    };
+  }
+  return null;
+}
+
+export function withLegalDeclarations(
+  category: string | null | undefined,
+  metadata: Record<string, unknown> | undefined,
+): Record<string, unknown> | undefined {
+  const declaration = legalDeclarationFor(category);
+  if (!declaration) return metadata;
+  if (metadata?.[declaration.field] === true || metadata?.legal_ack === true) {
+    return metadata;
+  }
+  throw new Error(
+    category === 'mudanza'
+      ? 'Mudanza requiere confirmación de salvoconducto (Ley 20.227)'
+      : 'Cerrajería requiere aceptar protocolo de acreditación de propiedad o posesión',
+  );
 }
 
 export async function createPendingJob(
@@ -30,6 +71,36 @@ export async function createPendingJob(
   }
   const now = new Date().toISOString();
   const modalidad = input.pricingMode ?? 'precio_fijo';
+  let category: string | null = null;
+  try {
+    const { data: service } = await supabase
+      .from('servicios')
+      .select('categoria')
+      .eq('id', input.serviceId)
+      .maybeSingle();
+    category = (service?.categoria as string | undefined) ?? null;
+  } catch {
+    category = null;
+  }
+  let acceptedMetadata = input.serviceMetadata;
+  const declaration = legalDeclarationFor(category);
+  if (
+    declaration &&
+    input.confirmLegalDeclaration &&
+    acceptedMetadata?.[declaration.field] !== true &&
+    acceptedMetadata?.legal_ack !== true &&
+    acceptedMetadata?.[declaration.field] !== false &&
+    acceptedMetadata?.legal_ack !== false
+  ) {
+    if (await input.confirmLegalDeclaration(declaration.text)) {
+      acceptedMetadata = {
+        ...(acceptedMetadata ?? {}),
+        [declaration.field]: true,
+        legal_ack: true,
+      };
+    }
+  }
+  const legalMetadata = withLegalDeclarations(category, acceptedMetadata);
   const payload = {
     id: crypto.randomUUID(),
     id_usuario: input.userId,
@@ -43,6 +114,7 @@ export async function createPendingJob(
     fecha_programada: input.scheduledAt ?? null,
     modalidad_cobro: modalidad,
     estado_pago: 'pendiente',
+    ...(legalMetadata ? { metadatos_servicio: JSON.stringify(legalMetadata) } : {}),
     creado_en: now,
     actualizado_en: now,
   };

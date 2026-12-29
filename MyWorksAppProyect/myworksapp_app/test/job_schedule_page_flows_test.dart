@@ -85,5 +85,6 @@ void main() {
         await _pasos(t, 2);
       }
     });
+    expectSmokeHealthy(t);
   });
 }

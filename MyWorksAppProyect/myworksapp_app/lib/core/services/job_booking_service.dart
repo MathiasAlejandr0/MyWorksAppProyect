@@ -38,6 +38,7 @@ class JobBookingService {
     double? latitude,
     double? longitude,
     int transportExtraClp = 0,
+    Map<String, dynamic>? serviceMetadata,
   }) async {
     final quote = PricingService.instance.calculateVisitBooking(
       visitFeeClp: visitFeeClp,
@@ -57,6 +58,7 @@ class JobBookingService {
       pricingMode: PricingConstants.modeFixedPrice,
       quote: quote,
       serviceMetadata: {
+        ...?serviceMetadata,
         'visit_fee_clp': visitFeeClp,
         'traslado_extra_clp': transportExtraClp,
       },
@@ -267,7 +269,7 @@ class JobBookingService {
       longitude: longitude,
       scheduledDate: scheduledDate,
       serviceMetadata: meta,
-      pricingMode: PricingConstants.modeLegacy,
+      pricingMode: PricingConstants.modeFixedPrice,
       paymentStatus: PricingConstants.paymentPending,
       pricingSnapshot: quote.toJson(),
       serviceSkuId: 'tier_$tierOptionId',

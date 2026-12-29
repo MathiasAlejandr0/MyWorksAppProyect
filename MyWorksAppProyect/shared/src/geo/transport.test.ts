@@ -106,8 +106,9 @@ describe('recargo de traslado', () => {
     assert.equal(roundClp(1500.6), 1501);
     assert.equal(roundClp(1500.5), 1501);
     assert.equal(publishedServiceClp(1500.6, 40), 60040);
-    assert.equal(changeOrderFeeClp(7), 1);
-    assert.equal(changeOrderFeeClp(6), 0);
+    // Orden de cambio v1: 3,5 % con mínimo $500.
+    assert.equal(changeOrderFeeClp(7), 500);
+    assert.equal(changeOrderFeeClp(6), 500);
     assert.equal(
       overtimeAmountClp({
         hourlyRateClp: 19250,

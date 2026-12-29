@@ -3,13 +3,15 @@
 // Regenerate: node scripts/generate-domain-dart.mjs
 // ignore_for_file: public_member_api_docs
 
-/// Roles - generated from shared/src/domain.ts
+/// Roles (5: usuario, trabajador, administrador, soporte, qa) - generated from shared/src/domain.ts
 class GeneratedUserRoles {
   GeneratedUserRoles._();
 
   static const String user = 'usuario';
   static const String worker = 'trabajador';
   static const String admin = 'administrador';
+  static const String support = 'soporte';
+  static const String qa = 'qa';
 }
 
 /// Job statuses - generated from shared/src/domain.ts
@@ -61,6 +63,8 @@ class GeneratedDisputeStatuses {
 
   static const String open = 'abierta';
   static const String underReview = 'en_revision';
+  static const String needsHuman = 'requiere_humano';
+  static const String refundPending = 'reembolso_pendiente';
   static const String resolved = 'resuelta';
 }
 
@@ -79,4 +83,44 @@ class GeneratedWorkerActiveJobStatuses {
   ];
 
   static bool contains(String status) => values.contains(status);
+}
+
+/// 12 canonical service categories - generated from shared/src/domain.ts
+class GeneratedServiceCategories {
+  GeneratedServiceCategories._();
+
+  static const String ensamblaje = 'ensamblaje';
+  static const String electricidad = 'electricidad';
+  static const String plomeria = 'plomeria';
+  static const String gasfiteria = 'gasfiteria';
+  static const String limpieza = 'limpieza';
+  static const String pintura = 'pintura';
+  static const String jardineria = 'jardineria';
+  static const String cerrajeria = 'cerrajeria';
+  static const String construccion = 'construccion';
+  static const String soporteTecnico = 'soporte_tecnico';
+  static const String mudanza = 'mudanza';
+  static const String climatizacion = 'climatizacion';
+}
+
+/// Ordered list of the 12 canonical service category slugs.
+class GeneratedServiceCategoryList {
+  GeneratedServiceCategoryList._();
+
+  static const List<String> values = [
+    'ensamblaje',
+    'electricidad',
+    'plomeria',
+    'gasfiteria',
+    'limpieza',
+    'pintura',
+    'jardineria',
+    'cerrajeria',
+    'construccion',
+    'soporte_tecnico',
+    'mudanza',
+    'climatizacion',
+  ];
+
+  static bool contains(String category) => values.contains(category);
 }

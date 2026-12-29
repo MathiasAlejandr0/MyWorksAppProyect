@@ -1,3 +1,4 @@
+import '../domain/payout_summary.dart';
 import 'package:email_validator/email_validator.dart';
 
 class Validators {
@@ -80,6 +81,16 @@ class Validators {
     }
     if (value.length < 10) {
       return 'La dirección debe tener al menos 10 caracteres';
+    }
+    return null;
+  }
+
+  static String? validateChileanRut(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'El RUT es requerido';
+    }
+    if (!isValidChileanRut(value)) {
+      return 'RUT chileno inválido (revisa el dígito verificador)';
     }
     return null;
   }

@@ -197,20 +197,25 @@ const dartAllConsts = new Set([
   ...extractDartStringConsts(pricing),
 ]);
 
-// Roles from AppConstants (role*)
-const dartRoles = new Set(
-  [...extractDartStringConsts(constants)].filter((v) =>
-    ['user', 'worker', 'admin'].includes(v),
-  ),
-);
-// Prefer explicit role* fields
-const roleFromConsts = [...constants.matchAll(
-  /static\s+const\s+String\s+role\w+\s*=\s*'([^']+)'/g,
-)].map((m) => m[1]);
-if (roleFromConsts.length > 0) {
-  dartRoles.clear();
-  for (const r of roleFromConsts) dartRoles.add(r);
+// Roles: el archivo Dart generado es el espejo de los 5 roles de UserRoles.
+function extractDartClassConsts(source, className) {
+  const re = new RegExp(
+    'class\\s+' + className + '\\s*\\{([\\s\\S]*?)\\n\\}',
+  );
+  const m = source.match(re);
+  if (!m) return new Set();
+  return new Set(
+    [...m[1].matchAll(/static\s+const\s+String\s+\w+\s*=\s*'([^']+)'/g)].map(
+      (x) => x[1],
+    ),
+  );
 }
+const dartRoles = extractDartClassConsts(generated, 'GeneratedUserRoles');
+const dartCategories = extractDartClassConsts(
+  generated,
+  'GeneratedServiceCategories',
+);
+const serviceCategoriesTs = extractTsObjectValues(domain, 'ServiceCategories');
 
 // Job statuses: AppConstants.jobStatus* + PricingConstants.job*
 const dartJobStatuses = new Set();
@@ -248,7 +253,6 @@ for (const src of [constants, pricing, disputeModel]) {
     if (src.includes(`'${v}'`)) dartDispute.add(v);
   }
 }
-
 const constMap = buildDartConstMap(constants, pricing);
 let dartWorkerActive;
 if (generated.includes('GeneratedWorkerActiveJobStatuses')) {
@@ -269,6 +273,15 @@ failed |= report(
 failed |= report(
   'Dart roles missing in domain.ts UserRoles',
   missingIn(dartRoles, userRolesTs),
+);
+
+failed |= report(
+  'ServiceCategories in domain.ts missing in Dart generated_domain.dart',
+  missingIn(serviceCategoriesTs, dartCategories),
+);
+failed |= report(
+  'Dart GeneratedServiceCategories missing in domain.ts ServiceCategories',
+  missingIn(dartCategories, serviceCategoriesTs),
 );
 
 failed |= report(

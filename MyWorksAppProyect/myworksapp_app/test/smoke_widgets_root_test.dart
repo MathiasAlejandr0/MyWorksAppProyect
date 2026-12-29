@@ -17,5 +17,6 @@ void main() {
   testWidgets('MyWorksApp completo (app.dart)', (tester) async {
     await smokeWidget(tester, () => f0.MyWorksApp(),
         seeded: true, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
 }

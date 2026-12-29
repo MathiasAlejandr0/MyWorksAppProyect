@@ -1,3 +1,4 @@
+import '../../domain/generated_domain.dart';
 /// Modelo para servicios
 /// 
 /// Extendido para soportar:
@@ -93,14 +94,20 @@ class ServiceModel {
 
 /// Categorías de servicios
 class ServiceCategories {
-  static const String construction = 'construccion';
-  static const String plumbing = 'plomeria';
-  static const String electrical = 'electricidad';
-  static const String cleaning = 'limpieza';
-  static const String assembly = 'ensamblaje';
-  static const String techSupport = 'soporte_tecnico';
-  static const String gardening = 'jardineria';
-  static const String moving = 'mudanza';
+  static const String construction = GeneratedServiceCategories.construccion;
+  static const String plumbing = GeneratedServiceCategories.plomeria;
+  static const String gasfiteria = GeneratedServiceCategories.gasfiteria;
+  static const String electrical = GeneratedServiceCategories.electricidad;
+  static const String cleaning = GeneratedServiceCategories.limpieza;
+  static const String assembly = GeneratedServiceCategories.ensamblaje;
+  static const String techSupport = GeneratedServiceCategories.soporteTecnico;
+  static const String gardening = GeneratedServiceCategories.jardineria;
+  static const String moving = GeneratedServiceCategories.mudanza;
+  static const String painting = GeneratedServiceCategories.pintura;
+  static const String locksmith = GeneratedServiceCategories.cerrajeria;
+  static const String hvac = GeneratedServiceCategories.climatizacion;
+
+  static const List<String> all = GeneratedServiceCategoryList.values;
 }
 
 /// Modelos de pricing

@@ -1,7 +1,9 @@
+import { SERVICE_CATEGORIES, type ServiceCategoryId } from '@myworksapp/shared';
+
 /** Catálogo completo de oficios My Works App (web). */
 
 export type ServiceCategory = {
-  id: string;
+  id: ServiceCategoryId;
   title: string;
   subtitle: string;
   photo: string;
@@ -98,3 +100,5 @@ export const ALL_SERVICE_CATEGORIES: ServiceCategory[] = [
 
 /** Categorías destacadas en el home (subset). */
 export const FEATURED_CATEGORIES = ALL_SERVICE_CATEGORIES.slice(0, 4);
+
+export const VERIFIED_CATEGORY_IDS = SERVICE_CATEGORIES;

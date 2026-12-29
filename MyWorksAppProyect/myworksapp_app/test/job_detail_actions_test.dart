@@ -162,6 +162,7 @@ void main() {
           await _pasos(t, 4);
         },
       );
+    expectSmokeHealthy(t);
     });
   }
 }

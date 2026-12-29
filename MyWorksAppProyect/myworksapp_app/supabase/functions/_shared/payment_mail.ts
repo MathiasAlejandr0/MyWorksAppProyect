@@ -245,14 +245,33 @@ async function deliverRefund(admin: MailAdmin, paymentId: string): Promise<void>
   if (!facts) return;
   const client = await recipientEmail(admin, facts.clientId);
   if (!client) return;
+  const refund = await admin
+    .from("pagos")
+    .select("monto_reembolsado_clp, monto_retenido_cancelacion_clp")
+    .eq("id", paymentId)
+    .maybeSingle();
+  const rows = receiptRows(facts);
+  const partial = !refund.error && refund.data?.monto_reembolsado_clp != null &&
+    Number(refund.data.monto_reembolsado_clp) < facts.amount;
+  if (partial) {
+    rows.push(
+      { label: "Monto reembolsado", value: formatClp(Number(refund.data.monto_reembolsado_clp)) },
+      { label: "Monto retenido", value: formatClp(facts.amount - Number(refund.data.monto_reembolsado_clp)) },
+    );
+  } else if (refund.error) {
+    // No informar un monto potencialmente incorrecto si no se pudo leer el detalle.
+    return;
+  }
   const content = renderEmail({
     preheader: "Devolvimos el pago de tu reserva.",
     title: "Reembolso de tu pago",
     paragraphs: [
-      "Devolvimos el pago a la tarjeta con la que reservaste.",
+      partial
+        ? "Devolvimos una parte del pago a la tarjeta con la que reservaste, según la política de cancelación."
+        : "Devolvimos el pago a la tarjeta con la que reservaste.",
       "Si usaste una tarjeta de prueba de Transbank, no hubo un cargo de dinero real.",
     ],
-    rows: receiptRows(facts),
+    rows,
     note: TEST_CARD_NOTE,
   });
   await sendTo(

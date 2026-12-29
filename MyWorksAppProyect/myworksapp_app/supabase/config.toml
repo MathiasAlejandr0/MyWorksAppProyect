@@ -71,3 +71,15 @@ verify_jwt = false
 [auth]
 minimum_password_length = 8
 password_requirements = "letters_digits"
+
+[functions.verificar-evidencia]
+verify_jwt = true
+
+[functions.purgar-verificacion]
+verify_jwt = false
+
+# P1-06: Captcha Turnstile en Supabase Auth (registro, login y recuperación).
+[auth.captcha]
+enabled = true
+provider = "turnstile"
+secret = "env(TURNSTILE_SECRET_KEY)"

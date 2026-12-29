@@ -28,8 +28,22 @@ export function roundHalfAway(numerator: number, denominator: number): number {
 }
 
 /** 8 % entero de una orden de cambio. Coincide con `round(monto * 0.08)` en numeric. */
-export function changeOrderFeeClp(amountClp: number): number {
-  return roundHalfAway(Math.trunc(amountClp) * 8, 100);
+/**
+ * Tarifa cliente de una orden de cambio: 3,5 % (350 bps) con mínimo $500 CLP.
+ * Coincide con calcular_comision_clp(monto, 350, 500, NULL) en Postgres.
+ * Con clientCapClp aplica el tope combinado del rubro descontando las tarifas
+ * cliente previas del trabajo, igual que tarifa_cliente_orden_cambio_clp.
+ */
+export function changeOrderFeeClp(
+  amountClp: number,
+  options: { clientCapClp?: number | null; previousClientFeesClp?: number } = {},
+): number {
+  const amount = Math.trunc(amountClp);
+  if (!Number.isFinite(amount) || amount <= 0) return 0;
+  const withMin = Math.max(500, roundHalfAway(amount * 350, 10000));
+  if (options.clientCapClp == null) return withMin;
+  const room = Math.max(0, options.clientCapClp - Math.max(0, Math.trunc(options.previousClientFeesClp ?? 0)));
+  return Math.min(withMin, room);
 }
 
 export function publishedServiceClp(rate: number, squareMeters?: number | null): number {

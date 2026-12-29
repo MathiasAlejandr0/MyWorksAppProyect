@@ -42,9 +42,24 @@ int publishedServiceClp({
   return unit;
 }
 
-/// 8 % de una orden de cambio. Igual que `(monto * 8 + 50) / 100` en Postgres,
-/// que coincide con `round(numeric * 0.08)` para un monto entero.
-int changeOrderFeeClp(int amountClp) => roundHalfAway(amountClp * 8, 100);
+/// Tarifa cliente de una orden de cambio: 3,5 % (350 bps) con mínimo $500 CLP.
+/// Con [clientCapClp] aplica el tope combinado del rubro descontando las
+/// tarifas cliente ya cobradas en el trabajo ([previousClientFeesClp]), igual
+/// que tarifa_cliente_orden_cambio_clp en Postgres.
+int changeOrderFeeClp(
+  int amountClp, {
+  int? clientCapClp,
+  int previousClientFeesClp = 0,
+}) {
+  if (amountClp <= 0) return 0;
+  final raw = roundHalfAway(amountClp * 350, 10000);
+  final withMin = raw < 500 ? 500 : raw;
+  if (clientCapClp == null) return withMin;
+  final room =
+      clientCapClp - (previousClientFeesClp < 0 ? 0 : previousClientFeesClp);
+  if (room <= 0) return 0;
+  return withMin > room ? room : withMin;
+}
 
 int changeOrderTotalClp(int amountClp) {
   if (amountClp <= 0) return 0;

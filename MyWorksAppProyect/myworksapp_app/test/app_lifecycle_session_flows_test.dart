@@ -54,6 +54,7 @@ void main() {
         role: 'trabajador',
         setup: _trabajoActivo,
         script: _resumir);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('backend caído al resumir no cierra la sesión', (t) async {
@@ -63,6 +64,7 @@ void main() {
       await _resumir(t);
       FakeBackend.instance.failAll = false;
     });
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sesión cerrada en Supabase fuerza logout', (t) async {
@@ -74,6 +76,7 @@ void main() {
       });
       await _resumir(t);
     });
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin usuario en estado pero con sesión guardada restaura',
@@ -102,5 +105,6 @@ void main() {
       await _pasos(t, 3);
       FakeBackend.instance.failAll = false;
     });
+    expectSmokeHealthy(t);
   });
 }

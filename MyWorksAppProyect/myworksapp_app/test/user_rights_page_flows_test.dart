@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 // UserRightsPage (derechos GDPR) contra el backend falso: cancelar en cada
 // confirmación, eliminar con éxito y con error, sin sesión, y exportación
 // sin sesión y con error.
@@ -44,11 +45,13 @@ void main() {
   testWidgets('cancelar en la segunda confirmación', (t) async {
     await smokeWidget(t, () => const UserRightsPage(),
         interact: false, script: (t) => _eliminar(t, cancelar: true));
+    expectSmokeHealthy(t);
   });
 
   testWidgets('eliminar con éxito', (t) async {
     await smokeWidget(t, () => const UserRightsPage(),
         interact: false, script: (t) => _eliminar(t));
+    expectSmokeHealthy(t);
   });
 
   testWidgets('eliminar con error del backend', (t) async {
@@ -56,6 +59,7 @@ void main() {
         interact: false,
         setup: (b) => b.failing.add('perfiles'),
         script: (t) => _eliminar(t));
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin sesión: eliminar y exportar', (t) async {
@@ -64,6 +68,7 @@ void main() {
       await _eliminar(t);
       await _tap(t, 'Exportar Mis Datos');
     });
+    expectSmokeHealthy(t);
   });
 
   testWidgets('exportar con error', (t) async {
@@ -76,5 +81,6 @@ void main() {
           FakeBackend.instance.failAll = false;
           await _pasos(t, 2);
         });
+    expectSmokeHealthy(t);
   });
 }

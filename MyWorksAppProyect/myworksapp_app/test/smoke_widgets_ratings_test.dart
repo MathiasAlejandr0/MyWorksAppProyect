@@ -27,12 +27,14 @@ void main() {
     await smokeWidget(tester,
         () => f0.RatingPage(jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ClientRatingBadge completo (features/ratings/presentation/widgets/client_rating_badge.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.ClientRatingBadge(label: 'id-1'),
         seeded: true, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ClientReputationCard completo (features/ratings/presentation/widgets/client_reputation_card.dart)',
@@ -43,6 +45,7 @@ void main() {
             clientId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RateClientButton completo (features/ratings/presentation/widgets/rate_client_button.dart)',
@@ -53,6 +56,7 @@ void main() {
             jobId: '00000000-0000-4000-8000-0000000000aa', onSaved: () {}),
         seeded: true,
         role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'RateClientButton mínimo (features/ratings/presentation/widgets/rate_client_button.dart)',
@@ -63,5 +67,6 @@ void main() {
             f3.RateClientButton(jobId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: false,
         role: 'usuario');
+    expectSmokeHealthy(tester);
   });
 }

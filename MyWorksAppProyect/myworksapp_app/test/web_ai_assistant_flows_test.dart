@@ -53,6 +53,7 @@ void main() {
         b.rpc('listar_profesionales_catalogo',
             [for (var i = 0; i < 3; i++) catalogPro(i)]);
       }, script: _consultas);
+    expectSmokeHealthy(t);
     });
   }
 
@@ -62,6 +63,7 @@ void main() {
         size: const Size(900, 2200),
         setup: (b) => b.rpc('listar_profesionales_catalogo', []),
         script: _consultas);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin la RPC usa la tabla de profesionales', (t) async {
@@ -70,5 +72,6 @@ void main() {
         size: const Size(900, 2200),
         setup: (b) => b.rpcErrors['listar_profesionales_catalogo'] = 'no',
         script: _consultas);
+    expectSmokeHealthy(t);
   });
 }

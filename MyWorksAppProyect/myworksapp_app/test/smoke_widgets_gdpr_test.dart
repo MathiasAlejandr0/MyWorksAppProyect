@@ -26,18 +26,21 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.PrivacyPolicyPage(),
         seeded: true, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'TermsPage completo (features/gdpr/presentation/pages/terms_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.TermsPage(),
         seeded: true, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'UserRightsPage completo (features/gdpr/presentation/pages/user_rights_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.UserRightsPage(),
         seeded: true, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ConsentCheckbox completo (features/gdpr/presentation/widgets/consent_checkbox.dart)',
@@ -48,6 +51,7 @@ void main() {
             value: true, onChanged: (_) {}, consentVersion: 'id-1'),
         seeded: true,
         role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ConsentCheckbox mínimo (features/gdpr/presentation/widgets/consent_checkbox.dart)',
@@ -55,5 +59,6 @@ void main() {
     await smokeWidget(
         tester, () => f3.ConsentCheckbox(value: true, onChanged: (_) {}),
         seeded: false, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
 }

@@ -103,6 +103,7 @@ void main() {
           }
         },
       );
+    expectSmokeHealthy(t);
     });
   }
 
@@ -156,6 +157,7 @@ void main() {
           }
         },
       );
+    expectSmokeHealthy(t);
     });
   }
 }

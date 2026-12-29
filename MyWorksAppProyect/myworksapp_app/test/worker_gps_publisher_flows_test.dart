@@ -82,6 +82,7 @@ void main() {
   testWidgets('GPS apagado', (t) async {
     GeolocatorPlatform.instance = _Gps(enabled: false);
     await smokeWidget(t, _host, interact: false, script: (t) => _pasos(t, 2));
+    expectSmokeHealthy(t);
   });
 
   for (final final_ in [
@@ -94,6 +95,7 @@ void main() {
         afterRequest: final_,
       );
       await smokeWidget(t, _host, interact: false, script: (t) => _pasos(t, 2));
+    expectSmokeHealthy(t);
     });
   }
 
@@ -129,5 +131,6 @@ void main() {
       await t.tap(find.text('alternar'));
       await _pasos(t, 2);
     });
+    expectSmokeHealthy(t);
   });
 }

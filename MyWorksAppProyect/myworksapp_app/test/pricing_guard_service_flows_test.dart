@@ -48,7 +48,7 @@ void main() {
   });
 
   test('rango por nombre: alto y bajo', () async {
-    expect((await svc.checkPrice(serviceId: 'svc-limp', price: 45000))?.type,
+    expect((await svc.checkPrice(serviceId: 'svc-limp', price: 80000))?.type,
         PricingAlertType.high);
     expect((await svc.checkPrice(serviceId: 'svc-limp', price: 9000))?.type,
         PricingAlertType.low);

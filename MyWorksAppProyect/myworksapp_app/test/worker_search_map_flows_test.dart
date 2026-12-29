@@ -91,22 +91,26 @@ void main() {
       }
       await _pasos(t, 3);
     });
+    expectSmokeHealthy(t);
   });
 
   testWidgets('mapa compacto con leyenda', (t) async {
     await smokeWidget(t, () => mapa(alto: 200, seleccionado: 'pro-mapa-0'),
         interact: false, script: (t) => _pasos(t, 5));
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin profesionales ni cliente usa el centro por defecto',
       (t) async {
     await smokeWidget(t, () => mapa(pros: const [], lat: null, lng: null),
         interact: false, script: (t) => _pasos(t, 6));
+    expectSmokeHealthy(t);
   });
 
   testWidgets('seleccionado sin ubicación del cliente', (t) async {
     await smokeWidget(
         t, () => mapa(lat: null, lng: null, seleccionado: 'pro-mapa-1'),
         interact: false, script: (t) => _pasos(t, 5));
+    expectSmokeHealthy(t);
   });
 }

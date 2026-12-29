@@ -630,6 +630,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -641,6 +642,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppBreakpoints con contexto (core/design_system/app_breakpoints.dart)',
@@ -698,6 +700,7 @@ void main() {
                       child: const Text('m10')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -751,6 +754,7 @@ void main() {
                       child: const Text('m10')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets('LayoutUtils con contexto (core/design_system/layout_utils.dart)',
       (tester) async {
@@ -767,6 +771,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -780,6 +785,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'AppLifecycleService con contexto (core/services/app_lifecycle_service.dart)',
@@ -795,6 +801,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -806,6 +813,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets('LogoutService con contexto (core/services/logout_service.dart)',
       (tester) async {
@@ -820,6 +828,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -831,6 +840,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets('AppColors con contexto (core/theme/app_colors.dart)',
       (tester) async {
@@ -861,6 +871,7 @@ void main() {
                       child: const Text('m4')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -888,6 +899,7 @@ void main() {
                       child: const Text('m4')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets('AppDecorations con contexto (core/theme/app_decorations.dart)',
       (tester) async {
@@ -913,6 +925,7 @@ void main() {
                       child: const Text('m2')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -935,6 +948,7 @@ void main() {
                       child: const Text('m2')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets('ErrorHandler con contexto (core/utils/error_handler.dart)',
       (tester) async {
@@ -959,6 +973,7 @@ void main() {
                       child: const Text('m2')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -980,6 +995,7 @@ void main() {
                       child: const Text('m2')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ExternalMapLauncher con contexto (core/utils/external_map_launcher.dart)',
@@ -996,6 +1012,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1008,6 +1025,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ConfirmationDialog con contexto (core/widgets/confirmation_dialog.dart)',
@@ -1028,6 +1046,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1044,6 +1063,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'CancelJobDialog con contexto (core/widgets/confirmation_dialog.dart)',
@@ -1059,6 +1079,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1070,6 +1091,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServicePinDialog con contexto (core/widgets/design_system/service_pin_dialog.dart)',
@@ -1088,6 +1110,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1102,6 +1125,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'EscrowCheckoutSheet con contexto (core/widgets/escrow_checkout_sheet.dart)',
@@ -1123,6 +1147,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1140,6 +1165,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'GlobalLoaderHelper con contexto (core/widgets/loading/global_loader.dart)',
@@ -1159,6 +1185,7 @@ void main() {
                       child: const Text('m1')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1174,6 +1201,7 @@ void main() {
                       child: const Text('m1')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PortfolioMediaViewer con contexto (core/widgets/portfolio_media_viewer.dart)',
@@ -1199,6 +1227,7 @@ void main() {
                       child: const Text('m1')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1220,6 +1249,7 @@ void main() {
                       child: const Text('m1')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServiceDisclaimerDialog con contexto (core/widgets/service_disclaimer_dialog.dart)',
@@ -1238,6 +1268,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1252,6 +1283,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WebpayWebViewPage con contexto (core/widgets/webpay_webview_page.dart)',
@@ -1271,6 +1303,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1286,6 +1319,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerQuoteFormDialog con contexto (features/jobs/presentation/widgets/worker_quote_form_dialog.dart)',
@@ -1301,6 +1335,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1312,6 +1347,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'CardEnrollmentPage con contexto (features/payments/presentation/pages/card_enrollment_page.dart)',
@@ -1327,6 +1363,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1338,6 +1375,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'PaymentScreen con contexto (features/payments/presentation/pages/payment_screen.dart)',
@@ -1356,6 +1394,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1370,6 +1409,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'OpenQuoteSubmittedDialog con contexto (features/user/presentation/widgets/open_quote_submitted_dialog.dart)',
@@ -1386,6 +1426,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1398,6 +1439,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'ServiceRequestSubmittedDialog con contexto (features/user/presentation/widgets/service_request_submitted_dialog.dart)',
@@ -1414,6 +1456,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1426,6 +1469,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'TestingFeedbackSheet con contexto (features/user/presentation/widgets/testing_feedback_sheet.dart)',
@@ -1442,6 +1486,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1454,6 +1499,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerUnavailableDialog con contexto (features/user/presentation/widgets/worker_unavailable_dialog.dart)',
@@ -1475,6 +1521,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1492,6 +1539,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
   testWidgets('ContentFilter con contexto (utils/content_filter.dart)',
       (tester) async {
@@ -1506,6 +1554,7 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: true);
+    expectSmokeHealthy(tester);
     await smokeWidget(
         tester,
         () => Consumer(
@@ -1517,5 +1566,6 @@ void main() {
                       child: const Text('m0')),
                 ]))),
         seeded: false);
+    expectSmokeHealthy(tester);
   });
 }

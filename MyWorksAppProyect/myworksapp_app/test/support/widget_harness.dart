@@ -26,6 +26,42 @@ import 'model_samples.dart';
 /// Errores capturados en el último [smokeWidget] (para depurar).
 final List<Object> lastSmokeErrors = [];
 
+/// Cantidad de [ErrorWidget] presentes al terminar el último [smokeWidget].
+int lastSmokeErrorWidgets = 0;
+
+/// Errores de ciclo de vida o de construcción que invalidan un smoke test:
+/// controladores usados tras liberarse, dependencias de InheritedWidget mal
+/// desmontadas, botones con ancho infinito, desplegables con valor inexistente
+/// y cualquier [ErrorWidget] en el árbol final.
+const _smokeFatalPatterns = [
+  'used after being disposed',
+  '_dependents.isEmpty',
+  'forces an infinite width',
+  'There should be exactly one item with',
+];
+
+List<String> smokeFatalErrors() => [
+      for (final e in lastSmokeErrors)
+        if (_smokeFatalPatterns.any('$e'.contains)) '$e'.split('\n').first,
+    ];
+
+/// Valida de verdad el resultado del último [smokeWidget]: falla si quedó un
+/// [ErrorWidget] o si [lastSmokeErrors] contiene un error fatal.
+void expectSmokeHealthy(WidgetTester tester) {
+  expect(
+    lastSmokeErrorWidgets,
+    0,
+    reason:
+        'El árbol terminó con ErrorWidget: ' + smokeFatalErrors().join(' | '),
+  );
+  expect(
+    smokeFatalErrors(),
+    isEmpty,
+    reason: 'smokeWidget registró errores fatales',
+  );
+  expect(tester.takeException(), isNull);
+}
+
 /// Errores del último [smokeWidget] que corresponden a los bugs corregidos
 /// del informe: controladores usados tras liberarse (B2, B5, B6, B8, B10),
 /// botones con ancho mínimo infinito (B1), desbordes de layout (O1, O3-O5)
@@ -243,8 +279,14 @@ Future<void> smokeWidget(
         print('SMOKE_ERR: ${'$e'.split('\n').take(4).join(' | ')}');
       }
     }
-    // Descarta excepciones pendientes del framework.
-    while (tester.takeException() != null) {}
+    // Registra (sin descartar en silencio) las excepciones pendientes del
+    // framework para que expectSmokeHealthy() las valide.
+    for (Object? pending = tester.takeException();
+        pending != null;
+        pending = tester.takeException()) {
+      lastSmokeErrors.add(pending);
+    }
+    lastSmokeErrorWidgets = tester.allWidgets.whereType<ErrorWidget>().length;
     FlutterError.onError = originalOnError;
     debugPrint = originalPrint;
   }

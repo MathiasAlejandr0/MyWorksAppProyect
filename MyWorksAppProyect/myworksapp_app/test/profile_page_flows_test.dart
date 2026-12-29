@@ -112,6 +112,7 @@ void main() {
           },
           script: _recorrido,
         );
+    expectSmokeHealthy(t);
       });
     }
   }
@@ -125,6 +126,7 @@ void main() {
       setup: (b) => b.seed('trabajadores', []),
       script: _recorrido,
     );
+    expectSmokeHealthy(t);
   });
 
   testWidgets('ProfilePage con fallas de carga y guardado', (t) async {
@@ -140,5 +142,6 @@ void main() {
       },
       script: _recorrido,
     );
+    expectSmokeHealthy(t);
   });
 }

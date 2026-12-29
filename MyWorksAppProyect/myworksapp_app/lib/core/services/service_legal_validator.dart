@@ -65,6 +65,64 @@ class ServiceLegalValidator {
     }
   }
 
+  /// Validación sincrónica FAIL-CLOSED para los 12 rubros (paridad con SQL validar_reglas_legales_trabajo).
+  ValidationResult validateCategoryRules({
+    required String? category,
+    bool hasAssignedWorker = false,
+    bool workerSecVerified = false,
+    bool salvoconductoDeclared = false,
+    bool propertyProtocolAccepted = false,
+    bool isStructuralWork = false,
+    bool legalAck = false,
+  }) {
+    try {
+      if (category == null || !ServiceCategories.all.contains(category)) {
+        return ValidationResult(
+          valid: false,
+          reason: 'Categoría de servicio no reconocida (bloqueo fail-closed).',
+        );
+      }
+      if ((category == ServiceCategories.electrical ||
+              category == ServiceCategories.gasfiteria) &&
+          hasAssignedWorker &&
+          !workerSecVerified) {
+        return ValidationResult(
+          valid: false,
+          reason: 'El rubro $category requiere licencia SEC verificada.',
+        );
+      }
+      if (category == ServiceCategories.moving &&
+          !salvoconductoDeclared &&
+          !legalAck) {
+        return ValidationResult(
+          valid: false,
+          reason: 'Mudanza requiere confirmación de salvoconducto (Ley 20.227).',
+        );
+      }
+      if (category == ServiceCategories.locksmith &&
+          !propertyProtocolAccepted &&
+          !legalAck) {
+        return ValidationResult(
+          valid: false,
+          reason: 'Cerrajería requiere aceptar protocolo de propiedad o posesión.',
+        );
+      }
+      if (category == ServiceCategories.construction && isStructuralWork) {
+        return ValidationResult(
+          valid: false,
+          reason: 'Construcción está limitada a obra menor no estructural.',
+        );
+      }
+      return _validateCategory(category);
+    } catch (e) {
+      AppLogger.e('Error en validateCategoryRules (fail-closed)', e);
+      return ValidationResult(
+        valid: false,
+        reason: 'Error al validar reglas legales del rubro (fail-closed).',
+      );
+    }
+  }
+
   /// Valida categoría específica
   ValidationResult _validateCategory(String category) {
     switch (category) {
@@ -92,9 +150,32 @@ class ServiceLegalValidator {
         );
 
       case ServiceCategories.construction:
+        return ValidationResult(
+          valid: true,
+          warning: 'Limitado estrictamente a obra menor no estructural.',
+        );
       case ServiceCategories.plumbing:
+        return ValidationResult(
+          valid: true,
+          warning: 'Solo agua potable y desagües domiciliarios (excluye redes de gas).',
+        );
       case ServiceCategories.electrical:
-        // Servicios existentes: ✅ Permitidos (ya validados previamente)
+        return ValidationResult(
+          valid: true,
+          warning: 'Requiere instalador eléctrico autorizado SEC vigente.',
+        );
+      case ServiceCategories.gasfiteria:
+        return ValidationResult(
+          valid: true,
+          warning: 'Requiere instalador de gas autorizado SEC vigente (D.S. 66/2007).',
+        );
+      case ServiceCategories.locksmith:
+        return ValidationResult(
+          valid: true,
+          warning: 'Exige protocolo de acreditación de propiedad o posesión del inmueble.',
+        );
+      case ServiceCategories.painting:
+      case ServiceCategories.hvac:
         return ValidationResult(valid: true);
 
       default:
@@ -153,6 +234,38 @@ class ServiceLegalValidator {
           }
           break;
 
+        case ServiceCategories.electrical:
+        case ServiceCategories.gasfiteria:
+          if (serviceData?['hasAssignedWorker'] == true &&
+              serviceData?['workerSecVerified'] != true) {
+            return ValidationResult(
+              valid: false,
+              reason: 'Este rubro exige licencia SEC vigente verificada del profesional.',
+            );
+          }
+          break;
+
+        case ServiceCategories.locksmith:
+          if (serviceData != null &&
+              serviceData.containsKey('propertyProtocolAccepted') &&
+              serviceData['propertyProtocolAccepted'] != true &&
+              serviceData['legalAck'] != true) {
+            return ValidationResult(
+              valid: false,
+              reason: 'Cerrajería requiere aceptar el protocolo de propiedad o posesión.',
+            );
+          }
+          break;
+
+        case ServiceCategories.construction:
+          if (serviceData?['isStructuralWork'] == true) {
+            return ValidationResult(
+              valid: false,
+              reason: 'Construcción está limitada a obra menor no estructural.',
+            );
+          }
+          break;
+
         case ServiceCategories.cleaning:
           // Verificar que no incluya sanitización clínica
           final cleaningType = serviceData?['cleaningType'] as String? ?? '';
@@ -168,8 +281,11 @@ class ServiceLegalValidator {
 
       return ValidationResult(valid: true);
     } catch (e) {
-      AppLogger.e('Error validando restricciones de servicio', e);
-      return ValidationResult(valid: true); // Por defecto permitir
+      AppLogger.e('Error validando restricciones de servicio (fail-closed)', e);
+      return ValidationResult(
+        valid: false,
+        reason: 'No se pudo validar las reglas legales del servicio (bloqueo fail-closed).',
+      );
     }
   }
 

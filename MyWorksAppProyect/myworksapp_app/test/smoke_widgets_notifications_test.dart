@@ -20,5 +20,6 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.NotificationsPage(),
         seeded: true, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
 }

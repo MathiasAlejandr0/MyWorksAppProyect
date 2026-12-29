@@ -81,6 +81,7 @@ void main() {
           interact: false,
           appRoute: route,
         );
+    expectSmokeHealthy(tester);
       });
     }
   }
@@ -96,6 +97,7 @@ void main() {
           interact: false,
           appRoute: route,
         );
+    expectSmokeHealthy(tester);
       });
     }
   }

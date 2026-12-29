@@ -20,6 +20,7 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.OnboardingPage(),
         seeded: true, role: 'usuario');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'OnboardingNavBar completo (features/onboarding/presentation/pages/onboarding_page.dart)',
@@ -34,5 +35,6 @@ void main() {
             onFinish: () {}),
         seeded: true,
         role: 'usuario');
+    expectSmokeHealthy(tester);
   });
 }

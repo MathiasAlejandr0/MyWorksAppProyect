@@ -75,6 +75,7 @@ void main() {
               await _pasos(t, 5);
             }
           });
+    expectSmokeHealthy(t);
     });
   }
 
@@ -83,6 +84,7 @@ void main() {
         interact: false,
         setup: (b) => b.seed('trabajos', []),
         script: (t) => _pasos(t, 4));
+    expectSmokeHealthy(t);
   });
 
   testWidgets('error inicial y reintento', (t) async {
@@ -95,10 +97,12 @@ void main() {
           await _tap(t, find.text('Reintentar'));
           await _pasos(t, 3);
         });
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin sesión', (t) async {
     await smokeWidget(t, () => const JobHistoryPage(),
         interact: false, signedIn: false, script: (t) => _pasos(t, 2));
+    expectSmokeHealthy(t);
   });
 }

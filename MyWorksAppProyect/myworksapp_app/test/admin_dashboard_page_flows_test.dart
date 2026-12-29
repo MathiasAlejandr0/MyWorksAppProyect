@@ -44,6 +44,7 @@ void main() {
         await t.tap(tile.first, warnIfMissed: false);
         await _pasos(t, 2);
       });
+    expectSmokeHealthy(t);
     });
   }
 
@@ -62,6 +63,7 @@ void main() {
             await _pasos(t, 3);
           }
         });
+    expectSmokeHealthy(t);
   });
 
   testWidgets('cerrar sesión: cancelar y confirmar', (t) async {
@@ -79,5 +81,6 @@ void main() {
       await t.tap(find.widgetWithText(FilledButton, 'Cerrar sesión'));
       await _pasos(t, 4);
     });
+    expectSmokeHealthy(t);
   });
 }

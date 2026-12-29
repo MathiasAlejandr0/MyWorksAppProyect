@@ -95,6 +95,7 @@ void main() {
         size: const Size(430, 2400),
         setup: (b) => _ficha(b),
         script: _recorrer);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('portafolio largo, sin servicio y sin perfil público', (t) async {
@@ -104,6 +105,7 @@ void main() {
         size: const Size(430, 2400),
         setup: (b) => _ficha(b, fotos: 12, servicios: false, perfil: false),
         script: _recorrer);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('sin portafolio', (t) async {
@@ -113,6 +115,7 @@ void main() {
         size: const Size(430, 2400),
         setup: (b) => _ficha(b, fotos: 0),
         script: _recorrer);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('la ficha no carga', (t) async {
@@ -121,5 +124,6 @@ void main() {
         role: 'usuario',
         setup: (b) => b.failing.add('trabajadores'),
         script: (t) => _pasos(t, 4));
+    expectSmokeHealthy(t);
   });
 }

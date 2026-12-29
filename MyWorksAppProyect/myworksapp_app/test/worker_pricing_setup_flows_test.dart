@@ -61,6 +61,7 @@ void main() {
           size: const Size(500, 2600),
           setup: _ficha(),
           script: _guardar);
+    expectSmokeHealthy(t);
     });
   }
 
@@ -71,6 +72,7 @@ void main() {
         size: const Size(500, 2600),
         setup: _ficha(conTarifas: false, falla: true),
         script: _guardar);
+    expectSmokeHealthy(t);
   });
 
   testWidgets('tema oscuro', (t) async {
@@ -85,5 +87,6 @@ void main() {
         size: const Size(500, 2600),
         setup: _ficha(),
         script: (t) => _pasos(t, 3));
+    expectSmokeHealthy(t);
   });
 }

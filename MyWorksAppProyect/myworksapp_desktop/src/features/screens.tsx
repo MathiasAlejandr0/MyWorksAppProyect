@@ -1059,7 +1059,7 @@ export function FinanzasPage() {
       <Banda seccion="pagos" />
       <ResumenPage />
       <p className="muted">
-        La comisión sale de comision_servicio_clp: 5 % con mínimo de $1.000. El caso de uso CU-30 dice 15 %; este cambio no altera ese cálculo.
+        La comisión se calcula por rubro desde reglas_comision (snapshot inmutable en pagos y liquidaciones; traslado con 0 % de comisión profesional).
       </p>
     </Gate>
   );

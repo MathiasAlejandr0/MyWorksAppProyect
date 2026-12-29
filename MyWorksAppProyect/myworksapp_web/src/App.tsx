@@ -1053,6 +1053,7 @@ export function App() {
         }
         if (!jobId) {
           const job = await createPendingJob(supabase, {
+            confirmLegalDeclaration: (declaration) => window.confirm(declaration),
             userId: profile.id,
             workerId: selectedWorker.id,
             serviceId: selectedServiceId,

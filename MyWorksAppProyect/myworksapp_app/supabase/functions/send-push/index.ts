@@ -1,4 +1,5 @@
 import { jsonResponse } from "../_shared/cors.ts";
+import { safeEqual } from "../_shared/reconcile_auth.ts";
 import { serviceClient } from "../_shared/supabase.ts";
 import {
   buildFcmMessage,
@@ -27,7 +28,7 @@ Deno.serve(async (req) => {
 
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   const auth = req.headers.get("Authorization") || "";
-  if (!serviceKey || auth !== `Bearer ${serviceKey}`) {
+  if (!serviceKey || !safeEqual(auth, `Bearer ${serviceKey}`)) {
     return jsonResponse(req, { error: "No autorizado" }, 401);
   }
 

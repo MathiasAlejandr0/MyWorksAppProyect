@@ -21,8 +21,10 @@ describe('domain constants', () => {
       user: 'usuario',
       worker: 'trabajador',
       admin: 'administrador',
+      support: 'soporte',
+      qa: 'qa',
     });
-    assert.deepEqual(USER_ROLES, ['usuario', 'trabajador', 'administrador']);
+    assert.deepEqual(USER_ROLES, ['usuario', 'trabajador', 'administrador', 'soporte', 'qa']);
   });
 
   it('incluye job statuses de AppConstants y PricingConstants (ES)', () => {

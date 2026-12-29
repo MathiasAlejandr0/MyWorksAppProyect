@@ -60,6 +60,7 @@ void main() {
       await t.tap(find.text('Registrarse'));
       await _pasos(t, 2);
     });
+    expectSmokeHealthy(t);
   });
 
   for (final rol in ['usuario', 'trabajador']) {
@@ -79,6 +80,7 @@ void main() {
             await _llenar(t);
             await _enviarConEnter(t);
           });
+    expectSmokeHealthy(t);
     });
   }
 
@@ -95,6 +97,7 @@ void main() {
       await t.tap(find.text('Registrarse'));
       await _pasos(t, 5);
     });
+    expectSmokeHealthy(t);
   });
 
   testWidgets('error de Auth al registrar', (t) async {
@@ -108,5 +111,6 @@ void main() {
           await t.tap(find.text('Registrarse'));
           await _pasos(t, 4);
         });
+    expectSmokeHealthy(t);
   });
 }

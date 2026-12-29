@@ -78,6 +78,7 @@ void main() {
           await _pasos(t, 8);
         },
       );
+    expectSmokeHealthy(t);
     });
   }
 
@@ -123,5 +124,6 @@ void main() {
         }
       },
     );
+    expectSmokeHealthy(t);
   });
 }

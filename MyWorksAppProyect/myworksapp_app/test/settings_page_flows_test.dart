@@ -68,6 +68,7 @@ void main() {
           await _tap(t, find.text('Close'));
           await _tap(t, find.text('CERRAR'));
         });
+    expectSmokeHealthy(t);
   });
 
   testWidgets('denegado al pedir: aviso', (t) async {
@@ -79,6 +80,7 @@ void main() {
           await _switchNotif(t);
           await _pasos(t);
         });
+    expectSmokeHealthy(t);
   });
 
   for (final abrir in [false, true]) {
@@ -91,6 +93,7 @@ void main() {
             await _switchNotif(t);
             await _tap(t, find.text(abrir ? 'Abrir Ajustes' : 'Ahora no'));
           });
+    expectSmokeHealthy(t);
     });
   }
 
@@ -100,5 +103,6 @@ void main() {
       await _pasos(t);
       await _tap(t, find.text('Panel administrador'));
     });
+    expectSmokeHealthy(t);
   });
 }

@@ -78,6 +78,7 @@ void main() {
         ),
         script: _script,
       );
+    expectSmokeHealthy(t);
     });
   }
 }

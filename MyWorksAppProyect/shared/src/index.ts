@@ -12,8 +12,13 @@ export {
   PRICING_MODES,
   DisputeStatuses,
   DISPUTE_STATUSES,
+  ServiceCategories,
+  SERVICE_CATEGORIES,
+  SERVICE_CATEGORY_LABELS,
+  SERVICE_CATEGORY_PROFESSIONS,
+  isServiceCategoryId,
 } from './domain';
-export type { JobStatus, PaymentStatus, PricingMode } from './domain';
+export type { JobStatus, PaymentStatus, PricingMode, ServiceCategoryId } from './domain';
 
 export * from './analytics/events';
 export * from './catalog';
@@ -67,3 +72,7 @@ export * from './evidence/dhash';
 export * from './evidence/save';
 export * from './scheduling/weeklyHours';
 export * from './survey/testingSurvey';
+
+export * from './payments/commissions';
+export * from './rut';
+export * from './legal/serviceLegal';

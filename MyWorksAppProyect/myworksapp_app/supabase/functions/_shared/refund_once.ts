@@ -12,12 +12,11 @@ type RefundAdmin = {
 export async function refundHeldPaymentOnce(
   admin: RefundAdmin,
   paymentId: string,
+  refundAmount?: number,
 ): Promise<{ status: "already" | "refunded"; payment: Record<string, unknown> }> {
   const { data: payment, error } = await admin
     .from("pagos")
-    .select(
-      "id, monto, token_tbk, buy_order, orden_detalle_oneclick, metodo_pago, estado, id_trabajo, reembolso_solicitado_en",
-    )
+    .select("*")
     .eq("id", paymentId)
     .maybeSingle();
   if (error || !payment) throw new Error("Pago no encontrado");
@@ -31,13 +30,54 @@ export async function refundHeldPaymentOnce(
     throw new Error("Estado no reembolsable");
   }
 
+  const originalAmount = Number(payment.monto);
+  const savedAmount = payment.monto_reembolsado_clp == null
+    ? null
+    : Number(payment.monto_reembolsado_clp);
+  let amount = originalAmount;
+  let tracked = savedAmount !== null;
+
+  if (payment.reembolso_solicitado_en) {
+    // El monto enviado a Transbank quedó fijado al reclamar el pago.
+    amount = savedAmount ?? originalAmount;
+  } else if (refundAmount !== undefined) {
+    if (
+      typeof refundAmount !== "number" || !Number.isSafeInteger(refundAmount) ||
+      refundAmount <= 0 || !Number.isFinite(originalAmount) ||
+      refundAmount > originalAmount
+    ) {
+      throw new Error("Monto de reembolso inválido");
+    }
+    if (savedAmount !== null && savedAmount !== refundAmount) {
+      throw new Error("El monto no coincide con el reembolso registrado");
+    }
+    amount = refundAmount;
+    tracked = true;
+  } else if (savedAmount !== null) {
+    amount = savedAmount;
+  }
+
+  if (tracked && (!Number.isSafeInteger(amount) || amount <= 0 || amount > originalAmount)) {
+    throw new Error("Monto de reembolso inválido");
+  }
+
   if (!payment.reembolso_solicitado_en) {
     const claimedAt = new Date().toISOString();
-    const { data: claimed } = await admin
+    let claimQuery = admin
       .from("pagos")
-      .update({ reembolso_solicitado_en: claimedAt })
+      .update(
+        tracked
+          ? { reembolso_solicitado_en: claimedAt, monto_reembolsado_clp: amount }
+          : { reembolso_solicitado_en: claimedAt },
+      )
       .eq("id", paymentId)
-      .is("reembolso_solicitado_en", null)
+      .is("reembolso_solicitado_en", null);
+    if (savedAmount !== null) {
+      claimQuery = claimQuery.eq("monto_reembolsado_clp", amount);
+    } else if (tracked || Object.prototype.hasOwnProperty.call(payment, "monto_reembolsado_clp")) {
+      claimQuery = claimQuery.is("monto_reembolsado_clp", null);
+    }
+    const { data: claimed } = await claimQuery
       .in("estado", ["autorizado", "retenido", "pendiente"])
       .select("id")
       .maybeSingle();
@@ -79,10 +119,10 @@ export async function refundHeldPaymentOnce(
           await tbkOneclickRefund({
             buyOrder,
             detailBuyOrder: detail,
-            amount: Number(payment.monto),
+            amount,
           });
         } else {
-          await tbkRefund(String(payment.token_tbk), Number(payment.monto));
+          await tbkRefund(String(payment.token_tbk), amount);
         }
       } catch (e) {
         await admin
@@ -102,10 +142,11 @@ export async function refundHeldPaymentOnce(
       estado: "reembolsado",
       reembolsado_en: now,
       actualizado_en: now,
+      ...(tracked ? { monto_reembolsado_clp: amount } : {}),
     })
     .eq("id", paymentId)
     .select(
-      "id, id_trabajo, monto, moneda, estado, metodo_pago, id_transaccion, autorizado_en, liberado_en, reembolsado_en, creado_en, actualizado_en",
+      "id, id_trabajo, monto, moneda, estado, metodo_pago, id_transaccion, autorizado_en, liberado_en, reembolsado_en, creado_en, actualizado_en" + (tracked ? ", monto_reembolsado_clp" : ""),
     )
     .single();
   if (upErr || !updated) {

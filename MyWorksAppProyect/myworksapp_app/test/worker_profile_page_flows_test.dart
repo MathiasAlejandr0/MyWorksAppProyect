@@ -161,6 +161,7 @@ void main() {
       },
       script: _recorrido,
     );
+    expectSmokeHealthy(t);
   });
 
   testWidgets('WorkerProfilePage sin tarifas y con fallas al guardar',
@@ -185,6 +186,7 @@ void main() {
       },
       script: _recorrido,
     );
+    expectSmokeHealthy(t);
   });
 
   testWidgets('WorkerProfilePage sin ficha de especialista', (t) async {
@@ -199,6 +201,7 @@ void main() {
       },
       script: _recorrido,
     );
+    expectSmokeHealthy(t);
   });
 
   testWidgets('WorkerProfilePage error de carga y reintento', (t) async {
@@ -214,6 +217,7 @@ void main() {
         await _pasos(t, 3);
       },
     );
+    expectSmokeHealthy(t);
   });
 
   testWidgets('WorkerProfilePage sin usuario', (t) async {
@@ -224,5 +228,6 @@ void main() {
       interact: false,
       script: (t) => _pasos(t, 2),
     );
+    expectSmokeHealthy(t);
   });
 }

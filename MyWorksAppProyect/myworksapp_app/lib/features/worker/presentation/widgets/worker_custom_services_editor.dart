@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/dialog_controllers_scope.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/domain/worker_custom_service.dart';
@@ -24,69 +25,65 @@ class WorkerCustomServicesEditor extends StatelessWidget {
 
     final added = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Agregar servicio'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: titleController,
-                decoration: const InputDecoration(
-                  labelText: 'Nombre del servicio',
-                  hintText: 'Ej: Instalación de cortinas',
+      builder: (ctx) => DialogControllersScope(
+        controllers: [titleController, subtitleController, priceController],
+        child: AlertDialog(
+          title: const Text('Agregar servicio'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: titleController,
+                  decoration: const InputDecoration(
+                    labelText: 'Nombre del servicio',
+                    hintText: 'Ej: Instalación de cortinas',
+                  ),
+                  textCapitalization: TextCapitalization.sentences,
                 ),
-                textCapitalization: TextCapitalization.sentences,
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: subtitleController,
-                decoration: const InputDecoration(
-                  labelText: 'Descripción breve',
-                  hintText: 'Ej: Hasta 3 ventanas estándar',
+                const SizedBox(height: 12),
+                TextField(
+                  controller: subtitleController,
+                  decoration: const InputDecoration(
+                    labelText: 'Descripción breve',
+                    hintText: 'Ej: Hasta 3 ventanas estándar',
+                  ),
+                  textCapitalization: TextCapitalization.sentences,
                 ),
-                textCapitalization: TextCapitalization.sentences,
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: priceController,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: const InputDecoration(
-                  labelText: 'Precio',
-                  suffixText: 'CLP',
+                const SizedBox(height: 12),
+                TextField(
+                  controller: priceController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: const InputDecoration(
+                    labelText: 'Precio',
+                    suffixText: 'CLP',
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Agregar'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Agregar'),
-          ),
-        ],
       ),
     );
 
     if (added != true) {
-      titleController.dispose();
-      subtitleController.dispose();
-      priceController.dispose();
       return;
     }
 
     final title = titleController.text.trim();
     final subtitle = subtitleController.text.trim();
     final price = int.tryParse(priceController.text.trim()) ?? 0;
-
-    titleController.dispose();
-    subtitleController.dispose();
-    priceController.dispose();
 
     if (title.isEmpty || price <= 0) return;
 
@@ -137,7 +134,8 @@ class WorkerCustomServicesEditor extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.grayLight,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.grayMedium.withValues(alpha: 0.2)),
+              border: Border.all(
+                  color: AppColors.grayMedium.withValues(alpha: 0.2)),
             ),
             child: Text(
               'Aún no agregaste servicios personalizados.',
@@ -152,7 +150,8 @@ class WorkerCustomServicesEditor extends StatelessWidget {
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: AppColors.grayMedium.withValues(alpha: 0.2)),
+                side: BorderSide(
+                    color: AppColors.grayMedium.withValues(alpha: 0.2)),
               ),
               child: ListTile(
                 leading: Icon(option.icon, color: AppColors.brandNavy),

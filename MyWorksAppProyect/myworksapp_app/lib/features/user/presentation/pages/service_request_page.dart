@@ -421,6 +421,7 @@ class _ServiceRequestPageState extends ConsumerState<ServiceRequestPage> {
         serviceId: _selectedServiceId!,
         serviceName: service.name,
         chargeAmountClp: _chargeAmountClpForDisclaimer(),
+        category: service.category,
       );
 
       if (!accepted) {
@@ -458,8 +459,12 @@ class _ServiceRequestPageState extends ConsumerState<ServiceRequestPage> {
       }
 
       final comuna = inferComunaKey(_selectedAddress);
-      final metadata =
-          _serviceMetadata.isNotEmpty ? Map<String, dynamic>.from(_serviceMetadata) : null;
+      final combinedMetadata = <String, dynamic>{
+        ..._serviceMetadata,
+        ...ServiceLegalDeclaration.acceptedMetadata(service.category),
+      };
+      final Map<String, dynamic>? metadata =
+          combinedMetadata.isNotEmpty ? combinedMetadata : null;
       final description = _descriptionController.text.trim();
 
       if (_usesWorkerTierPricing &&

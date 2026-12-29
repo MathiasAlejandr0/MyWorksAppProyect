@@ -75,54 +75,63 @@ void main() {
       (tester) async {
     await smokeWidget(tester, () => f0.StatisticsPage(),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerHomePage completo (features/worker/presentation/pages/worker_home_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f1.WorkerHomePage(),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerPayoutsPage completo (features/worker/presentation/pages/worker_payouts_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f2.WorkerPayoutsPage(),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerPricingSetupPage completo (features/worker/presentation/pages/worker_pricing_setup_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f3.WorkerPricingSetupPage(editMode: true),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerPricingSetupPage mínimo (features/worker/presentation/pages/worker_pricing_setup_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f3.WorkerPricingSetupPage(),
         seeded: false, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerProfilePage completo (features/worker/presentation/pages/worker_profile_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f4.WorkerProfilePage(),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerRegisterPage completo (features/worker/presentation/pages/worker_register_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f5.WorkerRegisterPage(),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerSchedulePage completo (features/worker/presentation/pages/worker_schedule_page.dart)',
       (tester) async {
     await smokeWidget(tester, () => f6.WorkerSchedulePage(),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'SiiTaxInfoWidget completo (features/worker/presentation/widgets/sii_tax_info_widget.dart)',
       (tester) async {
     await smokeWidget(tester, () => f7.SiiTaxInfoWidget(),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado pendiente rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -139,6 +148,7 @@ void main() {
           'estado': 'pendiente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado aceptado rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -154,6 +164,7 @@ void main() {
           'estado': 'aceptado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado en_camino rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -170,6 +181,7 @@ void main() {
           'estado': 'en_camino',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado en_curso rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -185,6 +197,7 @@ void main() {
           'estado': 'en_curso',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado completado rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -201,6 +214,7 @@ void main() {
           'estado': 'completado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado cancelado rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -217,6 +231,7 @@ void main() {
           'estado': 'cancelado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado expirado rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -232,6 +247,7 @@ void main() {
           'estado': 'expirado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado no_asistio rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -248,6 +264,7 @@ void main() {
           'estado': 'no_asistio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado esperando_pago rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -264,6 +281,7 @@ void main() {
           'estado': 'esperando_pago',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado esperando_cotizaciones rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -280,6 +298,7 @@ void main() {
           'estado': 'esperando_cotizaciones',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado cotizacion_seleccionada rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -296,6 +315,7 @@ void main() {
           'estado': 'cotizacion_seleccionada',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado pausado_orden_cambio rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -312,6 +332,7 @@ void main() {
           'estado': 'pausado_orden_cambio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner estado esperando_aprobacion_cliente rol trabajador (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -328,6 +349,7 @@ void main() {
           'estado': 'esperando_aprobacion_cliente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerActiveJobBanner completo (features/worker/presentation/widgets/worker_active_job_banner.dart)',
@@ -340,6 +362,7 @@ void main() {
             onChat: () {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerBaseLocationCard completo (features/worker/presentation/widgets/worker_base_location_card.dart)',
@@ -355,6 +378,7 @@ void main() {
             onSave: (_, __, ___) async {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerCustomServicesEditor completo (features/worker/presentation/widgets/worker_custom_services_editor.dart)',
@@ -366,6 +390,7 @@ void main() {
             ], onChanged: (_) {}, enabled: true),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerCustomServicesEditor mínimo (features/worker/presentation/widgets/worker_custom_services_editor.dart)',
@@ -377,6 +402,7 @@ void main() {
             ], onChanged: (_) {}),
         seeded: false,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerDayWindowsEditor completo (features/worker/presentation/widgets/worker_day_windows_editor.dart)',
@@ -389,6 +415,7 @@ void main() {
             onChanged: (_) {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerDemoTourOverlay completo (features/worker/presentation/widgets/worker_demo_tour_overlay.dart)',
@@ -400,6 +427,7 @@ void main() {
             steps: [f16.GuidedTourStep(title: 'id-1', description: 'id-1')]),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerEarningsSummary completo (features/worker/presentation/widgets/worker_earnings_summary.dart)',
@@ -411,6 +439,7 @@ void main() {
             onViewDetails: () {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerEarningsSummary mínimo (features/worker/presentation/widgets/worker_earnings_summary.dart)',
@@ -421,6 +450,7 @@ void main() {
             workerId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: false,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerEarningsCard completo (features/worker/presentation/widgets/worker_earnings_summary.dart)',
@@ -433,6 +463,7 @@ void main() {
             onViewDetails: () {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerEarningsCard mínimo (features/worker/presentation/widgets/worker_earnings_summary.dart)',
@@ -444,6 +475,7 @@ void main() {
                 escrowClp: 1, releasedClp: 1, pendingClp: 1, paymentCount: 1)),
         seeded: false,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerHoursEditor completo (features/worker/presentation/widgets/worker_hours_editor.dart)',
@@ -459,6 +491,7 @@ void main() {
             saving: true),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado pendiente rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -477,6 +510,7 @@ void main() {
           'estado': 'pendiente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado aceptado rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -494,6 +528,7 @@ void main() {
           'estado': 'aceptado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado en_camino rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -512,6 +547,7 @@ void main() {
           'estado': 'en_camino',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado en_curso rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -529,6 +565,7 @@ void main() {
           'estado': 'en_curso',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado completado rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -547,6 +584,7 @@ void main() {
           'estado': 'completado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado cancelado rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -565,6 +603,7 @@ void main() {
           'estado': 'cancelado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado expirado rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -582,6 +621,7 @@ void main() {
           'estado': 'expirado',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado no_asistio rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -600,6 +640,7 @@ void main() {
           'estado': 'no_asistio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado esperando_pago rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -618,6 +659,7 @@ void main() {
           'estado': 'esperando_pago',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado esperando_cotizaciones rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -636,6 +678,7 @@ void main() {
           'estado': 'esperando_cotizaciones',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado cotizacion_seleccionada rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -654,6 +697,7 @@ void main() {
           'estado': 'cotizacion_seleccionada',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado pausado_orden_cambio rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -672,6 +716,7 @@ void main() {
           'estado': 'pausado_orden_cambio',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard estado esperando_aprobacion_cliente rol trabajador (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -690,6 +735,7 @@ void main() {
           'estado': 'esperando_aprobacion_cliente',
           'id_trabajador': '00000000-0000-4000-8000-000000000001'
         });
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard completo (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -704,6 +750,7 @@ void main() {
             priceLabel: 'id-1'),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerJobCard mínimo (features/worker/presentation/widgets/worker_job_card.dart)',
@@ -714,6 +761,7 @@ void main() {
             job: f9.JobModel.fromMap(sampleJobModel), onTap: () {}),
         seeded: false,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerOnboardingCard completo (features/worker/presentation/widgets/worker_onboarding_card.dart)',
@@ -725,6 +773,7 @@ void main() {
             onCompleted: () {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerOnboardingCard mínimo (features/worker/presentation/widgets/worker_onboarding_card.dart)',
@@ -735,6 +784,7 @@ void main() {
             workerId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: false,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerPricingTiersEditor completo (features/worker/presentation/widgets/worker_pricing_tiers_editor.dart)',
@@ -748,6 +798,7 @@ void main() {
             enabled: true),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerPricingTiersEditor mínimo (features/worker/presentation/widgets/worker_pricing_tiers_editor.dart)',
@@ -758,6 +809,7 @@ void main() {
             category: 'id-1', initialTiers: <String, int>{}, onChanged: (_) {}),
         seeded: false,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerProfileSectionCard completo (features/worker/presentation/widgets/worker_profile_section_card.dart)',
@@ -779,6 +831,7 @@ void main() {
             saveLabel: 'id-1'),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerProfileSectionCard mínimo (features/worker/presentation/widgets/worker_profile_section_card.dart)',
@@ -793,6 +846,7 @@ void main() {
             onEdit: () {}),
         seeded: false,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerQuickActionsRow completo (features/worker/presentation/widgets/worker_quick_actions_row.dart)',
@@ -803,6 +857,7 @@ void main() {
             onCalendar: () {}, onHistory: () {}, onEarnings: () {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerStatsRow completo (features/worker/presentation/widgets/worker_stats_row.dart)',
@@ -817,6 +872,7 @@ void main() {
             onTap: (_) {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerUrbanCoverageCard completo (features/worker/presentation/widgets/worker_urban_coverage_card.dart)',
@@ -830,6 +886,7 @@ void main() {
             onSave: (_, __) async {}),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerVerificationCard completo (features/worker/presentation/widgets/worker_verification_card.dart)',
@@ -840,12 +897,14 @@ void main() {
             userId: '00000000-0000-4000-8000-0000000000aa'),
         seeded: true,
         role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
   testWidgets(
       'WorkerWorkZoneField completo (features/worker/presentation/widgets/worker_work_zone_field.dart)',
       (tester) async {
     await smokeWidget(
-        tester, () => f31.WorkerWorkZoneField(value: 'id-1', onChanged: (_) {}),
+        tester, () => f31.WorkerWorkZoneField(value: null, onChanged: (_) {}),
         seeded: true, role: 'trabajador');
+    expectSmokeHealthy(tester);
   });
 }
