@@ -73,7 +73,7 @@ const NATIONAL_SHOWCASE: ShowcaseItem[] = [
   {
     id: 'elec-1',
     categoryId: 'electricidad',
-    name: 'Camila Navarro',
+    name: 'Camilo Navarro',
     rating: '4,9',
     tradeDesc: 'Electricidad · Licencia SEC vigente',
     availability: 'Disponible mañana · 09:30',
