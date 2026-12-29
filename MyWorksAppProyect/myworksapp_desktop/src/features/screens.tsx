@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { edgeFunctionErrorMessage } from '@myworksapp/shared';
@@ -6,45 +6,26 @@ import { consolePermissions } from '../authAccess';
 import { useAuth } from '../context/auth-store';
 import { describeLoadError, friendlyError } from '../lib/errors';
 import { formatClp, formatDateTime, maskId, maskRut, statusLabel } from '../lib/format';
-import { markTotpVerified, totpFresh } from '../lib/totp';
+import { totpFresh } from '../lib/totp';
 import { setSharedDevice, sharedDeviceEnabled } from '../lib/session';
 import { callRpc } from '../lib/rpc';
 import { supabase } from '../supabaseClient';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
+import { Gate, reverify } from '../ui/acceso';
 import { Badge, Button, CopyId, EmptyState, ErrorState, SkeletonRows } from '../ui/kit';
 import { useToast } from '../ui/toast-store';
 import { PagedTable, type PageResult } from './table';
 import { Banda } from './premium/Banda';
 import { capturaActiva } from './premium/captura';
 import { filtrarDisputas, ordenarDisputas, textoProcedencia } from './disputas/bandeja';
+import { LotesLiquidacionPanel } from './finanzas/paginas';
+import { ETIQUETA_RUT, normalizarEstadoRut, type EstadoRut } from './finanzas/lotes';
 export { ResenasPage } from './premium/resenas';
 
 const PAGE = 25;
 
 function clean(value: string): string {
   return value.replace(/[%_,]/g, '').slice(0, 60);
-}
-
-function Gate({ allow, children }: { allow: boolean; children: ReactNode }) {
-  if (!allow) return <EmptyState title="Sin permiso" detail="Tu rol no incluye este módulo." />;
-  return children;
-}
-
-async function reverify(code: string): Promise<boolean> {
-  if (totpFresh()) return true;
-  const listed = await supabase.auth.mfa.listFactors();
-  const factor = listed.data?.totp.find((item) => item.status === 'verified');
-  if (!factor) return false;
-  const challenge = await supabase.auth.mfa.challenge({ factorId: factor.id });
-  if (challenge.error || !challenge.data) return false;
-  const verified = await supabase.auth.mfa.verify({
-    factorId: factor.id,
-    challengeId: challenge.data.id,
-    code,
-  });
-  if (verified.error) return false;
-  markTotpVerified();
-  return true;
 }
 
 export function ResumenPage() {
@@ -870,6 +851,7 @@ export function PagosPage() {
 export function LiquidacionesPage() {
   const toast = useToast();
   const [pago, setPago] = useState<{ id: string; neto: number; cuenta: boolean } | null>(null);
+  const client = useQueryClient();
   const query = useQuery({
     queryKey: ['por-liquidar'],
     queryFn: async () => {
@@ -881,11 +863,18 @@ export function LiquidacionesPage() {
         : { data: [], error: null };
       if (accounts.error) throw accounts.error;
       const withAccount = new Set((accounts.data ?? []).map((row) => row.id_usuario));
+      const rut = new Map<string, EstadoRut>();
+      if (ids.length) {
+        const estados = await supabase.rpc('consola_estado_rut_liquidacion', { p_ids: ids });
+        if (estados.error) throw estados.error;
+        for (const row of estados.data ?? []) rut.set(row.id_trabajador, normalizarEstadoRut(row.estado_rut));
+      }
       return (held.data ?? []).map((row) => ({
         id: String(row.id_pago),
         neto: row.neto_clp ?? 0,
         worker: row.id_trabajador,
         cuenta: row.id_trabajador ? withAccount.has(row.id_trabajador) : false,
+        estadoRut: row.id_trabajador ? (rut.get(row.id_trabajador) ?? 'desconocido') : 'sin_profesional' as EstadoRut,
       }));
     },
   });
@@ -894,6 +883,7 @@ export function LiquidacionesPage() {
       <h1>Liquidaciones</h1>
       <Banda seccion="pagos" />
       <p className="muted">Khipu y Fintoc: no conectados. La liberación manual pide referencia y motivo.</p>
+      <LotesLiquidacionPanel />
       {query.isLoading ? <SkeletonRows /> : null}
       {query.data?.length === 0 ? <EmptyState title="No hay pagos retenidos listos para liquidar." /> : null}
       <div className="stack">
@@ -903,8 +893,9 @@ export function LiquidacionesPage() {
               <strong className="nums">{formatClp(row.neto)}</strong>
               <p className="muted">{maskId(row.id)}</p>
               {row.cuenta ? <p>Cuenta de destino registrada.</p> : <p>El profesional no ha registrado su cuenta.</p>}
+              <p className={row.estadoRut === 'coincide' ? undefined : 'muted'}>{ETIQUETA_RUT[row.estadoRut]}</p>
             </div>
-            <Button disabled={!row.cuenta} onClick={() => setPago({ id: row.id, neto: row.neto, cuenta: row.cuenta })}>Liquidar</Button>
+            <Button disabled={!row.cuenta || row.estadoRut !== 'coincide'} onClick={() => setPago({ id: row.id, neto: row.neto, cuenta: row.cuenta })}>Liquidar</Button>
           </article>
         ))}
       </div>
@@ -937,7 +928,11 @@ export function LiquidacionesPage() {
                 },
               });
               if (error) toast(await edgeFunctionErrorMessage(error, 'No se pudo liquidar.'));
-              else toast('Liquidación registrada.');
+              else {
+                toast('Liquidación registrada.');
+                await client.invalidateQueries({ queryKey: ['por-liquidar'] });
+                await client.invalidateQueries({ queryKey: ['lote-liquidacion'] });
+              }
               setPago(null);
             })();
           }}
@@ -1038,17 +1033,6 @@ export function ReembolsosPage() {
         />
       ) : null}
     </Gate>
-  );
-}
-
-export function ConciliacionPage() {
-  return (
-    <section className="stack">
-      <h1>Conciliación Transbank</h1>
-      <Banda seccion="pagos" />
-      <p>Entorno de pagos: integración. Consultar el estado en Transbank no cobra ni libera.</p>
-      <p className="muted">El reporte diario lo arma el cron mwa_webpay_reconcile. Su última ejecución está en Salud.</p>
-    </section>
   );
 }
 
