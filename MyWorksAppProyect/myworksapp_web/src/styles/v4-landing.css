@@ -972,3 +972,76 @@
     margin: 0 1px;
   }
 }
+
+/* Pulido visual final */
+.web-trades-wrap.has-more {
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+}
+
+@media (max-width: 640px) {
+  .web-feed-title {
+    font-size: 20px;
+    line-height: 1.25;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .web-feed-title-sep {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) and (max-height: 680px) {
+  .web-header,
+  .web-header-inner {
+    min-height: 56px;
+  }
+
+  .web-header-inner {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .web-hero {
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+
+  .web-hero-title {
+    font-size: 30px;
+  }
+
+  .web-hero-sub {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .web-search {
+    margin-top: 10px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .web-trades-wrap {
+    margin-top: 6px;
+  }
+
+  .web-main {
+    padding-top: 12px;
+  }
+
+  .web-section-head {
+    margin-bottom: 10px;
+  }
+
+  .web-listing-photo {
+    aspect-ratio: auto;
+    height: 160px;
+  }
+
+  .web-listing-meta {
+    padding-top: 8px;
+  }
+}

@@ -14,6 +14,11 @@ class WorkerWorkZoneField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final zones = <String>{...ChileComunas.allZones}.toList();
+    // Conserva una zona guardada que ya no esté en el catálogo.
+    if (value != null && !zones.contains(value!)) {
+      zones.insert(0, value!);
+    }
     return DropdownButtonFormField<String>(
       initialValue: value,
       decoration: const InputDecoration(
@@ -21,7 +26,7 @@ class WorkerWorkZoneField extends StatelessWidget {
         prefixIcon: Icon(Icons.location_on_outlined),
         helperText: 'Comuna principal donde atiendes solicitudes',
       ),
-      items: ChileComunas.allZones
+      items: zones
           .map(
             (comuna) => DropdownMenuItem(
               value: comuna,

@@ -87,7 +87,7 @@ class AppColors {
 
   static const Color textPrimary = ink;
   static const Color textSecondary = muted;
-  static const Color textTertiary = Color(0xFF6B7785);
+  static const Color textTertiary = Color(0xFF3E4C5E);
 
   static const Color grayLight = alabaster;
   static const Color grayMedium = muted;

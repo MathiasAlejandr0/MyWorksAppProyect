@@ -12,8 +12,12 @@ class AppTextStyles {
     required Color color,
     double? letterSpacing,
     double? height,
+    String fontFamily = 'DM Sans',
+    List<FontFeature> fontFeatures = const [FontFeature.tabularFigures()],
   }) {
     return TextStyle(
+      fontFamily: fontFamily,
+      fontFeatures: fontFeatures,
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
@@ -23,6 +27,7 @@ class AppTextStyles {
   }
 
   static TextStyle displayLarge({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 32,
         fontWeight: FontWeight.w800,
         color: color ?? AppColors.grayDark,
@@ -31,6 +36,7 @@ class AppTextStyles {
       );
 
   static TextStyle displayMedium({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 28,
         fontWeight: FontWeight.w800,
         color: color ?? AppColors.grayDark,
@@ -39,6 +45,7 @@ class AppTextStyles {
       );
 
   static TextStyle displaySmall({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 24,
         fontWeight: FontWeight.w700,
         color: color ?? AppColors.grayDark,
@@ -47,6 +54,7 @@ class AppTextStyles {
       );
 
   static TextStyle headlineLarge({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 22,
         fontWeight: FontWeight.w700,
         color: color ?? AppColors.grayDark,
@@ -55,6 +63,7 @@ class AppTextStyles {
       );
 
   static TextStyle headlineMedium({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 20,
         fontWeight: FontWeight.w700,
         color: color ?? AppColors.grayDark,
@@ -63,6 +72,7 @@ class AppTextStyles {
       );
 
   static TextStyle headlineSmall({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 18,
         fontWeight: FontWeight.w700,
         color: color ?? AppColors.grayDark,
@@ -70,6 +80,7 @@ class AppTextStyles {
       );
 
   static TextStyle titleLarge({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 18,
         fontWeight: FontWeight.w700,
         color: color ?? AppColors.grayDark,
@@ -77,6 +88,7 @@ class AppTextStyles {
       );
 
   static TextStyle titleMedium({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 16,
         fontWeight: FontWeight.w600,
         color: color ?? AppColors.grayDark,
@@ -84,6 +96,7 @@ class AppTextStyles {
       );
 
   static TextStyle titleSmall({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: color ?? AppColors.grayDark,
@@ -98,7 +111,7 @@ class AppTextStyles {
       );
 
   static TextStyle bodyMedium({Color? color}) => _getTextStyle(
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: FontWeight.w400,
         color: color ?? AppColors.grayDark,
         height: 1.5,
@@ -133,6 +146,7 @@ class AppTextStyles {
       );
 
   static TextStyle buttonPrimary({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 16,
         fontWeight: FontWeight.w700,
         color: color ?? AppColors.white,
@@ -140,10 +154,28 @@ class AppTextStyles {
       );
 
   static TextStyle buttonSecondary({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
         fontSize: 16,
         fontWeight: FontWeight.w700,
         color: color ?? AppColors.primaryLight,
         letterSpacing: 0.3,
+      );
+
+  static TextStyle price({Color? color}) => _getTextStyle(
+        fontFamily: 'Plus Jakarta Sans',
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        color: color ?? AppColors.navy,
+        letterSpacing: -0.3,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
+
+  static TextStyle numeric({Color? color}) => _getTextStyle(
+        fontFamily: 'DM Sans',
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        color: color ?? AppColors.textPrimary,
+        fontFeatures: const [FontFeature.tabularFigures()],
       );
 
   static TextStyle inputLabel({Color? color}) => _getTextStyle(
@@ -170,6 +202,7 @@ abstract final class AppTypography {
 
   static TextStyle price({double fontSize = 20, Color color = AppColors.navy}) =>
       TextStyle(
+        fontFamily: displayFont,
         fontSize: fontSize,
         fontWeight: FontWeight.w800,
         color: color,
@@ -178,6 +211,7 @@ abstract final class AppTypography {
       );
 
   static TextStyle greeting() => const TextStyle(
+        fontFamily: displayFont,
         fontSize: 23,
         fontWeight: FontWeight.w700,
         height: 1.2,
@@ -186,6 +220,7 @@ abstract final class AppTypography {
       );
 
   static TextStyle appBarTitle() => const TextStyle(
+        fontFamily: displayFont,
         fontSize: 21,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.525,

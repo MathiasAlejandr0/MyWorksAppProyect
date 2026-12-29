@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, MapPin, Search as SearchIcon } from 'lucide-react';
 import { categoriesWithPros, jobStatusLabel } from '@myworksapp/shared';
@@ -55,7 +55,7 @@ const NATIONAL_SHOWCASE: ShowcaseItem[] = [
     comuna: 'Providencia',
     price: '$38.000',
     unit: 'por visita',
-    photo: '/categories/gasfiteria.webp',
+    photo: '/profesionales/carlos-mendez-calefont.webp',
   },
   {
     id: 'plom-1',
@@ -198,10 +198,41 @@ export function LandingHome({
   const [selectedComuna, setSelectedComuna] = useState<string>('Todo Chile');
   const [searchText, setSearchText] = useState<string>('');
   const [openPicker, setOpenPicker] = useState<'header' | 'search' | null>(null);
+  const [isMobileSearch, setIsMobileSearch] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches,
+  );
+  const tradesWrapRef = useRef<HTMLDivElement>(null);
+  const [tradesFade, setTradesFade] = useState(false);
 
   const visibleTrades = categoriesWithPros(ALL_SERVICE_CATEGORIES, availableCategoryIds);
   const trades = visibleTrades.length > 0 ? visibleTrades : ALL_SERVICE_CATEGORIES;
   const activeTrade = trades.find((t) => t.id === selectedTradeId) ?? trades[0];
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 640px)');
+    const update = () => setIsMobileSearch(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const el = tradesWrapRef.current;
+    if (!el) return;
+    const update = () => {
+      const remaining = el.scrollWidth - el.clientWidth - el.scrollLeft;
+      setTradesFade(el.scrollWidth > el.clientWidth + 1 && remaining > 1);
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => {
+      el.removeEventListener('scroll', update);
+      observer.disconnect();
+    };
+  }, [trades.length, selectedTradeId]);
 
   const handleSelectComuna = (comuna: string) => {
     setSelectedComuna(comuna);
@@ -331,7 +362,7 @@ export function LandingHome({
                 id="v4-search-input"
                 type="search"
                 className="web-search-input"
-                placeholder="¿Qué servicio necesitas? Ej.: calefont, llave"
+                placeholder={isMobileSearch ? '¿Qué servicio necesitas?' : '¿Qué servicio necesitas? Ej.: calefont, llave'}
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
               />
@@ -375,7 +406,7 @@ export function LandingHome({
             </button>
           </form>
 
-          <div className="web-trades-wrap">
+          <div ref={tradesWrapRef} className={tradesFade ? 'web-trades-wrap has-more' : 'web-trades-wrap'}>
             <div className="web-trades" role="tablist" aria-label="Oficios disponibles">
               {trades.map((trade, index) => {
                 const isActive = trade.id === activeTrade.id;
@@ -458,8 +489,10 @@ export function LandingHome({
 
       <main id="categorias" className="web-main">
         <div className="web-section-head">
-          <h2 className="web-section-title">
-            {activeTrade.title} · Disponibles en {zoneLabel}
+          <h2 className="web-section-title web-feed-title">
+            <span>{activeTrade.title}</span>
+            <span className="web-feed-title-sep">{" · "}</span>
+            <span>Disponibles en {zoneLabel}</span>
           </h2>
           <div className="web-pin-note">
             <svg

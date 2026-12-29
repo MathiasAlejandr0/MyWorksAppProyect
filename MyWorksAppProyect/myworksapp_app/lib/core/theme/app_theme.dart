@@ -46,6 +46,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: AppTypography.bodyFont,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.bg,
       dividerColor: AppColors.line,
@@ -69,7 +70,7 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
-        centerTitle: false,
+        centerTitle: true,
         backgroundColor: AppColors.backgroundLight,
         foregroundColor: AppColors.brandNavy,
         titleTextStyle: AppTextStyles.titleLarge(color: AppColors.brandNavy),
@@ -95,10 +96,10 @@ class AppTheme {
           elevation: 0,
           backgroundColor: AppColors.brandOrange,
           foregroundColor: AppColors.white,
-          minimumSize: const Size(double.infinity, 52),
+          minimumSize: const Size(double.infinity, 56),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(12),
           ),
           textStyle: AppTextStyles.buttonPrimary(),
         ),
@@ -107,20 +108,21 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.brandOrange,
           foregroundColor: AppColors.white,
-          minimumSize: const Size(double.infinity, 52),
+          textStyle: AppTextStyles.buttonPrimary(),
+          minimumSize: const Size(double.infinity, 56),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(12),
           ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.brandOrange,
-          minimumSize: const Size(double.infinity, 52),
+          minimumSize: const Size(double.infinity, 56),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           side: const BorderSide(color: AppColors.brandOrange, width: 1.5),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(12),
           ),
           textStyle: AppTextStyles.buttonSecondary(),
         ),
@@ -248,6 +250,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: AppTypography.bodyFont,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.backgroundDark,
       brightness: Brightness.dark,
@@ -271,7 +274,7 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
-        centerTitle: false,
+        centerTitle: true,
         backgroundColor: AppColors.backgroundDark,
         foregroundColor: AppColors.white,
         titleTextStyle: AppTextStyles.titleLarge(color: AppColors.white),
@@ -296,10 +299,10 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.brandOrange,
-          minimumSize: const Size(double.infinity, 52),
+          minimumSize: const Size(double.infinity, 56),
           side: const BorderSide(color: AppColors.brandOrange, width: 1.5),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(12),
           ),
           textStyle: AppTextStyles.buttonSecondary(color: AppColors.white),
         ),

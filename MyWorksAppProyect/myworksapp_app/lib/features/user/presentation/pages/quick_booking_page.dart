@@ -308,7 +308,13 @@ class _QuickBookingPageState extends ConsumerState<QuickBookingPage> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.calendar_today_outlined),
               title: const Text('Fecha de visita'),
-              subtitle: Text(dateFmt.format(_selectedDate)),
+              subtitle: Text(
+                dateFmt.format(_selectedDate),
+                style: const TextStyle(
+                  fontFamily: AppTypography.bodyFont,
+                  fontFeatures: AppTypography.tabularFigures,
+                ),
+              ),
               trailing: TextButton(onPressed: _pickDate, child: const Text('Cambiar')),
               onTap: _pickDate,
             ),
