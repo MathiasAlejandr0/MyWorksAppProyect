@@ -2,6 +2,7 @@ import { Banda } from './Banda';
 import { TablaMil } from './TablaMil';
 import { Button } from '../../ui/kit';
 import { ProfesionalesPage } from '../screens';
+import { ExportacionSiiPanel } from '../finanzas/paginas';
 
 export function VerificacionesPage() {
   return <ProfesionalesPage soloCola />;
@@ -18,6 +19,7 @@ export function InformesPage() {
         <Button variant="secondary" onClick={() => window.print()}>Exportar PDF</Button>
       </div>
       <Banda seccion="reportes" />
+      <ExportacionSiiPanel />
     </section>
   );
 }

@@ -11,7 +11,8 @@ import { setSharedDevice, sharedDeviceEnabled } from '../lib/session';
 import { callRpc } from '../lib/rpc';
 import { supabase } from '../supabaseClient';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
-import { Gate, reverify } from '../ui/acceso';
+import { Gate } from '../ui/acceso';
+import { reverify } from '../lib/reverify';
 import { Badge, Button, CopyId, EmptyState, ErrorState, SkeletonRows } from '../ui/kit';
 import { useToast } from '../ui/toast-store';
 import { PagedTable, type PageResult } from './table';
@@ -387,7 +388,7 @@ export function DisputasPage() {
       {decision ? (
         <ConfirmDialog
           title={decision.decision === 'liberar' ? 'Liberar el pago' : 'Devolver el pago'}
-          summary={`${decision.monto}. ${decision.decision === 'liberar' ? 'El profesional cobra la garantía.' : 'El dinero vuelve a la tarjeta del cliente.'} Esto llama a webpay-resolve-dispute en vivo.`}
+          summary={`${decision.monto}. ${decision.decision === 'liberar' ? 'El profesional cobra el pago protegido.' : 'El dinero vuelve a la tarjeta del cliente.'} Esto llama a webpay-resolve-dispute en vivo.`}
           irreversible
           confirmPhrase={decision.decision === 'liberar' ? 'LIBERAR' : 'REEMBOLSAR'}
           requireTotp={!totpFresh()}
@@ -874,7 +875,7 @@ export function PagosPage() {
       {pago ? (
         <ConfirmDialog
           title="Liberar pago"
-          summary="webpay-release marca el escrow como liberado cuando la transferencia ya se hizo fuera de la app. El cobro es en vivo."
+          summary="webpay-release marca el pago protegido con PIN como liberado cuando la transferencia ya se hizo fuera de la app. El cobro es en vivo."
           irreversible
           confirmPhrase="LIBERAR"
           requireTotp={!totpFresh()}
@@ -961,7 +962,7 @@ export function LiquidacionesPage() {
       </div>
       {pago ? (
         <ConfirmDialog
-          title="Liquidar garantía"
+          title="Liquidar pago protegido"
           summary={`${formatClp(pago.neto)} se marca liberado cuando confirmas que la transferencia ya se hizo fuera de la app. El cobro es en vivo.`}
           irreversible
           confirmPhrase="LIQUIDAR"
@@ -1060,7 +1061,7 @@ export function ReembolsosPage() {
       {pago ? (
         <ConfirmDialog
           title={pago.via === 'refund' ? 'Devolver el pago' : 'Devolver por cancelación'}
-          summary={pago.via === 'refund' ? 'webpay-refund devuelve el dinero a la tarjeta. El reembolso es en vivo.' : 'webpay-refund-cancellation devuelve la garantía del trabajo. El reembolso es en vivo.'}
+          summary={pago.via === 'refund' ? 'webpay-refund devuelve el dinero a la tarjeta. El reembolso es en vivo.' : 'webpay-refund-cancellation aplica el plan escalonado de devolución sobre la retención protegida. El reembolso es en vivo.'}
           irreversible
           confirmPhrase="REEMBOLSAR"
           requireTotp={!totpFresh()}
@@ -1471,21 +1472,55 @@ export function AjustesPage() {
 }
 
 export function SaludPage() {
+  const { profile } = useAuth();
+  const permissions = consolePermissions(profile?.role ?? '');
   const query = useQuery({
     queryKey: ['cron'],
     queryFn: async () => {
+      const t0 = performance.now();
       const { data, error } = await supabase.rpc('consola_cron_salud');
+      const latencyMs = Math.round(performance.now() - t0);
       if (error) throw error;
-      return data;
+      return { data, latencyMs };
     },
   });
-  const body = asRecord(query.data);
+  const ops = useQuery({
+    queryKey: ['salud-operacion', permissions.people],
+    queryFn: async () => {
+      const hace24h = new Date(Date.now() - 86_400_000).toISOString();
+      const [pagosRes, erroresRes, purgaRes] = await Promise.all([
+        supabase.from('pagos').select('estado').gte('creado_en', hace24h).limit(500),
+        supabase.from('registros_error_app').select('id, estado').eq('estado', 'nuevo').limit(100),
+        permissions.people ? supabase.rpc('consola_purga_kyc_resumen', { p_dias_gracia: 30 }) : Promise.resolve({ data: null, error: null }),
+      ]);
+      const pagos = pagosRes.data ?? [];
+      const fallidos = pagos.filter((p) => p.estado === 'fallido' || p.estado === 'anulado').length;
+      const exitosos = pagos.filter((p) => p.estado === 'retenido' || p.estado === 'liberado' || p.estado === 'autorizado').length;
+      const purga = asRecord(purgaRes.data);
+      return {
+        pagos24h: pagos.length,
+        pagosExitosos24h: exitosos,
+        pagosFallidos24h: fallidos,
+        erroresNuevos: (erroresRes.data ?? []).length,
+        kycPendientesPurga: typeof purga.pendientes_count === 'number' ? purga.pendientes_count : null,
+      };
+    },
+  });
+  const body = asRecord(query.data?.data);
   const jobs = Array.isArray(body.jobs) ? body.jobs : [];
   return (
-    <Gate allow={consolePermissions(useAuth().profile?.role ?? '').security}>
+    <Gate allow={permissions.security}>
       <h1>Salud del servicio</h1>
       <Banda seccion="seguridad" />
-      <p className="muted">El interruptor de pagos vive en los secretos de las Edge Functions. Esta pantalla no lo simula ni lo cambia.</p>
+      <p className="muted">Estado operativo en vivo de Supabase, pagos Transbank (24 h), errores de la app, purga KYC Ley 21.719 y tareas programadas.</p>
+      <div className="kpi-grid">
+        <article className="panel kpi"><span>Supabase RPC</span><strong className="nums">{query.isError ? 'Error' : query.data ? `OK · ${query.data.latencyMs} ms` : '…'}</strong></article>
+        <article className="panel kpi"><span>Pagos Transbank (24 h)</span><strong className="nums">{ops.data ? `${ops.data.pagosExitosos24h} OK / ${ops.data.pagosFallidos24h} fallidos` : '…'}</strong></article>
+        <article className="panel kpi"><span>Errores nuevos app</span><strong className="nums">{ops.data ? ops.data.erroresNuevos : '…'}</strong></article>
+        {ops.data?.kycPendientesPurga != null ? (
+          <article className="panel kpi"><span>Purga KYC pendiente (&gt;30 d)</span><strong className="nums">{ops.data.kycPendientesPurga}</strong></article>
+        ) : null}
+      </div>
       {query.isLoading ? <SkeletonRows /> : null}
       {query.isError ? <ErrorState message={describeLoadError(query.error, 'No se pudo leer el estado de los cron.')} onRetry={() => void query.refetch()} /> : null}
       {body.disponible === false ? <EmptyState title="pg_cron no está visible" detail={String(body.nota ?? '')} /> : null}

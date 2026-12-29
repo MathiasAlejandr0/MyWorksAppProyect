@@ -98,8 +98,10 @@ export function muestraAnalitica(seccion: string, factor = 1): Analitica {
       id: 'comunas',
       titulo: 'Dónde se pidió',
       filas: [
-        { etiqueta: 'Puerto Montt', valor: f(18), filtro: null },
-        { etiqueta: 'Puerto Varas', valor: f(9), filtro: null },
+        { etiqueta: 'Santiago', valor: f(14), filtro: null },
+        { etiqueta: 'Valparaíso', valor: f(8), filtro: null },
+        { etiqueta: 'Concepción', valor: f(7), filtro: null },
+        { etiqueta: 'Antofagasta', valor: f(5), filtro: null },
       ],
     }],
   });

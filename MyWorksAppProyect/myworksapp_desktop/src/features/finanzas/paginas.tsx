@@ -10,7 +10,9 @@ import { supabase } from '../../supabaseClient';
 import { ConfirmDialog } from '../../ui/ConfirmDialog';
 import { Button, EmptyState, ErrorState, SkeletonRows } from '../../ui/kit';
 import { useToast } from '../../ui/toast-store';
-import { Gate, reverify } from '../../ui/acceso';
+import { Gate } from '../../ui/acceso';
+import { reverify } from '../../lib/reverify';
+import { construirLibroSii, csvLibroSii, resumirLibroSii, type RegistroContableSii } from './sii';
 import { capturaActiva } from '../premium/captura';
 import {
   armarLote,
@@ -515,6 +517,7 @@ export function LotesLiquidacionPanel() {
   const [confirmar, setConfirmar] = useState(false);
   const [resultados, setResultados] = useState<ResultadoLote[]>([]);
   const [ejecutando, setEjecutando] = useState(false);
+  const [montadoEn] = useState(() => Date.now());
 
   const query = useQuery({
     queryKey: ['lote-liquidacion'],
@@ -551,7 +554,7 @@ export function LotesLiquidacionPanel() {
     },
   });
 
-  const ahora = useMemo(() => new Date(query.dataUpdatedAt || Date.now()), [query.dataUpdatedAt]);
+  const ahora = useMemo(() => new Date(query.dataUpdatedAt || montadoEn), [query.dataUpdatedAt, montadoEn]);
   const lote = armarLote(query.data ?? [], ahora);
   const anterior = corteAnterior(ahora);
   const totales = totalesSeleccion(lote.items, seleccion);
@@ -790,5 +793,98 @@ export function ConciliacionTransbankPage() {
         ) : null}
       </section>
     </Gate>
+  );
+}
+
+export function ExportacionSiiPanel() {
+  const [desde, setDesde] = useState('');
+  const [hasta, setHasta] = useState('');
+  const query = useQuery({
+    queryKey: ['libro-sii'],
+    queryFn: async () => {
+      const { data: pagos, error: pErr } = await supabase
+        .from('pagos')
+        .select('id, id_trabajo, tipo_pago, estado, monto, buy_order, creado_en, comision_clp, neto_profesional_clp, monto_reembolsado_clp')
+        .in('estado', ['liberado', 'reembolsado', 'reembolso_parcial'])
+        .order('creado_en', { ascending: false })
+        .limit(3000);
+      if (pErr) throw pErr;
+      const lista = pagos ?? [];
+      const pagoIds = lista.map((p) => p.id);
+      const liqMap = new Map<string, { id_trabajador: string | null; bruto_clp: number | null; comision_clp: number | null; neto_clp: number | null; estado_transferencia: string; referencia_transferencia: string; creado_en: string }>();
+      if (pagoIds.length) {
+        const { data: liqs } = await supabase
+          .from('liquidaciones')
+          .select('id_pago, id_trabajador, bruto_clp, comision_clp, neto_clp, estado_transferencia, referencia_transferencia, creado_en')
+          .in('id_pago', pagoIds);
+        for (const l of liqs ?? []) liqMap.set(l.id_pago, l);
+      }
+      const workerIds = [...new Set([...liqMap.values()].map((l) => l.id_trabajador).filter((x): x is string => Boolean(x)))];
+      const rutMap = new Map<string, string | null>();
+      if (workerIds.length) {
+        const { data: workers } = await supabase
+          .from('trabajadores')
+          .select('id_usuario, rut_profesional')
+          .in('id_usuario', workerIds);
+        for (const w of workers ?? []) rutMap.set(w.id_usuario, w.rut_profesional);
+      }
+      const registros: RegistroContableSii[] = lista.map((p) => {
+        const l = liqMap.get(p.id);
+        const bruto = Math.round(l?.bruto_clp ?? p.monto ?? 0);
+        const comision = Math.round(l?.comision_clp ?? p.comision_clp ?? 0);
+        const neto = Math.round(l?.neto_clp ?? p.neto_profesional_clp ?? Math.max(0, bruto - comision));
+        return {
+          fechaIso: l?.creado_en ?? p.creado_en,
+          folioOrden: p.buy_order ?? p.id,
+          idPago: p.id,
+          tipoPago: p.tipo_pago,
+          rutProfesional: l?.id_trabajador ? (rutMap.get(l.id_trabajador) ?? null) : null,
+          brutoClp: bruto,
+          comisionPlataformaClp: comision,
+          netoProfesionalClp: neto,
+          reembolsadoClp: Math.round(p.monto_reembolsado_clp ?? 0),
+          estadoTransferencia: l?.estado_transferencia ?? p.estado,
+          referencia: l?.referencia_transferencia ?? '',
+        };
+      });
+      return construirLibroSii(registros);
+    },
+  });
+
+  const desdeMs = desde ? Date.parse(`${desde}T00:00:00-03:00`) : Number.NaN;
+  const hastaMs = hasta ? Date.parse(`${hasta}T23:59:59-03:00`) : Number.NaN;
+  const filas = (query.data ?? []).filter((f) => {
+    const t = Date.parse(f.fechaIso);
+    if (Number.isFinite(desdeMs) && t < desdeMs) return false;
+    if (Number.isFinite(hastaMs) && t > hastaMs) return false;
+    return true;
+  });
+  const resumen = resumirLibroSii(filas);
+
+  return (
+    <article className="panel stack">
+      <div className="spread">
+        <div>
+          <h2>Exportación contable / SII</h2>
+          <p className="muted">Libro de comisiones y liquidaciones con RUT verificado, fecha CLT, IVA 19 % y protección contra inyección de fórmulas CSV.</p>
+        </div>
+        <Button variant="secondary" disabled={filas.length === 0} onClick={() => downloadCsv('libro-contable-sii.csv', csvLibroSii(filas))}>
+          Exportar libro SII (CSV)
+        </Button>
+      </div>
+      <div className="row">
+        <label className="field"><span>Desde</span><input type="date" value={desde} onChange={(e) => setDesde(e.target.value)} /></label>
+        <label className="field"><span>Hasta</span><input type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} /></label>
+      </div>
+      {query.isLoading ? <SkeletonRows /> : null}
+      {query.isError ? <ErrorState message="No se pudo construir el libro contable SII." onRetry={() => void query.refetch()} /> : null}
+      <div className="kpi-grid">
+        <article className="panel kpi"><span>Movimientos</span><strong className="nums">{resumen.cantidad}</strong></article>
+        <article className="panel kpi"><span>Bruto período</span><strong className="nums">{formatClp(resumen.brutoClp)}</strong></article>
+        <article className="panel kpi"><span>Comisión neta</span><strong className="nums">{formatClp(resumen.comisionNetaClp)}</strong></article>
+        <article className="panel kpi"><span>IVA 19 %</span><strong className="nums">{formatClp(resumen.ivaComisionClp)}</strong></article>
+        <article className="panel kpi"><span>Neto profesionales</span><strong className="nums">{formatClp(resumen.netoProfesionalClp)}</strong></article>
+      </div>
+    </article>
   );
 }
