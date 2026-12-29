@@ -12,7 +12,10 @@ import '../../../../core/database/repositories/worker_repository.dart';
 import '../../../../core/providers/service_providers.dart';
 import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/pricing_service.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_decorations.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/design_system/protected_payment_seal.dart';
 import '../../../../core/utils/comuna_utils.dart';
 import '../../../../core/design_system/layout_utils.dart';
 import '../../../../core/database/repositories/worker_schedule_repository.dart';
@@ -47,7 +50,7 @@ class QuickBookingPage extends ConsumerStatefulWidget {
 
 class _QuickBookingPageState extends ConsumerState<QuickBookingPage> {
   final _addressController =
-      TextEditingController(text: 'Av. Diego Portales 860, Puerto Montt');
+      TextEditingController(text: 'Av. Providencia 1234, Providencia');
   final _notesController = TextEditingController();
   final _workerRepository = WorkerRepository();
   final _userRepository = UserRepository();
@@ -269,7 +272,15 @@ class _QuickBookingPageState extends ConsumerState<QuickBookingPage> {
 
     return Scaffold(
       backgroundColor: AppDecorations.canvasOf(context),
-      appBar: const AppGradientAppBar(title: Text('Agendar visita')),
+      appBar: AppBar(
+        centerTitle: true,
+        leadingWidth: 48,
+        titleSpacing: 0,
+        backgroundColor: AppColors.navy,
+        foregroundColor: AppColors.white,
+        title: Text('Confirma tu pedido', style: AppTypography.appBarTitle()),
+        actions: const [SizedBox(width: 48)],
+      ),
       body: SingleChildScrollView(
         padding: LayoutUtils.scrollPadding(context),
         child: Column(
@@ -330,16 +341,50 @@ class _QuickBookingPageState extends ConsumerState<QuickBookingPage> {
               ),
               maxLines: 3,
             ),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: _submitting ? null : _confirm,
-              child: _submitting
-                  ? const SizedBox(
-                      height: 22,
-                      width: 22,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Text('Continuar al pago'),
+            const SizedBox(height: 16),
+            const ProtectedPaymentSeal.payment(),
+            const SizedBox(height: 20),
+            SizedBox(
+              height: 56,
+              child: ElevatedButton(
+                onPressed: _submitting ? null : _confirm,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.copper,
+                  foregroundColor: AppColors.white,
+                  minimumSize: const Size.fromHeight(56),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: _submitting
+                    ? const SizedBox(
+                        height: 22,
+                        width: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.white,
+                        ),
+                      )
+                    : const Text(
+                        'Continuar al pago',
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                      ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.lock_outline, size: 15, color: AppColors.muted),
+                SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    'Pago seguro · Débito, crédito o CuentaRUT',
+                    style: TextStyle(fontSize: 13.5, color: AppColors.muted),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

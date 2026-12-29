@@ -158,3 +158,37 @@ class AppTextStyles {
         color: color ?? AppColors.grayMedium,
       );
 }
+
+
+/// Alias y utilidades tipográficas v4 (DESIGN-TOKENS-V4.md).
+abstract final class AppTypography {
+  static const String displayFont = 'Plus Jakarta Sans';
+  static const String bodyFont = 'DM Sans';
+  static const List<FontFeature> tabularFigures = <FontFeature>[
+    FontFeature.tabularFigures(),
+  ];
+
+  static TextStyle price({double fontSize = 20, Color color = AppColors.navy}) =>
+      TextStyle(
+        fontSize: fontSize,
+        fontWeight: FontWeight.w800,
+        color: color,
+        letterSpacing: fontSize * -0.015,
+        fontFeatures: tabularFigures,
+      );
+
+  static TextStyle greeting() => const TextStyle(
+        fontSize: 23,
+        fontWeight: FontWeight.w700,
+        height: 1.2,
+        letterSpacing: -0.575,
+        color: AppColors.white,
+      );
+
+  static TextStyle appBarTitle() => const TextStyle(
+        fontSize: 21,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.525,
+        color: AppColors.white,
+      );
+}

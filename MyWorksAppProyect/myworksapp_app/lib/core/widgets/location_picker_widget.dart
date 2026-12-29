@@ -371,7 +371,7 @@ class LocationCardPalette {
     return LocationCardPalette(
       background: AppColors.brandOrangeSoft,
       border: AppColors.brandOrange.withValues(alpha: loading ? 0.35 : 0.45),
-      icon: dark ? AppColors.brandOrange : const Color(0xFFC2410C),
+      icon: dark ? AppColors.brandCopperLight : AppColors.copper,
       title: dark ? AppColors.white : AppColors.textPrimary,
       body: dark ? AppColors.white : AppColors.textPrimary,
       hint: dark ? AppColors.onCanvasMuted(Brightness.dark) : const Color(0xFF55555B),

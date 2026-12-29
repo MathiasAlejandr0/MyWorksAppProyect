@@ -9,6 +9,8 @@ import '../providers/service_providers.dart';
 import '../domain/job_charge_preview.dart';
 import '../services/pricing_service.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
+import 'design_system/protected_payment_seal.dart';
 import '../utils/app_error.dart';
 import '../utils/clp_format.dart';
 import '../utils/error_handler.dart';
@@ -351,10 +353,7 @@ class _EscrowCheckoutSheetState extends ConsumerState<EscrowCheckoutSheet> {
             else if (_chargeReady)
               Text(
                 const ClpFormat().format(_quote.totalClp),
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.brandOrange,
-                    ),
+                style: AppTypography.price(fontSize: 24, color: AppColors.navy),
               ),
             if (widget.serviceName != null || widget.workerName != null) ...[
               const SizedBox(height: 4),
@@ -367,34 +366,7 @@ class _EscrowCheckoutSheetState extends ConsumerState<EscrowCheckoutSheet> {
               ),
             ],
             const SizedBox(height: 12),
-            Material(
-              color: AppColors.brandOrange.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(8),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.lock_outline,
-                      size: 16,
-                      color: AppColors.brandOrange,
-                    ),
-                    SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        kIsWeb
-                            ? 'El monto queda retenido en Transbank. Se libera solo cuando recibas conforme el trabajo.'
-                            : 'El monto queda retenido. Se libera solo cuando recibas conforme el trabajo.',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.brandOrange,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            const ProtectedPaymentSeal.payment(),
             if (_chargeReady) ...[
               const SizedBox(height: 16),
               PricingQuoteCard(
@@ -437,8 +409,11 @@ class _EscrowCheckoutSheetState extends ConsumerState<EscrowCheckoutSheet> {
                   ? null
                   : (kIsWeb ? _payWithoutSavingCard : _payWithSavedCard),
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.brandOrange,
-                minimumSize: const Size.fromHeight(52),
+                backgroundColor: AppColors.copper,
+                minimumSize: const Size.fromHeight(56),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               icon: _processing
                   ? const SizedBox(
@@ -459,6 +434,21 @@ class _EscrowCheckoutSheetState extends ConsumerState<EscrowCheckoutSheet> {
                             ? 'Pagar ahora · ${const ClpFormat().format(_quote.totalClp)}'
                             : 'Pagar con tarjeta · ${const ClpFormat().format(_quote.totalClp)}',
               ),
+            ),
+            const SizedBox(height: 10),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.lock_outline, size: 15, color: AppColors.muted),
+                SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    'Pago seguro · Débito, crédito o CuentaRUT',
+                    style: TextStyle(fontSize: 13.5, color: AppColors.muted),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(

@@ -32,12 +32,12 @@ class AppTheme {
 
   static ThemeData get lightTheme {
     const colorScheme = ColorScheme.light(
-      primary: AppColors.brandOrange,
+      primary: AppColors.copper,
       onPrimary: AppColors.white,
-      secondary: AppColors.brandNavy,
+      secondary: AppColors.navy,
       onSecondary: AppColors.white,
-      surface: AppColors.surfaceLight,
-      onSurface: AppColors.textPrimary,
+      surface: AppColors.bg,
+      onSurface: AppColors.ink,
       error: AppColors.error,
       onError: AppColors.white,
     );
@@ -47,7 +47,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.backgroundLight,
+      scaffoldBackgroundColor: AppColors.bg,
+      dividerColor: AppColors.line,
       textTheme: textTheme.apply(
         bodyColor: colorScheme.onSurface,
         displayColor: colorScheme.onSurface,

@@ -195,15 +195,15 @@ class _WorkerListPageState extends ConsumerState<WorkerListPage> {
     _userLocation = await UserLocationService.instance.resolve();
     // Fallback por defecto para asegurar que siempre haya ubicación y se muestren los trabajadores demo
     _userLocation ??= const UserLocationContext(
-      city: 'Puerto Montt',
-      region: 'Los Lagos',
+      city: 'Todo Chile',
+      region: 'Chile',
       latitude: UserLocationService.demoFallbackLatitude,
       longitude: UserLocationService.demoFallbackLongitude,
     );
   }
 
   Future<void> _selectCityManually() async {
-    String? selected = _userLocation?.city ?? 'Puerto Montt';
+    String? selected = _userLocation?.city;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
@@ -257,8 +257,8 @@ class _WorkerListPageState extends ConsumerState<WorkerListPage> {
       } catch (_) {
         // GPS o geocodificación lentos: seguimos con la ciudad de la demo.
         _userLocation ??= const UserLocationContext(
-          city: 'Puerto Montt',
-          region: 'Los Lagos',
+          city: 'Todo Chile',
+          region: 'Chile',
           latitude: UserLocationService.demoFallbackLatitude,
           longitude: UserLocationService.demoFallbackLongitude,
         );
