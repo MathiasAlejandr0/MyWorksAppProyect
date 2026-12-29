@@ -3111,8 +3111,33 @@ export type Database = {
         Args: { p_hash_sha256_servidor: string; p_id_foto: string }
         Returns: Json
       }
+      consola_actualizar_kyc_profesional: {
+        Args: {
+          p_id_usuario: string
+          p_licencia_sec_numero?: string | null
+          p_licencia_sec_verificada?: boolean | null
+          p_motivo?: string
+          p_rut_profesional?: string | null
+          p_rut_verificado?: boolean | null
+        }
+        Returns: Json
+      }
       consola_actualizar_politica_comercial: {
         Args: { p_cambios: Json; p_motivo: string }
+        Returns: Json
+      }
+      consola_actualizar_regla_legal_rubro: {
+        Args: {
+          p_id_categoria: string
+          p_limite_obra_menor_no_estructural: boolean
+          p_motivo: string
+          p_normativa_ref: string
+          p_nota_legal: string
+          p_permitido: boolean
+          p_requiere_certificacion_sec: boolean
+          p_requiere_protocolo_propiedad: boolean
+          p_requiere_salvoconducto_ley_20227: boolean
+        }
         Returns: Json
       }
       consola_estado_rut_liquidacion: {
@@ -3120,6 +3145,33 @@ export type Database = {
         Returns: {
           estado_rut: string
           id_trabajador: string
+        }[]
+      }
+      consola_gestionar_rubro: {
+        Args: {
+          p_activa: boolean
+          p_id: string
+          p_motivo: string
+          p_nombre: string
+          p_orden: number
+          p_profesion: string
+        }
+        Returns: Json
+      }
+      consola_purga_kyc_resumen: {
+        Args: { p_dias_gracia?: number }
+        Returns: Json
+      }
+      consola_registrar_acceso_verificacion: {
+        Args: { p_accion?: string; p_detalle?: string; p_id_trabajador: string }
+        Returns: string
+      }
+      consola_sla_disputas_politica: {
+        Args: never
+        Returns: {
+          conformidad_auto_horas: number
+          garantia_legal_dias_habiles: number
+          recordatorios_horas: number[]
         }[]
       }
       consola_versionar_regla_comision: {
@@ -3565,7 +3617,12 @@ export type Database = {
           confianza: string | null
           distancia_metros: number | null
           duplicado: boolean
+          gps_indiciario: boolean
+          gps_mocked: boolean
+          gps_precision_m: number | null
           hash_perceptual: string | null
+          hash_sha256_servidor: string | null
+          hash_verificado_servidor: boolean
           id: string
           imagen_base64: string
           luz_amarilla: boolean
