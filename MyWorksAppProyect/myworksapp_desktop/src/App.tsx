@@ -28,6 +28,7 @@ import {
 } from './features/screens';
 import { SeguridadPage } from './features/seguridad';
 import { ComisionesPoliticaPage, ConciliacionTransbankPage } from './features/finanzas/paginas';
+import { CancelacionesPage, CumplimientoLegalKycPage, OrdenesCambioPage } from './features/operacion/paginas';
 import { Gate as PermissionGate } from './ui/acceso';
 import { puedeVerInformes } from './features/finanzas/permisos';
 import { InformesPage, SistemaDisenoPage, VerificacionesPage } from './features/premium/paginas';
@@ -82,6 +83,9 @@ function Gate() {
           <Route path="/conciliacion" element={<ConciliacionTransbankPage />} />
           <Route path="/finanzas" element={<FinanzasPage />} />
           <Route path="/comisiones" element={<ComisionesPoliticaPage />} />
+          <Route path="/ordenes-cambio" element={<OrdenesCambioPage />} />
+          <Route path="/cancelaciones" element={<CancelacionesPage />} />
+          <Route path="/cumplimiento-legal" element={<CumplimientoLegalKycPage />} />
           <Route path="/resenas" element={<ResenasPage />} />
           <Route path="/catalogo" element={<CatalogoPage />} />
           <Route path="/notificaciones" element={<NotificacionesPage />} />

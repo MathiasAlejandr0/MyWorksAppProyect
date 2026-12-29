@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, Dialog } from './kit';
 
 export function ConfirmDialog({
@@ -8,6 +8,7 @@ export function ConfirmDialog({
   requireTotp = false,
   confirmPhrase,
   busy = false,
+  extra,
   onCancel,
   onConfirm,
 }: {
@@ -17,6 +18,7 @@ export function ConfirmDialog({
   requireTotp?: boolean;
   confirmPhrase?: string;
   busy?: boolean;
+  extra?: ReactNode;
   onCancel: () => void;
   onConfirm: (motivo: string, code: string) => void;
 }) {
@@ -33,6 +35,7 @@ export function ConfirmDialog({
   return (
     <Dialog title={title} onClose={() => { if (!busy) onCancel(); }}>
       <p>{summary}</p>
+      {extra}
       {irreversible ? <p className="muted">Esta acción no se deshace desde la consola.</p> : null}
       <label className="field">
         <span>Motivo (mínimo 10 caracteres)</span>
