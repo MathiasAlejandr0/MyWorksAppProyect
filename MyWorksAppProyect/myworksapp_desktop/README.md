@@ -1,79 +1,45 @@
-# Consola de escritorio MyWorksApp
+# MyWorksApp Desktop Hub (Consola de Administración)
 
-Back office de la empresa: clientes, profesionales, pedidos, pagos en garantía, disputas, equipo y salud del sistema. Es una app Tauri 2 con interfaz React. La autorización de verdad está en Postgres (`is_admin()`, `rol_consola()`) y en las Edge Functions, no en la pantalla.
+Consola de escritorio (Tauri v2 + React + TypeScript) para gobernar el ecosistema **MyWorksApp v1/v4 Nacional**.
 
-Es parte del monorepo [`MyWorksAppProyect/`](../README.md); el índice de toda la documentación está en [`docs/INDICE.md`](../../docs/INDICE.md).
+## Roles y seguridad (RBAC + AAL2 incondicional)
 
-## Contenido
+El ecosistema cuenta con **5 roles** (`usuario`, `trabajador`, `administrador`, `soporte`, `qa`). Solo los **3 roles de consola** (`administrador`, `soporte`, `qa`) tienen acceso:
 
-- [Cómo correrla](#cómo-correrla)
-- [Variables](#variables)
-- [Deep link](#deep-link)
-- [Roles](#roles)
-- [Publicación](#publicación)
-- [Módulos](#módulos)
-- [Seguridad de las acciones](#seguridad-de-las-acciones)
-- [Comisión](#comisión)
-- [Bitácora](#bitácora)
-- [Estado conocido](#estado-conocido)
+- **`administrador`**: gobierno financiero, comisiones, política comercial, liquidaciones, conciliación, KYC/SEC, reglas legales, catálogo, equipo y auditoría.
+- **`soporte`**: cola de disputas, evidencia, tickets y reportes con datos sensibles enmascarados.
+- **`qa`**: lectura de colas, errores de la app y salud del servicio.
 
-## Cómo correrla
+Todas las sesiones de consola exigen **MFA/AAL2 de forma incondicional** en el servidor (`is_admin()` y `rol_consola()`). Las mutaciones sensibles y movimientos de dinero exigen además re-verificación TOTP (ventana de 5 min), frase de confirmación y motivo registrado en `auditoria_consola` (inmutable).
 
-Desde `MyWorksAppProyect/myworksapp_desktop`, con las dependencias de `shared/` instaladas:
+## Motor de comisiones v1 y Finanzas
+
+- **Reglas por rubro (`reglas_comision`):** tasas diferenciadas por los **12 rubros oficiales** (`categorias_servicio`), con mínimos, topes CLP y edición versionada (cierra la versión anterior sin sobrescribir snapshots históricos).
+- **Política comercial (`politica_comercial`):**
+  - Traslado: **0 %** de comisión profesional (100 % íntegro al profesional).
+  - Órdenes de cambio: tarifa cliente **3,5 %** con **mínimo $500 CLP** y tope combinado del trabajo por rubro.
+  - Plazo legal de liberación del pago protegido con PIN: **120 horas (5 días corridos)** con recordatorios a las **24 / 72 / 96 h** y garantía legal de **30 días hábiles**.
+- **Liquidaciones (F-1 / F-2 / F-5):**
+  - Contraste fail-closed obligatorio en servidor: `cuentas_bancarias.rut_titular` debe coincidir con `trabajadores.rut_profesional` verificado (bloquea `NULL`, inválidos o distintos).
+  - Snapshot inmutable `bruto_clp`, `comision_clp` y `neto_clp` guardado en `liquidaciones`.
+  - Lotes programados **martes y viernes 16:00 (America/Santiago)**.
+- **Conciliación Transbank y Exportación SII:** cruce de `pagos` (`buy_order`, `token_tbk`, monto, estado) vs. `liquidaciones`, detección de descuadres y exportación del libro contable SII (IVA 19 %) con neutralización contra CSV injection.
+
+## Cumplimiento legal Chile, KYC y Disputas
+
+- **12 rubros canónicos (`categorias_servicio`):** gestión de nombre, profesión, orden y estado; filtro de profesionales por `categoria_servicio`.
+- **KYC / SEC:** validación de RUT profesional (módulo 11), verificación/aprobación de **licencia SEC** (`electricidad` y `gasfiteria`), reglas fail-closed por rubro (`mudanza` Ley 20.227, `cerrajeria` propiedad, `construccion` obra menor) y registro de accesos en `auditoria_acceso_verificacion`.
+- **Purga KYC a 30 días (Ley 21.719):** monitoreo en consola (`consola_purga_kyc_resumen`) y workflow programado diario `.github/workflows/purga_kyc_30d.yml`.
+- **Disputas y evidencia (O-1):** SLA legal de 120 h + recordatorios 24/72/96 h, e insignias de `hash_verificado_servidor`, `gps_mocked` y `gps_indiciario`.
+
+## Diseño v4 Nacional
+
+Importa `shared/design-tokens.css` (paleta OKLCH 60-30-10, tipografía Plus Jakarta Sans + DM Sans con `tabular-nums`, radios 12px/8px) y utiliza el isotipo oficial de MyWorksApp (`shared/brand/mark.svg`, monograma MW sobre bloques `#00205B` y `#FF5E03`).
+
+## Comandos
 
 ```bash
-npm run dev
+npm run lint
+npm test
+npm run build
 ```
-
-Eso abre Vite en `http://127.0.0.1:3001`. La app instalada se arma con `npm run tauri:dev` o `npm run tauri:build`.
-
-## Variables
-
-| Variable | Uso |
-|---|---|
-| `VITE_SUPABASE_URL` | URL del proyecto. Sin ella la consola no entra. |
-| `VITE_SUPABASE_ANON_KEY` | Clave publicable. Nunca la `service_role`. |
-| `VITE_AUTH_REDIRECT_URL` | A dónde vuelve el correo de recuperación. En la app instalada, si no se define, se usa `myworksapp-admin://auth/callback`. |
-| `INVITE_REDIRECT_URL` | Secreto de la función `invitar-colaborador`. La consola también puede pedir el deep link, que la función acepta junto con `http://127.0.0.1:3001` y `http://localhost:3001`. |
-
-Transbank está en integración. Khipu y Fintoc no están conectados.
-
-## Deep link
-
-Esquema `myworksapp-admin`, ruta `auth/callback`. Sirve para definir la contraseña después de una invitación o de recuperar la clave, sin depender de que el servidor de desarrollo esté encendido. Desde el PR #82 la consola lee el retorno con `code`, `token_hash` o el fragmento (`src/lib/authCallback.ts`) y, si es una invitación o una recuperación, abre «Define tu contraseña». Las consolas ya instaladas lo reciben con la próxima versión publicada.
-
-## Roles
-
-Entran `administrador`, `soporte` y `qa`, con cuenta activa y segundo factor. Si `admin_requiere_aal2` es 1, `is_admin()` y `rol_consola()` rechazan una sesión `aal1`. Soporte no mueve dinero ni ve los KPI financieros. QA lee colas, pedidos y errores, sin evidencia de disputas.
-
-## Publicación
-
-La clave pública del actualizador está en `src-tauri/tauri.conf.json` (`plugins.updater.pubkey`) y el manifiesto se busca en `https://myworksapp-cl.vercel.app/desktop/update.json`. La clave privada nueva y su contraseña no están en el repositorio: hay que cargarlas como secrets `TAURI_SIGNING_PRIVATE_KEY` y `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Las instalaciones hechas con la clave anterior no pueden actualizarse solas; hay que reinstalar una vez. Este cambio no publica el instalador.
-
-## Módulos
-
-20 módulos de menú (`src/shell/nav.ts`) más «Mi cuenta», en el orden del trabajo: Inicio; Operación (Pedidos, Disputas, Tickets de soporte, Reportes y abuso); Personas (Clientes, Profesionales); Dinero (Pagos y escrow, Conciliación Transbank, Liquidaciones, Reembolsos, Finanzas); Contenido (Reseñas, Catálogo, Notificaciones); Empresa (Equipo y roles, Auditoría, Ajustes); Sistema (Salud y monitoreo, Errores de la app). Tickets y Catálogo son de solo lectura.
-
-## Seguridad de las acciones
-
-- Liberar, devolver, rechazar o suspender piden un motivo (las Edge Functions exigen entre 10 y 2.000 caracteres).
-- Las acciones con dinero piden otra vez el código TOTP si el último tiene más de 5 minutos (`src/lib/totp.ts`).
-- `webpay-release`, `webpay-refund`, `webpay-refund-cancellation`, `webpay-resolve-dispute` e `invitar-colaborador` llaman `is_admin()` con el JWT del usuario (`_shared/require_admin.ts`); una sesión que no es de administrador recibe 403.
-- Rechazar a un profesional exige una nota de al menos 10 caracteres (`fijar_verificacion_profesional`). Los documentos se abren con un enlace temporal.
-- La sesión se cierra tras 15 minutos sin uso, con aviso a los 13 (`src/lib/idle.ts`).
-
-## Comisión
-
-`comision_servicio_clp` cobra 5 % con un mínimo de $1.000, nunca más que el pago, y la descuenta al profesional. Es lo que muestran Pagos, Liquidaciones y Finanzas. Una orden de cambio cobra al cliente el monto más 8 %.
-
-## Bitácora
-
-La migración `20261120130000_auditoria_consola.sql` crea `auditoria_consola`, el tipo `accion_auditoria_consola` (27 acciones) y 17 RPC `consola_*`. La tabla solo se escribe con `registrar_auditoria()`: el trigger `auditoria_consola_solo_rpc` rechaza UPDATE y DELETE, y solo `is_admin()` la lee. Según el reporte del 20-nov está aplicada en vivo, y las 5 funciones de administrador están redesplegadas.
-
-Las pruebas de permisos `docs/PRUEBAS_RLS_CONSOLA_20261120.sql` están escritas, pero no se han corrido contra Supabase.
-
-## Estado conocido
-
-La prueba de la consola del 20-nov sobre `08154df` encontró 24 errores (1 crítico, 2 altos, 8 medios y 13 bajos). El crítico era el 403 de Profesionales: la lista pedía `nota_verificacion`, columna sin `SELECT` para `authenticated`. La lista ya no la pide; la nota sale de `fichas_sensibles_admin`. Ajustes lee `consola_leer_config()` (migración `20261123032058_consola_lectura_config_y_disputas.sql`) y muestra carga, error o vacío en lugar de quedar en blanco.
-
-La invitación por Resend no está activa: falta el secreto `INVITE_PROVIDER=resend` en `invitar-colaborador`. Mientras tanto la invitación sale por Supabase Auth con el SMTP de Resend.

@@ -1,3 +1,4 @@
+@import "../../shared/design-tokens.css";
 @import "./ui/tokens.css";
 @import "./ui/components.css";
 @import "./ui/premium.css";

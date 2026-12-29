@@ -1,50 +1,34 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { edgeFunctionErrorMessage } from '@myworksapp/shared';
+import { edgeFunctionErrorMessage, SERVICE_CATEGORIES } from '@myworksapp/shared';
 import { consolePermissions } from '../authAccess';
 import { useAuth } from '../context/auth-store';
 import { describeLoadError, friendlyError } from '../lib/errors';
 import { formatClp, formatDateTime, maskId, maskRut, statusLabel } from '../lib/format';
-import { markTotpVerified, totpFresh } from '../lib/totp';
+import { totpFresh } from '../lib/totp';
 import { setSharedDevice, sharedDeviceEnabled } from '../lib/session';
 import { callRpc } from '../lib/rpc';
 import { supabase } from '../supabaseClient';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
+import { Gate } from '../ui/acceso';
+import { reverify } from '../lib/reverify';
 import { Badge, Button, CopyId, EmptyState, ErrorState, SkeletonRows } from '../ui/kit';
 import { useToast } from '../ui/toast-store';
 import { PagedTable, type PageResult } from './table';
 import { Banda } from './premium/Banda';
 import { capturaActiva } from './premium/captura';
 import { filtrarDisputas, ordenarDisputas, textoProcedencia } from './disputas/bandeja';
+import { LotesLiquidacionPanel } from './finanzas/paginas';
+import { ETIQUETA_RUT, normalizarEstadoRut, type EstadoRut } from './finanzas/lotes';
+import { KycProfesionalPanel, OrdenesCambioPedidoSection, PrevisualizacionCancelacion, RubrosPanel } from './operacion/paginas';
+import { calcularSlaDisputa, insigniasEvidencia, POLITICA_SLA_DEFECTO } from './operacion/sla';
 export { ResenasPage } from './premium/resenas';
 
 const PAGE = 25;
 
 function clean(value: string): string {
   return value.replace(/[%_,]/g, '').slice(0, 60);
-}
-
-function Gate({ allow, children }: { allow: boolean; children: ReactNode }) {
-  if (!allow) return <EmptyState title="Sin permiso" detail="Tu rol no incluye este módulo." />;
-  return children;
-}
-
-async function reverify(code: string): Promise<boolean> {
-  if (totpFresh()) return true;
-  const listed = await supabase.auth.mfa.listFactors();
-  const factor = listed.data?.totp.find((item) => item.status === 'verified');
-  if (!factor) return false;
-  const challenge = await supabase.auth.mfa.challenge({ factorId: factor.id });
-  if (challenge.error || !challenge.data) return false;
-  const verified = await supabase.auth.mfa.verify({
-    factorId: factor.id,
-    challengeId: challenge.data.id,
-    code,
-  });
-  if (verified.error) return false;
-  markTotpVerified();
-  return true;
 }
 
 export function ResumenPage() {
@@ -183,6 +167,7 @@ function PedidoFicha({ id }: { id: string }) {
           <li key={pago.id}>Pago {statusLabel(pago.estado)} · {formatClp(pago.monto)}</li>
         ))}
       </ol>
+      <OrdenesCambioPedidoSection idTrabajo={id} />
     </article>
   );
 }
@@ -197,6 +182,7 @@ type FilaDisputa = {
   decision_sugerida: string | null;
   motivo_regla: string | null;
   vence_en: string | null;
+  creado_en?: string | null;
   resolucion: string | null;
   resuelta_en: string | null;
   prioridad: string | null;
@@ -215,6 +201,19 @@ export function DisputasPage() {
   const [tab, setTab] = useState<'abiertas' | 'resueltas'>('abiertas');
   const [filtro, setFiltro] = useState('todas');
   const [asignar, setAsignar] = useState<Record<string, string>>({});
+  const slaPolitica = useQuery({
+    queryKey: ['sla-disputas-politica'],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('consola_sla_disputas_politica');
+      if (error || !data?.[0]) return POLITICA_SLA_DEFECTO;
+      return {
+        conformidadAutoHoras: data[0].conformidad_auto_horas ?? 120,
+        recordatoriosHoras: data[0].recordatorios_horas ?? [24, 72, 96],
+        garantiaLegalDiasHabiles: data[0].garantia_legal_dias_habiles ?? 30,
+      };
+    },
+  });
+  const politicaSla = slaPolitica.data ?? POLITICA_SLA_DEFECTO;
   const equipo = useQuery({
     queryKey: ['equipo-disputas'],
     enabled: permissions.resolveDisputes && tab === 'abiertas',
@@ -299,7 +298,25 @@ export function DisputasPage() {
               <>
                 <p className="muted">Sugerencia, no es una decisión: {statusLabel(row.decision_sugerida)} · {row.motivo_regla || 'Sin regla'} · vence {formatDateTime(row.vence_en)}</p>
                 <p className="muted">Propuesta de riesgo {row.puntaje_riesgo ?? '—'}. No mueve el dinero.</p>
-                <p className={vencePronto(row.vence_en) ? 'sla-bad' : 'sla-ok'}>Plazo {formatDateTime(row.vence_en)}</p>
+                {(() => {
+                  const sla = calcularSlaDisputa(row.creado_en ?? null, politicaSla, query.dataUpdatedAt || undefined);
+                  const plazoLegal = sla.venceLegalEn ?? row.vence_en;
+                  return (
+                    <div className="stack">
+                      <p className={sla.critico || vencePronto(plazoLegal) ? 'sla-bad' : 'sla-ok'}>
+                        SLA legal ({politicaSla.conformidadAutoHoras} h / 5 días corridos): vence {formatDateTime(plazoLegal)} · {sla.vencido ? 'Vencido' : `restan ${sla.horasRestantes} h`}
+                      </p>
+                      <div className="row">
+                        {sla.hitos.map((h) => (
+                          <span key={h.hora} className={h.cumplido ? 'badge badge-warn' : 'badge'}>
+                            Recordatorio {h.hora} h: {h.cumplido ? 'cumplido' : 'pendiente'}
+                          </span>
+                        ))}
+                        <span className="badge">Garantía legal: {politicaSla.garantiaLegalDiasHabiles} días hábiles</span>
+                      </div>
+                    </div>
+                  );
+                })()}
                 {permissions.resolveDisputes ? (
                   <div className="row">
                     <label className="field">
@@ -371,7 +388,7 @@ export function DisputasPage() {
       {decision ? (
         <ConfirmDialog
           title={decision.decision === 'liberar' ? 'Liberar el pago' : 'Devolver el pago'}
-          summary={`${decision.monto}. ${decision.decision === 'liberar' ? 'El profesional cobra la garantía.' : 'El dinero vuelve a la tarjeta del cliente.'} Esto llama a webpay-resolve-dispute en vivo.`}
+          summary={`${decision.monto}. ${decision.decision === 'liberar' ? 'El profesional cobra el pago protegido.' : 'El dinero vuelve a la tarjeta del cliente.'} Esto llama a webpay-resolve-dispute en vivo.`}
           irreversible
           confirmPhrase={decision.decision === 'liberar' ? 'LIBERAR' : 'REEMBOLSAR'}
           requireTotp={!totpFresh()}
@@ -432,6 +449,14 @@ function Evidencia({ id }: { id: string }) {
             <img alt="Evidencia del trabajo" width={120} height={90} src={`data:image/webp;base64,${photo.imagen_base64}`} />
           ) : null}
           <figcaption>{textoProcedencia(photo)}</figcaption>
+          <div className="row">
+            {insigniasEvidencia(photo).map((badge) => (
+              <span key={badge.id} className={badge.tono === 'ok' ? 'badge badge-ok' : badge.tono === 'bad' ? 'badge badge-bad' : 'badge badge-warn'}>
+                {badge.etiqueta}
+              </span>
+            ))}
+            {photo.hash_sha256_servidor ? <span className="muted nums">SHA-256: {photo.hash_sha256_servidor.slice(0, 12)}…</span> : null}
+          </div>
           {photo.luz_amarilla ? <p className="muted">Luz amarilla: esta foto no decide el dinero.</p> : null}
         </figure>
       ))}
@@ -670,6 +695,7 @@ export function ProfesionalesPage({ soloCola = false }: { soloCola?: boolean } =
   const { profile } = useAuth();
   const permissions = consolePermissions(profile?.role ?? '');
   const [estado, setEstado] = useState(soloCola ? 'en_revision' : 'todos');
+  const [rubro, setRubro] = useState('todos');
   const [selected, setSelected] = useState<string | null>(useParams().id ?? null);
   return (
     <Gate allow={permissions.viewPeople}>
@@ -685,14 +711,24 @@ export function ProfesionalesPage({ soloCola = false }: { soloCola?: boolean } =
           <option value="pendiente">Pendientes</option>
         </select>
       </label>
+      <label className="field">
+        <span>Rubro oficial (12 categorías)</span>
+        <select value={rubro} onChange={(event) => setRubro(event.target.value)}>
+          <option value="todos">Todos los rubros</option>
+          {SERVICE_CATEGORIES.map((cat) => (
+            <option key={cat} value={cat}>{cat}</option>
+          ))}
+        </select>
+      </label>
       <PagedTable
-        queryKey={['profesionales', estado]}
+        queryKey={['profesionales', estado, rubro]}
         empty="No hay profesionales en este estado."
         load={async (page, search) => {
           const q = clean(search);
-          let request = supabase.from('trabajadores').select('id_usuario, profesion, estado_verificacion, calificacion', { count: 'exact' });
+          let request = supabase.from('trabajadores').select('id_usuario, categoria_servicio, profesion, estado_verificacion, calificacion, rut_verificado, licencia_sec_verificada', { count: 'exact' });
           if (estado !== 'todos') request = request.eq('estado_verificacion', estado);
-          if (q) request = request.ilike('profesion', `%${q}%`);
+          if (rubro !== 'todos') request = request.eq('categoria_servicio', rubro);
+          if (q) request = request.or(`categoria_servicio.ilike.%${q}%,profesion.ilike.%${q}%`);
           const { data, error, count } = await request.range(page * PAGE, page * PAGE + PAGE - 1);
           if (error) throw error;
           return {
@@ -701,7 +737,9 @@ export function ProfesionalesPage({ soloCola = false }: { soloCola?: boolean } =
           };
         }}
         columns={[
+          { key: 'rubro', header: 'Rubro', cell: (row) => String(row.categoria_servicio ?? row.profesion ?? '—'), csv: (row) => row.categoria_servicio ?? row.profesion },
           { key: 'oficio', header: 'Oficio', cell: (row) => String(row.profesion), csv: (row) => row.profesion },
+          { key: 'kyc', header: 'RUT / SEC', cell: (row) => `${row.rut_verificado ? 'RUT OK' : 'Sin RUT'} · ${row.licencia_sec_verificada ? 'SEC OK' : '—'}`, csv: (row) => `${row.rut_verificado ? 'RUT OK' : 'Sin RUT'} / ${row.licencia_sec_verificada ? 'SEC OK' : '—'}` },
           { key: 'estado', header: 'Verificación', cell: (row) => <Badge value={String(row.estado_verificacion)} />, csv: (row) => statusLabel(String(row.estado_verificacion)) },
           { key: 'nota', header: 'Nota', cell: (row) => String(row.calificacion ?? '—'), csv: (row) => row.calificacion },
         ]}
@@ -720,10 +758,13 @@ function FichaProfesional({ id, canAct, onClose }: { id: string; canAct: boolean
   const query = useQuery({
     queryKey: ['profesional', id],
     queryFn: async () => {
-      const worker = await supabase.from('trabajadores').select('id_usuario, profesion, estado_verificacion, nota_verificacion, descripcion').eq('id_usuario', id).maybeSingle();
+      const worker = await supabase.from('trabajadores').select('id_usuario, categoria_servicio, profesion, estado_verificacion, nota_verificacion, descripcion, rut_profesional, rut_verificado, licencia_sec_numero, licencia_sec_verificada, verificacion_resuelta_en, documento_purgado_en').eq('id_usuario', id).maybeSingle();
       if (worker.error) throw worker.error;
       const events = await supabase.from('verificacion_eventos').select('id, estado, nota, creado_en').eq('id_usuario', id).order('creado_en', { ascending: false });
       const file = await supabase.storage.from('verificacion-profesional').createSignedUrl(`${id}/documento.jpg`, 60);
+      if (canAct && file.data?.signedUrl && !capturaActiva()) {
+        void supabase.rpc('consola_registrar_acceso_verificacion', { p_id_trabajador: id, p_accion: 'ver_documento', p_detalle: 'Apertura de documento KYC en ficha profesional' });
+      }
       const stats = await supabase.rpc('stats_profesionales', { p_ids: [id] });
       return { worker: worker.data, events: events.data ?? [], url: file.data?.signedUrl ?? null, stats: stats.data ?? [] };
     },
@@ -756,6 +797,7 @@ function FichaProfesional({ id, canAct, onClose }: { id: string; canAct: boolean
               });
             }}>Mostrar dato enmascarado</Button>
           ) : null}
+          <KycProfesionalPanel worker={query.data.worker} canAct={canAct} />
           {query.data.url ? <img className="doc-frame" alt="Documento enviado por el profesional" src={query.data.url} /> : <p className="muted">No hay documento en verificacion-profesional/{id}/documento.jpg.</p>}
           <ul className="timeline">
             {query.data.events.map((event) => (
@@ -833,7 +875,7 @@ export function PagosPage() {
       {pago ? (
         <ConfirmDialog
           title="Liberar pago"
-          summary="webpay-release marca el escrow como liberado cuando la transferencia ya se hizo fuera de la app. El cobro es en vivo."
+          summary="webpay-release marca el pago protegido con PIN como liberado cuando la transferencia ya se hizo fuera de la app. El cobro es en vivo."
           irreversible
           confirmPhrase="LIBERAR"
           requireTotp={!totpFresh()}
@@ -870,6 +912,7 @@ export function PagosPage() {
 export function LiquidacionesPage() {
   const toast = useToast();
   const [pago, setPago] = useState<{ id: string; neto: number; cuenta: boolean } | null>(null);
+  const client = useQueryClient();
   const query = useQuery({
     queryKey: ['por-liquidar'],
     queryFn: async () => {
@@ -881,11 +924,18 @@ export function LiquidacionesPage() {
         : { data: [], error: null };
       if (accounts.error) throw accounts.error;
       const withAccount = new Set((accounts.data ?? []).map((row) => row.id_usuario));
+      const rut = new Map<string, EstadoRut>();
+      if (ids.length) {
+        const estados = await supabase.rpc('consola_estado_rut_liquidacion', { p_ids: ids });
+        if (estados.error) throw estados.error;
+        for (const row of estados.data ?? []) rut.set(row.id_trabajador, normalizarEstadoRut(row.estado_rut));
+      }
       return (held.data ?? []).map((row) => ({
         id: String(row.id_pago),
         neto: row.neto_clp ?? 0,
         worker: row.id_trabajador,
         cuenta: row.id_trabajador ? withAccount.has(row.id_trabajador) : false,
+        estadoRut: row.id_trabajador ? (rut.get(row.id_trabajador) ?? 'desconocido') : 'sin_profesional' as EstadoRut,
       }));
     },
   });
@@ -894,6 +944,7 @@ export function LiquidacionesPage() {
       <h1>Liquidaciones</h1>
       <Banda seccion="pagos" />
       <p className="muted">Khipu y Fintoc: no conectados. La liberación manual pide referencia y motivo.</p>
+      <LotesLiquidacionPanel />
       {query.isLoading ? <SkeletonRows /> : null}
       {query.data?.length === 0 ? <EmptyState title="No hay pagos retenidos listos para liquidar." /> : null}
       <div className="stack">
@@ -903,14 +954,15 @@ export function LiquidacionesPage() {
               <strong className="nums">{formatClp(row.neto)}</strong>
               <p className="muted">{maskId(row.id)}</p>
               {row.cuenta ? <p>Cuenta de destino registrada.</p> : <p>El profesional no ha registrado su cuenta.</p>}
+              <p className={row.estadoRut === 'coincide' ? undefined : 'muted'}>{ETIQUETA_RUT[row.estadoRut]}</p>
             </div>
-            <Button disabled={!row.cuenta} onClick={() => setPago({ id: row.id, neto: row.neto, cuenta: row.cuenta })}>Liquidar</Button>
+            <Button disabled={!row.cuenta || row.estadoRut !== 'coincide'} onClick={() => setPago({ id: row.id, neto: row.neto, cuenta: row.cuenta })}>Liquidar</Button>
           </article>
         ))}
       </div>
       {pago ? (
         <ConfirmDialog
-          title="Liquidar garantía"
+          title="Liquidar pago protegido"
           summary={`${formatClp(pago.neto)} se marca liberado cuando confirmas que la transferencia ya se hizo fuera de la app. El cobro es en vivo.`}
           irreversible
           confirmPhrase="LIQUIDAR"
@@ -937,7 +989,11 @@ export function LiquidacionesPage() {
                 },
               });
               if (error) toast(await edgeFunctionErrorMessage(error, 'No se pudo liquidar.'));
-              else toast('Liquidación registrada.');
+              else {
+                toast('Liquidación registrada.');
+                await client.invalidateQueries({ queryKey: ['por-liquidar'] });
+                await client.invalidateQueries({ queryKey: ['lote-liquidacion'] });
+              }
               setPago(null);
             })();
           }}
@@ -951,7 +1007,7 @@ export function ReembolsosPage() {
   const toast = useToast();
   const client = useQueryClient();
   const admin = consolePermissions(useAuth().profile?.role ?? '').people;
-  const [pago, setPago] = useState<{ id: string; via: 'refund' | 'cancelacion'; jobId: string | null } | null>(null);
+  const [pago, setPago] = useState<{ id: string; via: 'refund' | 'cancelacion'; jobId: string | null; monto: number } | null>(null);
   return (
     <Gate allow={consolePermissions(useAuth().profile?.role ?? '').viewMoney}>
       <h1>Reembolsos</h1>
@@ -974,9 +1030,9 @@ export function ReembolsosPage() {
             { key: 'monto', header: 'Monto', cell: (row) => formatClp(Number(row.monto)), csv: (row) => row.monto },
             { key: 'accion', header: 'Acción', cell: (row) => (
               <div className="row">
-                <Button variant="danger" onClick={(event) => { event.stopPropagation(); setPago({ id: row.id, via: 'refund', jobId: row.id_trabajo ? String(row.id_trabajo) : null }); }}>Devolver</Button>
+                <Button variant="danger" onClick={(event) => { event.stopPropagation(); setPago({ id: row.id, via: 'refund', jobId: row.id_trabajo ? String(row.id_trabajo) : null, monto: Number(row.monto) }); }}>Devolver</Button>
                 {row.id_trabajo ? (
-                  <Button variant="secondary" onClick={(event) => { event.stopPropagation(); setPago({ id: row.id, via: 'cancelacion', jobId: String(row.id_trabajo) }); }}>Por cancelación</Button>
+                  <Button variant="secondary" onClick={(event) => { event.stopPropagation(); setPago({ id: row.id, via: 'cancelacion', jobId: String(row.id_trabajo), monto: Number(row.monto) }); }}>Por cancelación</Button>
                 ) : null}
               </div>
             ), csv: () => '' },
@@ -1005,10 +1061,11 @@ export function ReembolsosPage() {
       {pago ? (
         <ConfirmDialog
           title={pago.via === 'refund' ? 'Devolver el pago' : 'Devolver por cancelación'}
-          summary={pago.via === 'refund' ? 'webpay-refund devuelve el dinero a la tarjeta. El reembolso es en vivo.' : 'webpay-refund-cancellation devuelve la garantía del trabajo. El reembolso es en vivo.'}
+          summary={pago.via === 'refund' ? 'webpay-refund devuelve el dinero a la tarjeta. El reembolso es en vivo.' : 'webpay-refund-cancellation aplica el plan escalonado de devolución sobre la retención protegida. El reembolso es en vivo.'}
           irreversible
           confirmPhrase="REEMBOLSAR"
           requireTotp={!totpFresh()}
+          extra={pago.via === 'cancelacion' && pago.jobId ? <PrevisualizacionCancelacion jobId={pago.jobId} montoPago={pago.monto} /> : undefined}
           onCancel={() => setPago(null)}
           onConfirm={(motivo, code) => {
             void (async () => {
@@ -1041,17 +1098,6 @@ export function ReembolsosPage() {
   );
 }
 
-export function ConciliacionPage() {
-  return (
-    <section className="stack">
-      <h1>Conciliación Transbank</h1>
-      <Banda seccion="pagos" />
-      <p>Entorno de pagos: integración. Consultar el estado en Transbank no cobra ni libera.</p>
-      <p className="muted">El reporte diario lo arma el cron mwa_webpay_reconcile. Su última ejecución está en Salud.</p>
-    </section>
-  );
-}
-
 export function FinanzasPage() {
   return (
     <Gate allow={consolePermissions(useAuth().profile?.role ?? '').executive}>
@@ -1074,6 +1120,7 @@ export function CatalogoPage() {
       <h1>Catálogo</h1>
       <Banda seccion="configuracion" />
       <p className="muted">Desactivar no borra el servicio. Si está en uso, deja de ofrecerse.</p>
+      <RubrosPanel />
       <PagedTable
         queryKey={['servicios']}
         empty="Aún no hay servicios."
@@ -1425,21 +1472,55 @@ export function AjustesPage() {
 }
 
 export function SaludPage() {
+  const { profile } = useAuth();
+  const permissions = consolePermissions(profile?.role ?? '');
   const query = useQuery({
     queryKey: ['cron'],
     queryFn: async () => {
+      const t0 = performance.now();
       const { data, error } = await supabase.rpc('consola_cron_salud');
+      const latencyMs = Math.round(performance.now() - t0);
       if (error) throw error;
-      return data;
+      return { data, latencyMs };
     },
   });
-  const body = asRecord(query.data);
+  const ops = useQuery({
+    queryKey: ['salud-operacion', permissions.people],
+    queryFn: async () => {
+      const hace24h = new Date(Date.now() - 86_400_000).toISOString();
+      const [pagosRes, erroresRes, purgaRes] = await Promise.all([
+        supabase.from('pagos').select('estado').gte('creado_en', hace24h).limit(500),
+        supabase.from('registros_error_app').select('id, estado').eq('estado', 'nuevo').limit(100),
+        permissions.people ? supabase.rpc('consola_purga_kyc_resumen', { p_dias_gracia: 30 }) : Promise.resolve({ data: null, error: null }),
+      ]);
+      const pagos = pagosRes.data ?? [];
+      const fallidos = pagos.filter((p) => p.estado === 'fallido' || p.estado === 'anulado').length;
+      const exitosos = pagos.filter((p) => p.estado === 'retenido' || p.estado === 'liberado' || p.estado === 'autorizado').length;
+      const purga = asRecord(purgaRes.data);
+      return {
+        pagos24h: pagos.length,
+        pagosExitosos24h: exitosos,
+        pagosFallidos24h: fallidos,
+        erroresNuevos: (erroresRes.data ?? []).length,
+        kycPendientesPurga: typeof purga.pendientes_count === 'number' ? purga.pendientes_count : null,
+      };
+    },
+  });
+  const body = asRecord(query.data?.data);
   const jobs = Array.isArray(body.jobs) ? body.jobs : [];
   return (
-    <Gate allow={consolePermissions(useAuth().profile?.role ?? '').security}>
+    <Gate allow={permissions.security}>
       <h1>Salud del servicio</h1>
       <Banda seccion="seguridad" />
-      <p className="muted">El interruptor de pagos vive en los secretos de las Edge Functions. Esta pantalla no lo simula ni lo cambia.</p>
+      <p className="muted">Estado operativo en vivo de Supabase, pagos Transbank (24 h), errores de la app, purga KYC Ley 21.719 y tareas programadas.</p>
+      <div className="kpi-grid">
+        <article className="panel kpi"><span>Supabase RPC</span><strong className="nums">{query.isError ? 'Error' : query.data ? `OK · ${query.data.latencyMs} ms` : '…'}</strong></article>
+        <article className="panel kpi"><span>Pagos Transbank (24 h)</span><strong className="nums">{ops.data ? `${ops.data.pagosExitosos24h} OK / ${ops.data.pagosFallidos24h} fallidos` : '…'}</strong></article>
+        <article className="panel kpi"><span>Errores nuevos app</span><strong className="nums">{ops.data ? ops.data.erroresNuevos : '…'}</strong></article>
+        {ops.data?.kycPendientesPurga != null ? (
+          <article className="panel kpi"><span>Purga KYC pendiente (&gt;30 d)</span><strong className="nums">{ops.data.kycPendientesPurga}</strong></article>
+        ) : null}
+      </div>
       {query.isLoading ? <SkeletonRows /> : null}
       {query.isError ? <ErrorState message={describeLoadError(query.error, 'No se pudo leer el estado de los cron.')} onRetry={() => void query.refetch()} /> : null}
       {body.disponible === false ? <EmptyState title="pg_cron no está visible" detail={String(body.nota ?? '')} /> : null}

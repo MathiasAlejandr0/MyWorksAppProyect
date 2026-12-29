@@ -8,7 +8,6 @@ import {
   AjustesPage,
   AuditoriaPage,
   CatalogoPage,
-  ConciliacionPage,
   CuentaPage,
   DisputasPage,
   EquipoPage,
@@ -28,6 +27,10 @@ import {
   UsuariosPage,
 } from './features/screens';
 import { SeguridadPage } from './features/seguridad';
+import { ComisionesPoliticaPage, ConciliacionTransbankPage } from './features/finanzas/paginas';
+import { CancelacionesPage, CumplimientoLegalKycPage, OrdenesCambioPage } from './features/operacion/paginas';
+import { Gate as PermissionGate } from './ui/acceso';
+import { puedeVerInformes } from './features/finanzas/permisos';
 import { InformesPage, SistemaDisenoPage, VerificacionesPage } from './features/premium/paginas';
 import { capturaActiva } from './features/premium/captura';
 import {
@@ -71,14 +74,18 @@ function Gate() {
           <Route path="/profesionales" element={<ProfesionalesPage />} />
           <Route path="/profesionales/:id" element={<ProfesionalesPage />} />
           <Route path="/verificaciones" element={<VerificacionesPage />} />
-          <Route path="/informes" element={<InformesPage />} />
+          <Route path="/informes" element={<PermissionGate allow={puedeVerInformes(profile?.role ?? '')}><InformesPage /></PermissionGate>} />
           <Route path="/sistema-diseno" element={<SistemaDisenoPage />} />
           <Route path="/pagos" element={<PagosPage />} />
           <Route path="/pagos/:id" element={<PagosPage />} />
           <Route path="/liquidaciones" element={<LiquidacionesPage />} />
           <Route path="/reembolsos" element={<ReembolsosPage />} />
-          <Route path="/conciliacion" element={<ConciliacionPage />} />
+          <Route path="/conciliacion" element={<ConciliacionTransbankPage />} />
           <Route path="/finanzas" element={<FinanzasPage />} />
+          <Route path="/comisiones" element={<ComisionesPoliticaPage />} />
+          <Route path="/ordenes-cambio" element={<OrdenesCambioPage />} />
+          <Route path="/cancelaciones" element={<CancelacionesPage />} />
+          <Route path="/cumplimiento-legal" element={<CumplimientoLegalKycPage />} />
           <Route path="/resenas" element={<ResenasPage />} />
           <Route path="/catalogo" element={<CatalogoPage />} />
           <Route path="/notificaciones" element={<NotificacionesPage />} />

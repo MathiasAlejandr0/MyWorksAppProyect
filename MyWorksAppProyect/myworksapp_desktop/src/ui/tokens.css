@@ -1,41 +1,56 @@
 :root {
-  --brand-orange: #ff5e03;
-  --brand-orange-vibrant: #ff7a18;
-  --brand-navy: #00205b;
-  --bg-canvas: #0f1115;
-  --bg-surface: #171a21;
-  --bg-elevated: #171a21;
-  --text-main: #f7f8fa;
-  --text-muted: #a8b2c0;
-  --emerald: #12b76a;
-  --crimson: #f04438;
-  --warn: #f79009;
-  --info: #2e90fa;
-  --line: #262b36;
-  --focus: #ff5e03;
+  --brand-orange: var(--copper, #B9440A);
+  --brand-orange-vibrant: var(--brand-copper-light, #E8763A);
+  --brand-navy: var(--navy, #0B2239);
+  --bg-canvas: var(--bg-canvas-dark, #091C30);
+  --bg-surface: var(--bg-surface-dark, #0F2D4A);
+  --bg-elevated: var(--bg-elevated-dark, #163A61);
+  --text-main: var(--text-main-dark, #FFFFFF);
+  --text-muted: var(--text-muted-dark, #C5D1DE);
+  --emerald: #0D5C39;
+  --crimson: #C82820;
+  --warn: #D97706;
+  --info: #3B82F6;
+  --line: rgba(255, 255, 255, 0.12);
+  --focus: var(--copper, #B9440A);
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-lg: 12px;
   --radius-pill: 999px;
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
-  --font: Inter, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --shadow: 0 12px 32px rgb(0 0 0 / 28%);
+  --font: var(--font-body, 'DM Sans', system-ui, sans-serif);
+  --font-heading: var(--font-display, 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif);
+  --shadow: 0 1px 2px rgba(9, 28, 48, 0.25), 0 10px 28px rgba(9, 28, 48, 0.35);
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg-canvas: #f7f8fa;
-  --bg-surface: #ffffff;
-  --bg-elevated: #ffffff;
-  --text-main: #12141a;
-  --text-muted: #5c6370;
-  --line: #e4e7ec;
-  --brand-navy: #00205b;
-  --shadow: 0 10px 24px rgb(18 20 26 / 8%);
+  --bg-canvas: var(--alabaster, #FAF8F5);
+  --bg-surface: var(--bg, #FFFFFF);
+  --bg-elevated: var(--limestone, #F3EFE8);
+  --text-main: var(--ink, #0B2239);
+  --text-muted: var(--muted, #3E4C5E);
+  --line: rgba(11, 34, 57, 0.10);
+  --brand-navy: var(--navy, #0B2239);
+  --shadow: var(--shadow-soft, 0 1px 2px rgba(11, 34, 57, 0.04), 0 10px 28px rgba(11, 34, 57, 0.07));
   color-scheme: light;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
+}
+
+.nums, .kpi strong, .queue-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  border-radius: var(--radius-control, 12px);
+  min-height: 44px;
 }
 
 @font-face {

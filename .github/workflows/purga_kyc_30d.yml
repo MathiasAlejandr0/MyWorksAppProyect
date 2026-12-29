@@ -1,0 +1,55 @@
+name: Purga KYC 30 días (Ley 21.719)
+
+# Invoca diariamente la Edge Function purgar-verificacion para eliminar imágenes
+# de cédula y selfie del bucket verificacion-profesional tras 30 días desde la
+# resolución de verificación, conservando solo metadatos y hash SHA-256.
+
+on:
+  schedule:
+    # Todos los días a las 07:00 UTC (04:00 CLT aprox.)
+    - cron: "0 7 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  purgar-kyc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validar secretos requeridos
+        id: check
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          PURGE_CRON_SECRET: ${{ secrets.PURGE_CRON_SECRET }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$PURGE_CRON_SECRET" ]; then
+            echo "::error ::Faltan secretos SUPABASE_URL o PURGE_CRON_SECRET para ejecutar la purga KYC."
+            exit 1
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Invocar Edge Function purgar-verificacion
+        if: steps.check.outputs.ok == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          PURGE_CRON_SECRET: ${{ secrets.PURGE_CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          endpoint="${SUPABASE_URL%/}/functions/v1/purgar-verificacion"
+          response_file="$(mktemp)"
+          http_code="$(curl -sS --max-time 60 -o "$response_file" -w '%{http_code}' \
+            -X POST "$endpoint" \
+            -H "Content-Type: application/json" \
+            -H "x-purge-secret: $PURGE_CRON_SECRET" \
+            -d '{"diasGracia":30}')"
+          echo "HTTP status: $http_code"
+          if [ "$http_code" -lt 200 ] || [ "$http_code" -ge 300 ]; then
+            echo "::error ::purgar-verificacion respondió con estado HTTP $http_code"
+            rm -f "$response_file"
+            exit 1
+          fi
+          cat "$response_file"
+          echo ""
+          rm -f "$response_file"
